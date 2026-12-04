@@ -290,8 +290,12 @@ def aplicar_persp(rows, persp):
     return rows
 
 
+# Acciones que se incluyen en el ranking aunque no cumplan el filtro de liquidez (Franco las tiene en cartera).
+FORZAR = {"MINERA"}
+
+
 def rank(rows):
-    ok = [r for r in rows if r["liq"] and r["_mv"] >= 5e6]
+    ok = [r for r in rows if (r["liq"] and r["_mv"] >= 5e6) or r["tk"] in FORZAR]
     for r in rows: r["_S"], r["_T"] = score_crec(r); r["_rk"] = None
     for i, r in enumerate(sorted(ok, key=lambda r: -r["_T"])): r["_rk"] = i + 1
     return sorted(ok, key=lambda r: r["_rk"])
