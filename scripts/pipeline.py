@@ -291,7 +291,7 @@ def aplicar_persp(rows, persp):
 
 
 # Acciones que se incluyen en el ranking aunque no cumplan el filtro de liquidez (Franco las tiene en cartera).
-FORZAR = {"MINERA"}
+FORZAR = {"MINERA", "SOQUICOM"}
 
 
 def rank(rows):
