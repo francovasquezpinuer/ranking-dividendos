@@ -5,6 +5,10 @@ on:
     # Días hábiles, cada 2 horas entre ~10:00 y ~18:00 de Chile (horario en UTC).
     - cron: "17 13,15,17,19,21 * * 1-5"
   workflow_dispatch: {}
+  # También al subir cambios del código, los datos verificados o la cartera cifrada (para no esperar al horario).
+  push:
+    branches: [main]
+    paths: ["scripts/**", "datos/**", "site/cartera.enc.json", "site/cartera.html", ".github/workflows/actualizar.yml"]
 
 permissions:
   contents: write
