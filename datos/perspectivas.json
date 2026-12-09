@@ -13,7 +13,7 @@
  },
  "LIPIGAS": {
   "n": 4,
-  "r": "Líder en gas licuado con ~30% del EBITDA en Colombia, Perú y Ecuador; crece en GNL para transporte. Riesgo de largo plazo: electrificación de la calefacción.",
+  "r": "Líder en gas licuado con ~30% del EBITDA en Colombia, Perú y Ecuador; crece en GNL para transporte. Riesgo de largo plazo: electrificación de la calefacción. El alza del sol peruano y el peso colombiano en el 3T26 la favorece.",
   "f": "https://www.portalminero.com/index.php/lipiandes-incrementa-237-su-ebitda-en-el-primer-trimestre-de-2026"
  },
  "ILC": {
@@ -73,7 +73,7 @@
  },
  "AGUAS-A": {
   "n": 4,
-  "r": "Utilidad +8,2% y EBITDA +8,9% a sep-2026 por reajustes de tarifas (protege de la inflación); consumo casi plano (+0,4%) y fuerte inversión por la sequía.",
+  "r": "Utilidad +8,2% y EBITDA +8,9% a sep-2026 por reajustes de tarifas (protege de la inflación); consumo casi plano (+0,4%) y fuerte inversión por la sequía. Un director compró muchas acciones cerca de $316 (señal de confianza).",
   "f": "https://elmostrador.cl/mercados/2026/11/26/aguas-andinas-eleva-sus-ganancias-con-mayores-tarifas-y-un-consumo-casi-estancado"
  },
  "ITAUCL": {
@@ -193,7 +193,7 @@
  },
  "SMU": {
   "n": 2,
-  "r": "3T26 con pérdida neta por resultados no operacionales y menor margen; ingresos solo +3%. Compite fuerte con Walmart y Cencosud.",
+  "r": "3T26 con pérdida neta por resultados no operacionales y menor margen; ingresos solo +3%. Compite fuerte con Walmart y Cencosud. Su controlador viene vendiendo muchas acciones.",
   "f": "https://quartr.com/events/smu-sa-smu-q3-2026_FTsND6Zl"
  },
  "SOQUICOM": {
@@ -217,13 +217,13 @@
   "f": "https://www.df.cl/empresas/industria/ccu-eleva-sus-perdidas-en-el-segundo-trimestre-pese-a-mejora-del-negocio-en"
  },
  "SONDA": {
-  "n": 3,
-  "r": "EBITDA +16% e ingresos +11% a sep-2026 y aumento de capital de US$53 millones, pero márgenes bajos y utilidad pequeña e irregular.",
-  "f": "https://www.revistaeconomia.com/sonda-eleva-sus-ingresos-un-108-llegando-a-us-1-145-y-su-ebitda-crece-159-llegando-a-us941-millones-a-septiembre-de-2026/"
+  "n": 2,
+  "r": "3T26: crece en ventas, pero impuestos altos dejan una utilidad casi igual; vende ~16% del negocio, se diluyó con aumento de capital y sigue subiendo su deuda: el flujo libre queda en cero (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=v8wNUVW6kZQ"
  },
  "COPEC": {
   "n": 4,
-  "r": "Utilidad 3T26 +46% (US$289 millones) y +58% a septiembre por energía y forestal; riesgo: deuda por el proyecto Sucuriú y precio de la celulosa.",
+  "r": "Utilidad 3T26 +46% (US$289 millones): la mina en Perú compensa lo que pierde la celulosa y el resto de los negocios sigue en máximos; riesgo: deuda por el proyecto Sucuriú.",
   "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6081566/empresas-copec-eleva-utilidad-58-alcanza-us1001-millones-septiembre"
  },
  "ANTARCHILE": {
@@ -237,9 +237,9 @@
   "f": "https://www.reporteminero.cl/noticia/noticias/2026/08/grupo-cap-ebitda-primer-semestre-2026-mineria"
  },
  "CMPC": {
-  "n": 3,
-  "r": "Celulosa de bajo costo y diversificada, pero utilidad 1S26 −74%, deuda ~4,2x EBITDA y megaproyecto en Brasil aún sin licencia ambiental.",
-  "f": "https://www.theclinic.cl/2026/09/06/la-compleja-ruta-de-cmpc-en-brasil-para-su-proyecto-estrella-natureza/"
+  "n": 2,
+  "r": "Luz verde al megaproyecto Natureza, que casi duplica su tamaño, pero no gana plata, vende activos para hacer caja y la deuda ya es exigente: riesgo de aumento de capital (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=v8wNUVW6kZQ"
  },
  "INVERCAP": {
   "n": 2,
@@ -263,8 +263,8 @@
  },
  "MASISA": {
   "n": 1,
-  "r": "Reestructuró su deuda en 2026 y aprobó un gran aumento de capital para prepagar pasivos: alta dilución y dividendos improbables.",
-  "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/96802690/hechos_relevantes/hechos_relevantes_96802690_2026Q2.pdf"
+  "r": "3T26 con pérdida otra vez (tres años casi sin ganar), márgenes a la baja, caja muy justa y venta de activos sin interesados (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=v8wNUVW6kZQ"
  },
  "LAS CONDES": {
   "n": 1,
