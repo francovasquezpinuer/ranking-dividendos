@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 - <<'P'
+          python3 - <<'P' || echo '::notice::script fallo'
           import json, urllib.request, urllib.parse, http.cookiejar, statistics, time
           jar=http.cookiejar.CookieJar(); op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
           op.addheaders=[("User-Agent","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"),("Accept","application/json")]
@@ -19,10 +19,15 @@ jobs:
                       req=urllib.request.Request(u,data=data,headers={"Content-Type":"application/json"} if data else {})
                       return json.load(op.open(req,timeout=25))
                   except Exception as e: err=e; time.sleep(2)
-              print("ERR",u[:90],err); return None
+              print("::notice::ERR "+u[:80]+" "+str(err)[:200]); return None
           try: op.open("https://fc.yahoo.com",timeout=20)
           except Exception: pass
-          cr=op.open("https://query1.finance.yahoo.com/v1/test/getcrumb",timeout=20).read().decode()
+          cr=""
+          for h in ("query1","query2"):
+              try:
+                  cr=op.open(f"https://{h}.finance.yahoo.com/v1/test/getcrumb",timeout=20).read().decode(); break
+              except Exception as e: print("::notice::crumb "+str(e))
+          print("::notice::crumb="+str(len(cr)))
           uni={x[0] for x in json.load(open("universo.json"))}
           quotes=[]
           for off in range(0,1000,250):
@@ -32,7 +37,7 @@ jobs:
               q=((((j or {}).get("finance") or {}).get("result") or [{}])[0]).get("quotes") or []
               quotes+=q
               if len(q)<250: break
-          print("screener:",len(quotes))
+          print("::notice::screener "+str(len(quotes)))
           out=[]
           for q in quotes:
               sym=q.get("symbol",""); tk=sym[:-3].replace("-"," ") if sym.endswith(".SN") else sym
@@ -57,4 +62,4 @@ jobs:
           print("nuevas:",sum(1 for e in out if not e["en"]))
           P
           git config user.name ranking-bot; git config user.email ranking-bot@users.noreply.github.com
-          git add sgo.json; git commit -m "Lista SGO (temporal)"; git pull --rebase -q; git push
+          git add sgo.json || exit 0; git commit -m "Lista SGO (temporal)"; git pull --rebase -q; git push
