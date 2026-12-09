@@ -1,4 +1,4 @@
-## Ranking de dividendos — 9 de diciembre de 2026 a las 17:49
+## Ranking de dividendos — 9 de diciembre de 2026 a las 18:47
 
 **Top 10 (modo Crecimiento, con requisito de liquidez)**
 
@@ -7,9 +7,9 @@
 | 1 | ANDINA-B (IPSA) | 84,8 | = | +1% (cerca de su recta) | −7% | alta |
 | 2 | LIPIGAS | 84,3 | = | +18% (sobre su recta) | +7% | baja |
 | 3 | ANDINA-A | 81,5 | = | +2% (cerca de su recta) | −5% | baja |
-| 4 | SCHWAGER | 78,9 | = | +29% (muy sobre su recta) | +17% | baja |
-| 5 | ILC (IPSA) | 78,6 | = | +23% (sobre su recta) | +3% | media |
-| 6 | PARAUCO (IPSA) | 77,6 | = | +3% (cerca de su recta) | −7% | alta |
+| 4 | PARAUCO (IPSA) | 81,1 | ▲2 | +3% (cerca de su recta) | −7% | alta |
+| 5 | SCHWAGER | 78,9 | ▼1 | +29% (muy sobre su recta) | +17% | baja |
+| 6 | ILC (IPSA) | 78,6 | ▼1 | +23% (sobre su recta) | +3% | media |
 | 7 | ENELGXCH | 77,0 | = | +2% (cerca de su recta) | −13% | baja |
 | 8 | CENCOMALLS (IPSA) | 76,7 | ▲1 | −11% (bajo su recta) | −17% | media |
 | 9 | MALLPLAZA (IPSA) | 76,1 | ▼1 | −0% (cerca de su recta) | −10% | alta |
