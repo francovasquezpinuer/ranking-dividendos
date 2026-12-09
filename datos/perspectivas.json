@@ -3,13 +3,13 @@
  "_fecha": "2026-12-09",
  "ANDINA-B": {
   "n": 4,
-  "r": "Franquicia Coca-Cola sólida en Chile, Brasil, Argentina y Paraguay; utilidad +17% a septiembre 2026 pese al alza del petróleo. Riesgos: Argentina, costos de combustible y deuda en UF.",
-  "f": "https://www.riotimesonline.com/coca-cola-andina-profit-up-7-5-percent-2026/"
+  "r": "Utilidad 3T26 +7% y +17% a septiembre, pero buena parte del alza viene del tipo de cambio (peso chileno débil frente a Brasil, Argentina y Paraguay). Muy defensiva, deuda neta ~1,1x EBITDA; P/U ~15,6x, rara vez da oportunidades (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM"
  },
  "ANDINA-A": {
   "n": 4,
-  "r": "Mismo negocio que la serie B: utilidad +17% a septiembre 2026; riesgos en Argentina, combustibles y deuda en UF.",
-  "f": "https://www.riotimesonline.com/coca-cola-andina-profit-up-7-5-percent-2026/"
+  "r": "Mismo negocio que la serie B: utilidad 3T26 +7% con ayuda del tipo de cambio, deuda muy baja (~1,1x EBITDA) y perfil defensivo.",
+  "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM"
  },
  "LIPIGAS": {
   "n": 4,
@@ -113,8 +113,8 @@
  },
  "HABITAT": {
   "n": 3,
-  "r": "AFP líder y muy rentable, pero la reforma de pensiones licitará afiliados a la AFP más barata, presionando sus comisiones (que son altas).",
-  "f": "https://www.emol.com/noticias/Economia/2026/09/04/1210545/licitacion-stock-afiliados-afp.html"
+  "r": "3T26: $16,5 por acción, el trimestre más bajo en 3 años por encaje negativo (pérdidas de derivados en renta fija); comisiones +3,2% y gastos controlados. P/U ~9,3x; la reforma licitará afiliados (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM"
  },
  "PROVIDA": {
   "n": 3,
@@ -168,8 +168,8 @@
  },
  "COLBUN": {
   "n": 4,
-  "r": "Generadora con buena cartera de contratos, baterías en construcción y Fenix en Perú; la caída de utilidad en 1S26 fue por costos únicos.",
-  "f": "https://www.df.cl/empresas/energia/colbun-reduce-a-la-mitad-sus-utilidades-semestrales-y-reconoce-costos"
+  "r": "Utilidad 3T26 US$72 millones (vs. 25 en 3T25, base débil) por más generación hidroeléctrica (+63%) y mejores precios en Perú; bajó su deuda a ~2,4x EBITDA y podría dar dividendo a fin de año (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM"
  },
  "SQM-B": {
   "n": 3,
@@ -198,8 +198,8 @@
  },
  "SOQUICOM": {
   "n": 3,
-  "r": "Distribuidora de fertilizantes filial de SQM, sin deuda, pero con ingresos planos y dependiente del agro chileno.",
-  "f": "https://simplywall.st/stock/snse/soquicom"
+  "r": "Filial de SQM sin deuda que reparte casi todo, pero no aprovechó el alza de fertilizantes y sus utilidades no crecen; se transa poco, por lo que su precio sube y baja brusco (cayó a ~$364) (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM"
  },
  "ENTEL": {
   "n": 4,
