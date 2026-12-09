@@ -1,4 +1,5 @@
 name: Actualizar ranking
+# La publicación (deploy-pages) a veces falla de forma pasajera; un nuevo push la reintenta.
 
 on:
   schedule:
