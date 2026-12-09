@@ -178,12 +178,23 @@ def debt_pts(r, mx=11):
 
 # ---------------------------------------------------------------- cálculos
 def fund_metrics(tk, f, fd, sec, po, ov=None):
-    """Crecimiento de utilidades (pendiente ÷ promedio), cobertura del dividendo con caja y ROE."""
+    """Crecimiento de utilidades (pendiente ÷ promedio, con los años cerrados más los últimos 12 meses), cobertura del dividendo con caja y ROE."""
     eg = cov = None
-    ni = [v for _, v in (f or {}).get("ni", [])]
-    if ov and "ni" in ov: ni = [v for _, v in (ov["ni"] or [])]
+    pts = (f or {}).get("ni", [])
+    if ov and "ni" in ov: pts = ov["ni"] or []
+    ni = [v for _, v in pts]
+    xs = list(range(len(ni)))
+    ttm = ((f or {}).get("ttm") or [None])[-1]
+    if ttm and pts and len(ni) >= 2 and ttm[1] is not None:
+        # utilidad de los últimos 12 meses: se agrega como un punto más, ubicado según los meses que pasaron desde el último cierre anual
+        try:
+            d1 = datetime.date.fromisoformat(str(pts[-1][0])[:10]); d2 = datetime.date.fromisoformat(str(ttm[0])[:10])
+            meses = (d2.year - d1.year) * 12 + d2.month - d1.month
+            if 0 < meses < 12: xs.append(len(ni) - 1 + meses / 12); ni = ni + [ttm[1]]
+        except ValueError:
+            pass
     if len(ni) >= 3:
-        m, b, _ = lin(list(range(len(ni))), ni); av = sum(ni) / len(ni)
+        m, b, _ = lin(xs, ni); av = sum(ni) / len(ni)
         eg = round(max(-1.0, min(1.0, m / av)), 4) if av > 0 else -1.0
     fin = sec == "Banca" or tk in FINS
     if fin:  # en bancos y financieras el flujo de caja no sirve: se usa utilidad ÷ dividendo (1 / payout)

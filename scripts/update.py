@@ -113,12 +113,14 @@ def uno(tk, cr, ahora):
     return tk, o, h
 
 
-TS_TYPES = ["annualNetIncomeCommonStockholders", "annualFreeCashFlow", "annualCashDividendsPaid"]
-TS_KEYS = {"annualNetIncomeCommonStockholders": "ni", "annualFreeCashFlow": "fcf", "annualCashDividendsPaid": "dp"}
+TS_TYPES = ["annualNetIncomeCommonStockholders", "annualFreeCashFlow", "annualCashDividendsPaid", "trailingNetIncomeCommonStockholders"]
+TS_KEYS = {"annualNetIncomeCommonStockholders": "ni", "annualFreeCashFlow": "fcf", "annualCashDividendsPaid": "dp",
+           "trailingNetIncomeCommonStockholders": "ttm"}  # ttm: utilidad de los últimos 12 meses (incluye el último trimestre informado)
+FUND_V = 2  # sube este número para forzar que fund.json se vuelva a descargar el mismo día
 
 
 def fundamentos(tk):
-    """Utilidad neta, flujo de caja libre y dividendos pagados anuales (últimos ~5 años) desde Yahoo."""
+    """Utilidad neta, flujo de caja libre y dividendos pagados anuales (últimos ~5 años) y utilidad de los últimos 12 meses, desde Yahoo."""
     sym = urllib.parse.quote(tk.replace(" ", "-") + ".SN")
     p2 = int(time.time()); p1 = p2 - 7 * 365 * 86400
     j = get_json(f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{sym}"
@@ -138,13 +140,13 @@ def actualizar_fundamentos(uni, ahora):
     ruta = os.path.join(SITE, "fund.json")
     fund = json.load(open(ruta)) if os.path.exists(ruta) else {}
     hoy = ahora.strftime("%Y-%m-%d")
-    if fund.get("_fecha") == hoy: return
+    if fund.get("_fecha") == hoy and fund.get("_v") == FUND_V: return
     with ThreadPoolExecutor(6) as ex:
         res = dict(ex.map(lambda u: fundamentos(u[0]), uni))
     n = 0
     for tk, o in res.items():
         if o: fund[tk] = o; n += 1
-    fund["_fecha"] = hoy
+    fund["_fecha"] = hoy; fund["_v"] = FUND_V
     json.dump(fund, open(ruta, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"fundamentos (utilidades, flujo de caja, dividendos pagados): {n}/{len(uni)}")
 

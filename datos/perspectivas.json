@@ -1,59 +1,279 @@
 {
- "_nota": "Perspectivas del negocio a 5-10 años (1 a 5): ventaja competitiva, tendencia de su industria y riesgos conocidos (concesiones, regulación, deuda, reestructuraciones). Puntaje = (nota − 1) → 0 a 4 pts. Las acciones sin evaluación reciben 3 (neutral, 2 pts). Revisión: octubre de 2026, con resultados y noticias 2025-2026.",
- "_fecha": "2026-10-10",
- "ANDINA-B": {"n": 4, "r": "Franquicia Coca-Cola sólida en Chile, Brasil, Argentina y Paraguay; EBITDA +17% en 1S26. Riesgos: Argentina débil y deuda en UF.", "f": "https://www.df.cl/empresas/industria/coca-cola-andina-reporta-alza-de-8-2-en-ventas-pero-timido-crecimiento-del"},
- "ANDINA-A": {"n": 4, "r": "Mismo negocio que la serie B: franquicia Coca-Cola sólida; riesgos en Argentina y deuda en UF.", "f": "https://www.df.cl/empresas/industria/coca-cola-andina-reporta-alza-de-8-2-en-ventas-pero-timido-crecimiento-del"},
- "LIPIGAS": {"n": 4, "r": "Líder en gas licuado con ~30% del EBITDA en Colombia, Perú y Ecuador; crece en GNL para transporte. Riesgo de largo plazo: electrificación de la calefacción.", "f": "https://www.portalminero.com/index.php/lipiandes-incrementa-237-su-ebitda-en-el-primer-trimestre-de-2026"},
- "ILC": {"n": 3, "r": "Utilidad récord 2025 apoyada en efectos puntuales (Ley Corta de isapres en Consalud, inversiones de Confuturo); las isapres siguen siendo un riesgo regulatorio.", "f": "https://www.latercera.com/pulso/noticia/ganancias-de-ilc-se-disparan-en-2025-impulsadas-por-el-mejor-resultado-de-consalud/"},
- "SCHWAGER": {"n": 3, "r": "Servicios mineros en alza (ingresos +41% en 1S26, contratos hasta 2032), pero es pequeña, depende mucho de Codelco y tiene poca historia de dividendos.", "f": "https://www.portalminero.com/index.php/schwager-consolida-solidos-resultados-en-el-primer-semestre-del-ano-producto-de-una-sostenida-planificacion-estrategica"},
- "PARAUCO": {"n": 4, "r": "Malls de alta calidad en Chile, Perú y Colombia con margen récord y plan de multifamily; riesgos: deuda ~4,5x EBITDA y dilución por aumento de capital.", "f": "https://www.valoraanalitik.com/?p=602360"},
- "ENELGXCH": {"n": 3, "r": "Generadora con buenos contratos y poca deuda, pero depende de la lluvia, de renovar contratos regulados y de precios bajos por la energía solar.", "f": "https://www.df.cl/mercados/bolsa-monedas/licitaciones-electricas-entran-a-la-puja-bursatil-engie-enel-y-colbun-se"},
- "CENCOMALLS": {"n": 4, "r": "Costanera Center y malls en Chile con deuda baja (~1,9x EBITDA) y ocupación de 97%; riesgos: menos turismo argentino y baja ocupación en Perú y Colombia.", "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/76433310/analisis_razonado_76433310_2026Q1.pdf"},
- "ZOFRI": {"n": 2, "r": "La concesión vence en 2030: la extensión a 2050 fue paralizada por el Gobierno (marzo 2026) y hay presión política para estatizarla.", "f": "https://www.df.cl/regiones/tarapaca/empresas/tras-intensa-polemica-gobierno-decide-paralizar-la-renovacion-anticipada-de"},
- "MALLPLAZA": {"n": 4, "r": "Malls líderes en Chile, Perú y Colombia (EBITDA +9,6% en 2T26) y compra de 8 malls en Colombia; riesgos: integrar esa compra y costo de la deuda.", "f": "https://www.revistaeconomia.com/mallplaza-eleva-su-ebitda-96-y-acelera-expansion-en-colombia/"},
- "CHILE": {"n": 4, "r": "Uno de los bancos más rentables y sólidos del país (ROE ~22%, capital holgado); expuesto al ciclo económico chileno.", "f": "https://www.nasdaq.com/articles/banco-de-chile-q1-earnings-call-highlights"},
- "BSANTANDER": {"n": 4, "r": "ROE líder (~25%) y muy eficiente; riesgos: más peso de consumo e hipotecas, y recuperación lenta del crédito a empresas.", "f": "https://finance.yahoo.com/markets/stocks/articles/banco-santander-chile-q1-earnings-160507003.html"},
- "BESALCO": {"n": 3, "r": "Constructora diversificada (obras, maquinaria, concesiones, inmobiliario) con mejor clasificación de riesgo; negocio cíclico y márgenes volátiles.", "f": "https://www.latercera.com/etiqueta/besalco/"},
- "IAM": {"n": 4, "r": "Controla ~50% de Aguas Andinas: monopolio regulado con tarifas 2025-2030 ya fijadas; crece poco y la sequía exige más inversión.", "f": "https://www.diariooficial.interior.gob.cl/publicaciones/2025/08/22/44231/01/2688387.pdf"},
- "AGUAS-A": {"n": 4, "r": "Monopolio regulado del agua en Santiago con tarifas 2025-2030 ya fijadas; crece poco y la megasequía exige más inversión.", "f": "https://www.diariooficial.interior.gob.cl/publicaciones/2025/08/22/44231/01/2688387.pdf"},
- "ITAUCL": {"n": 3, "r": "Mejorando (utilidad 2T26 +10%, mejor clasificación de S&P, salida de Colombia), pero su rentabilidad sigue bajo la de sus pares.", "f": "https://www.renta4.cl/content/dam/rentabanco/renta4chile/documentos/informes-semanales/Comparativo-Bancos-Mayo-2026-Renta4.pdf"},
- "BCI": {"n": 3, "r": "Banco sólido con baja morosidad, pero ROE ~17% (bajo Chile y Santander) y su filial en EE.UU. (City National) agrega volatilidad.", "f": "https://www.df.cl/mercados/banca-fintech/bci-reconoce-perdida-de-us-60-millones-en-su-operacion-en-eeuu-por"},
- "FALABELLA": {"n": 3, "r": "Recuperación fuerte (utilidad 2T26 +14%, volvió a pagar dividendo), pero la competencia del comercio electrónico y el consumo débil son riesgos reales.", "f": "https://infomercado.pe/falabella-logra-su-mejor-segundo-trimestre-operacional-con-utilidad-de-us242-millones/"},
- "LTM": {"n": 3, "r": "Líder regional saneado tras el Chapter 11 (deuda baja, recompras, dividendos), pero la industria aérea es muy cíclica y ya quebró en 2020.", "f": "https://www.renta4.cl/content/dam/rentabanco/renta4chile/documentos/informes-semanales/LTM_10082026_Renta4.pdf"},
- "INGEVEC": {"n": 3, "r": "Utilidad +49% y buena cartera de obras, pero construcción cíclica sin gran ventaja competitiva y dependiente de vivienda subsidiada.", "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/5984333/ingevec-cierra-primer-semestre-alza-494-utilidad-lidera-venta-viviendas-region-metropolitana"},
- "EISA": {"n": 4, "r": "Cartera de obras récord, 65% en minería favorecida por el cobre alto; riesgo: ciclo de inversión minera.", "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/5996358/echeverria-izquierdo-aumenta-43-ventas-primer-semestre-2026-impulsada-mineria-alcanza-backlog-record"},
- "SALFACORP": {"n": 3, "r": "Cartera robusta en minería, pero la utilidad cayó 30% en 1S26 por pérdidas en asociaciones; lo inmobiliario depende de leyes en trámite.", "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/5983415/salfacorp-cierra-primer-semestre-ganancia-atribuible-propietarios-17492-millones"},
- "HABITAT": {"n": 3, "r": "AFP líder y muy rentable, pero la reforma de pensiones licitará afiliados a la AFP más barata, presionando sus comisiones (que son altas).", "f": "https://www.emol.com/noticias/Economia/2026/09/04/1210545/licitacion-stock-afiliados-afp.html"},
- "PROVIDA": {"n": 3, "r": "Gran escala (MetLife), pero ingresos por comisiones a la baja, pierde afiliados y está expuesta a la licitación de la reforma de pensiones.", "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/76265736/analisis_razonado/analisis_razonado_76265736_2026Q2.pdf"},
- "ENELAM": {"n": 2, "r": "Su negocio pesa en distribución en Brasil, donde el regulador (Aneel) evalúa recomendar la caducidad de la concesión de Enel São Paulo.", "f": "https://www.correiodamanha.com.br/nacional/sao-paulo/estado-de-sao-paulo/2026/10/324963-aneel-adia-decisao-sobre-fim-da-concessao-da-enel-em-sao-paulo.html"},
- "PUCOBRE": {"n": 4, "r": "Cobre alto y el proyecto El Espino (91% de avance) impulsan su crecimiento; riesgos: un solo metal, costos al alza y deuda del proyecto.", "f": "https://www.reporteminero.cl/noticia/noticias/2026/08/pucobre-utilidades-primer-semestre-2026-cobre-el-espino"},
- "ENELCHILE": {"n": 4, "r": "Generación y distribución integradas con fuerte inversión en baterías 2026-28; riesgos: sequía y presión política sobre la distribución.", "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/5798607/enel-chile-anuncia-nuevo-plan-estrategico-2026-2028-fuerte-incremento-inversiones-segmento-generacion"},
- "RIPLEY": {"n": 3, "r": "Perú impulsa el crecimiento y bajó su deuda, pero la utilidad recurrente cae y en Chile enfrenta mucha competencia y riesgo de crédito.", "f": "https://quartr.com/events/ripley-corp-sa-ripley-q2-2026_FTPPEje8"},
- "QUINENCO": {"n": 4, "r": "Holding diversificado (Banco de Chile, CCU, Enex, SAAM) que amortigua la volatilidad naviera de CSAV/Hapag-Lloyd.", "f": "https://www.df.cl/empresas/industria/quinenco-reporta-leve-baja-en-resultados-trimestrales-por-impacto-de-la"},
- "FORUS": {"n": 3, "r": "Balance sólido y crecimiento internacional y digital, pero utilidad −27% en 2T26 por Chile y depende de licencias de marcas de terceros.", "f": "https://quartr.com/events/forus-sa-forus-q2-2026_FTgDxdgO"},
- "EMBONOR-B": {"n": 4, "r": "Franquicia Coca-Cola duradera; utilidad duplicada en 1S26. Riesgo principal: crisis cambiaria en Bolivia (~30% de los ingresos).", "f": "https://www.df.cl/empresas/resultados-de-empresas/coca-cola-embonor-duplica-sus-ganancias-a-junio-pese-a-caida-en-los"},
- "EMBONOR-A": {"n": 4, "r": "Mismo negocio que la serie B: franquicia Coca-Cola duradera; riesgo cambiario en Bolivia.", "f": "https://www.df.cl/empresas/resultados-de-empresas/coca-cola-embonor-duplica-sus-ganancias-a-junio-pese-a-caida-en-los"},
- "CENCOSUD": {"n": 3, "r": "Gran escala regional y programa de fidelización, pero pérdida neta en 2T26 por deuda en UF y tipo de cambio; competencia intensa y exposición a Argentina.", "f": "https://forbes.cl/negocios/2026-08-06/cencosud-acusa-golpe-en-utilidades-en-resultados-del-segundo-trimestre/"},
- "COLBUN": {"n": 4, "r": "Generadora con buena cartera de contratos, baterías en construcción y Fenix en Perú; la caída de utilidad en 1S26 fue por costos únicos.", "f": "https://www.df.cl/empresas/energia/colbun-reduce-a-la-mitad-sus-utilidades-semestrales-y-reconoce-costos"},
- "SQM-B": {"n": 3, "r": "Salar de bajo costo y litio recuperado, pero desde 2031 Codelco controla la sociedad conjunta (diluye a SQM) y el litio es muy cíclico.", "f": "https://www.emol.com/noticias/Economia/2026/08/19/1208917/sqm-utilidades-primer-semestre.html"},
- "SQM-A": {"n": 3, "r": "Mismo negocio que la serie B: salar de bajo costo, pero Codelco controla desde 2031 y el litio es muy cíclico.", "f": "https://www.emol.com/noticias/Economia/2026/08/19/1208917/sqm-utilidades-primer-semestre.html"},
- "VAPORES": {"n": 2, "r": "Es casi solo su participación en Hapag-Lloyd: pérdida en 1S26, industria muy cíclica y mucha flota nueva encargada que presiona las tarifas.", "f": "https://www.csav.com/wp-content/uploads/2026/08/CSAV-reporta-un-mejor-segundo-trimestre-gracias.pdf"},
- "ECL": {"n": 3, "r": "Deja el carbón en 2027 con baterías y renovables, pero deuda ~3,5x EBITDA, inversión alta y menores ventas a Codelco.", "f": "https://www.engie.cl/wp-content/uploads/2024/10/Press-Release-EECL-1H26-English-VF-2.pdf"},
- "SMU": {"n": 3, "r": "Buena escala en supermercados (Unimarc), pero compite fuerte con Walmart y Cencosud, y su plan de inversión puede presionar el dividendo.", "f": "https://www.df.cl/empresas/retail/efecto-tributario-y-plan-de-reestructuracion-llevan-a-las-ganancias-de-smu"},
- "SOQUICOM": {"n": 3, "r": "Distribuidora de fertilizantes filial de SQM, sin deuda, pero con ingresos planos y dependiente del agro chileno.", "f": "https://simplywall.st/stock/snse/soquicom"},
- "ENTEL": {"n": 4, "r": "Líder móvil en Chile y segundo en Perú; utilidad +39% en 2T26 y crecimiento en fibra. Riesgos: competencia e inversión alta en red.", "f": "https://www.df.cl/empresas/telecom-tecnologia/resultados-de-entel-suben-39-4-en-el-segundo-trimestre-y-alcanzan-los-26"},
- "CONCHATORO": {"n": 2, "r": "Marcas fuertes, pero el consumo mundial de vino cae, EE.UU. está débil (aranceles) y su deuda subió a ~3,1x EBITDA.", "f": "https://vinacyt.com/content/uploads/2026/08/vcyt-press-release-2q26-esp-1.pdf"},
- "CCU": {"n": 3, "r": "Muy dominante en Chile (EBITDA Chile +26% en 2T26), pero Argentina es volátil, el negocio de vino cae y tuvo pérdida en 2T26 por efectos no operacionales.", "f": "https://www.df.cl/empresas/industria/ccu-eleva-sus-perdidas-en-el-segundo-trimestre-pese-a-mejora-del-negocio-en"},
- "SONDA": {"n": 3, "r": "Servicios de TI con cartera de negocios creciente (EBITDA +21% en 1S26), pero márgenes bajos e historial irregular en Brasil.", "f": "https://www.sonda.com/en/detail-news/2026/07/24/sonda-raises-its-net-income-to-us-11-million-in-the-first-half-of-2026-us-7-4-million-higher-than-the-same-period-of-the-previous-year"},
- "COPEC": {"n": 4, "r": "Diversificada (combustibles, Abastible, Arauco) con utilidad 1S26 +63%; riesgo: deuda ~3,5x por el proyecto de celulosa Sucuriú.", "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/90690000/analisis_razonado/analisis_razonado_90690000_2026Q2.pdf"},
- "ANTARCHILE": {"n": 4, "r": "Controla Empresas Copec y sigue su buena tendencia; suma descuento de holding, poca liquidez y la deuda del proyecto Sucuriú.", "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/90690000/analisis_razonado/analisis_razonado_90690000_2026Q2.pdf"},
- "CAP": {"n": 2, "r": "Cerró la siderúrgica Huachipato, sigue con pérdidas en 1S26 y el precio del hierro baja con nueva oferta mundial (Simandou).", "f": "https://www.reporteminero.cl/noticia/noticias/2026/08/grupo-cap-ebitda-primer-semestre-2026-mineria"},
- "CMPC": {"n": 3, "r": "Celulosa de bajo costo y diversificada, pero utilidad 1S26 −74%, deuda ~4,2x EBITDA y megaproyecto en Brasil aún sin licencia ambiental.", "f": "https://www.theclinic.cl/2026/09/06/la-compleja-ruta-de-cmpc-en-brasil-para-su-proyecto-estrella-natureza/"},
- "INVERCAP": {"n": 2, "r": "Holding que depende de CAP: pérdida en 1S26, sin dividendos recibidos de CAP y acciones de CAP prendadas por créditos.", "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/96708470/analisis_razonado/analisis_razonado_96708470_2026Q2.pdf"},
- "HITES": {"n": 2, "r": "En recuperación, pero aún con pérdidas, financiamiento caro y riesgo de crédito de consumo.", "f": "https://www.df.cl/senal-df/en-la-mente-del-cfo/luis-enrique-fischer-cfo-hites-hace-ano-y-medio-decian-que-era-imposible"},
- "PAMPA": {"n": 3, "r": "Holding sobre SQM, que gana mucho con el litio en 2026; riesgos: Codelco controla desde 2031, deuda propia del holding y descuento.", "f": "https://www.df.cl/empresas/mineria/sqm-dispara-sus-ganancias-un-165-en-el-primer-trimestre-de-2026-impulsada"},
- "SOCOVESA": {"n": 2, "r": "Tres años de pérdidas (espera volver a ganar en 2027); inmobiliario cíclico y sensible a tasas, sin dividendos cercanos.", "f": "https://www.latercera.com/pulso/noticia/socovesa-espera-terminar-este-ano-con-la-racha-de-perdidas-y-ve-el-contexto-nacional-con-senales-que-son-favorables/"},
- "MASISA": {"n": 1, "r": "Reestructuró su deuda en 2026 y aprobó un gran aumento de capital para prepagar pasivos: alta dilución y dividendos improbables.", "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/96802690/hechos_relevantes/hechos_relevantes_96802690_2026Q2.pdf"},
- "LAS CONDES": {"n": 1, "r": "Irregularidades contables, pérdidas persistentes y aumentos de capital sucesivos; nuevos dueños y recién un EBITDA positivo en 1T26.", "f": "https://www.df.cl/empresas/salud/clc-publica-sus-resultados-2025-redujo-perdidas-un-39-crecieron-las"},
- "MINERA": {"n": 3, "r": "Holding con 49% de Colbún (buen negocio eléctrico) y acciones de CMPC, que hoy la frena; descuento de holding.", "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/90412000/analisis_razonado_90412000_2025Q4.pdf"}
+ "_nota": "Perspectivas del negocio a 5-10 años (1 a 5): ventaja competitiva, tendencia de su industria y riesgos conocidos (concesiones, regulación, deuda, reestructuraciones). Puntaje = (nota − 1) → 0 a 4 pts. Las acciones sin evaluación reciben 3 (neutral, 2 pts). Revisión: diciembre de 2026, con los resultados del tercer trimestre de 2026.",
+ "_fecha": "2026-12-09",
+ "ANDINA-B": {
+  "n": 4,
+  "r": "Franquicia Coca-Cola sólida en Chile, Brasil, Argentina y Paraguay; utilidad +17% a septiembre 2026 pese al alza del petróleo. Riesgos: Argentina, costos de combustible y deuda en UF.",
+  "f": "https://www.riotimesonline.com/coca-cola-andina-profit-up-7-5-percent-2026/"
+ },
+ "ANDINA-A": {
+  "n": 4,
+  "r": "Mismo negocio que la serie B: utilidad +17% a septiembre 2026; riesgos en Argentina, combustibles y deuda en UF.",
+  "f": "https://www.riotimesonline.com/coca-cola-andina-profit-up-7-5-percent-2026/"
+ },
+ "LIPIGAS": {
+  "n": 4,
+  "r": "Líder en gas licuado con ~30% del EBITDA en Colombia, Perú y Ecuador; crece en GNL para transporte. Riesgo de largo plazo: electrificación de la calefacción.",
+  "f": "https://www.portalminero.com/index.php/lipiandes-incrementa-237-su-ebitda-en-el-primer-trimestre-de-2026"
+ },
+ "ILC": {
+  "n": 3,
+  "r": "3T26: salud (isapres) y banca resisten, pero pensiones más débil; la utilidad récord de 2025 tuvo efectos puntuales.",
+  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6112603/resultados-3t26-ilc-reflejan-resiliencia-negocios-salud-banca-compensando-parcialmente-mayor-debilidad-pensiones"
+ },
+ "SCHWAGER": {
+  "n": 3,
+  "r": "Servicios mineros en alza (ingresos +37% y utilidad +30% a sep-2026, cartera hasta 2032), pero es pequeña y depende mucho de pocos clientes mineros.",
+  "f": "https://reporteminero.cl/noticia/noticias/2026/11/schwager-multiplica-ingresos-cartera-minera-2032"
+ },
+ "PARAUCO": {
+  "n": 4,
+  "r": "Utilidad 3T26 +30% e ingresos +19% con malls en Chile, Perú y Colombia y nuevos proyectos (Chicureo, Quilín); riesgo: deuda ~4,5x EBITDA.",
+  "f": "https://www.peru-retail.com/parque-arauco-elevo-sus-utilidades-30-3-y-supero-los-us37-millones-en-el-tercer-trimestre-de-2026/"
+ },
+ "ENELGXCH": {
+  "n": 3,
+  "r": "Matriz Enel Chile con utilidad +11% a sep-2026, pero bajos precios spot, devolución por el error tarifario de la CNE y dependencia de la lluvia.",
+  "f": "https://kalkine.com/news/announcements/enel-chile-q3-2026-net-income-rises-107-to-us390m"
+ },
+ "CENCOMALLS": {
+  "n": 5,
+  "r": "3T26: utilidad +29%, ingresos +15%, EBITDA +16% y ocupación 96,8%, con deuda baja y expansión en Perú y Colombia. Riesgo: consumo chileno débil.",
+  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6079826/cenco-malls-eleva-29-utilidades-consolida-liderazgo-operacional-expansion"
+ },
+ "ZOFRI": {
+  "n": 2,
+  "r": "La concesión vence en 2030: la extensión a 2050 fue paralizada por el Gobierno (marzo 2026) y hay presión política para estatizarla.",
+  "f": "https://www.df.cl/regiones/tarapaca/empresas/tras-intensa-polemica-gobierno-decide-paralizar-la-renovacion-anticipada-de"
+ },
+ "MALLPLAZA": {
+  "n": 4,
+  "r": "3T26: ingresos +6,5% y EBITDA +8,7%, compra de 8 malls en Colombia; la utilidad a septiembre cae 27% (base 2025 alta). Riesgo: integrar Colombia y deuda.",
+  "f": "https://www.theclinic.cl/2026/11/03/mallplaza-aumenta-sus-ingresos-en-el-tercer-trimestre-por-negocio-de-estacionamientos-y-outlet-pero-el-ano-sigue-en-terreno-negativo-utilidades-caen-27-a-septiembre/"
+ },
+ "CHILE": {
+  "n": 4,
+  "r": "Banco más rentable del país, pero la utilidad a sep-2026 crece solo 2,2% y el ROE del 3T bajó a ~20% por menor aporte de la UF.",
+  "f": "https://oespecialista.safra.com.br/analise/banco-de-chile-resultados-3t26-nim-credito-misto/"
+ },
+ "BSANTANDER": {
+  "n": 4,
+  "r": "Utilidad +11,9% a sep-2026 con ROAE 24,5%, favorecida por la mayor inflación (UF); riesgo: calidad del crédito de consumo.",
+  "f": "https://www.sec.gov/Archives/edgar/data/0001027552/000102755226000127/mncsept26.htm"
+ },
+ "BESALCO": {
+  "n": 3,
+  "r": "Constructora diversificada (obras, maquinaria, concesiones, inmobiliario) con mejor clasificación de riesgo; negocio cíclico y márgenes volátiles.",
+  "f": "https://www.latercera.com/etiqueta/besalco/"
+ },
+ "IAM": {
+  "n": 4,
+  "r": "Controla ~50% de Aguas Andinas, que sube utilidad 8,2% a sep-2026 con tarifas reajustadas; crece poco y la sequía exige inversión.",
+  "f": "https://elmostrador.cl/mercados/2026/11/26/aguas-andinas-eleva-sus-ganancias-con-mayores-tarifas-y-un-consumo-casi-estancado"
+ },
+ "AGUAS-A": {
+  "n": 4,
+  "r": "Utilidad +8,2% y EBITDA +8,9% a sep-2026 por reajustes de tarifas (protege de la inflación); consumo casi plano (+0,4%) y fuerte inversión por la sequía.",
+  "f": "https://elmostrador.cl/mercados/2026/11/26/aguas-andinas-eleva-sus-ganancias-con-mayores-tarifas-y-un-consumo-casi-estancado"
+ },
+ "ITAUCL": {
+  "n": 3,
+  "r": "Mejora clara (utilidad 3T26 +26%, sube su meta de colocaciones), pero su rentabilidad aún es menor que la de los líderes.",
+  "f": "https://www.df.cl/senal-df/en-la-mente-del-cfo/emiliano-muratore-cfo-itau-chile-el-banco-despego-y-esta-tomando-mucha"
+ },
+ "BCI": {
+  "n": 3,
+  "r": "Utilidad +13,8% a sep-2026 y buen crecimiento de colocaciones, pero ROE menor que Chile y Santander y riesgo en su filial de EE.UU.",
+  "f": "https://ecosistemastartup.com/?p=127492"
+ },
+ "FALABELLA": {
+  "n": 3,
+  "r": "Utilidad 3T26 +18% (US$196 millones) con banco y online creciendo, pero la competencia del comercio electrónico sigue fuerte.",
+  "f": "https://www.theclinic.cl/2026/11/10/grupo-falabella-eleva-sus-ganancias-18-y-sus-clientes-activos-llegan-a-88-millones-en-la-region/"
+ },
+ "LTM": {
+  "n": 3,
+  "r": "Utilidad 3T26 de US$441 millones (+16%), saneada y con dividendos, pero la industria aérea es muy cíclica (combustible, demanda).",
+  "f": "https://www.larepublica.co/empresas/mallplaza-reporto-ingresos-cercanos-a-us-532-6-millones-hasta-septiembre-4517643"
+ },
+ "INGEVEC": {
+  "n": 3,
+  "r": "Utilidad +27% a sep-2026, pero construcción cíclica sin gran ventaja competitiva.",
+  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6081877/ingevec-eleva-utilidad-271-septiembre"
+ },
+ "EISA": {
+  "n": 4,
+  "r": "Cartera de obras récord, 65% en minería favorecida por el cobre alto; riesgo: ciclo de inversión minera.",
+  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/5996358/echeverria-izquierdo-aumenta-43-ventas-primer-semestre-2026-impulsada-mineria-alcanza-backlog-record"
+ },
+ "SALFACORP": {
+  "n": 2,
+  "r": "Cargo de $29.700 millones por sobrecostos en Nueva Centinela dejó pérdida en el 3T26; la cartera minera es buena, pero los márgenes son volátiles.",
+  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6091394/salfacorp-anuncia-impacto-negativo-29700-millones-sobrecostos-proyecto-epc-concentradora-centinela"
+ },
+ "HABITAT": {
+  "n": 3,
+  "r": "AFP líder y muy rentable, pero la reforma de pensiones licitará afiliados a la AFP más barata, presionando sus comisiones (que son altas).",
+  "f": "https://www.emol.com/noticias/Economia/2026/09/04/1210545/licitacion-stock-afiliados-afp.html"
+ },
+ "PROVIDA": {
+  "n": 3,
+  "r": "Gran escala (MetLife), pero ingresos por comisiones a la baja, pierde afiliados y está expuesta a la licitación de la reforma de pensiones.",
+  "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/76265736/analisis_razonado/analisis_razonado_76265736_2026Q2.pdf"
+ },
+ "ENELAM": {
+  "n": 2,
+  "r": "Utilidad +41% a sep-2026 (Colombia, Brasil), pero la mayoría de la Aneel apoya recomendar la caducidad de Enel São Paulo; decide el Ministerio de Minas y Energía.",
+  "f": "https://viva.com.br/noticias/maioria-da-aneel-e-favoravel-a-encerrar-contrato-da-enel-em-sao-paulo.html"
+ },
+ "PUCOBRE": {
+  "n": 4,
+  "r": "Cobre alto y el proyecto El Espino (91% de avance) impulsan su crecimiento; riesgos: un solo metal, costos al alza y deuda del proyecto.",
+  "f": "https://www.reporteminero.cl/noticia/noticias/2026/08/pucobre-utilidades-primer-semestre-2026-cobre-el-espino"
+ },
+ "ENELCHILE": {
+  "n": 4,
+  "r": "Utilidad +10,7% a sep-2026 (US$390 millones) e inversión en baterías; riesgos: bajos precios spot, sequía y el error tarifario de la CNE.",
+  "f": "https://kalkine.com/news/announcements/enel-chile-q3-2026-net-income-rises-107-to-us390m"
+ },
+ "RIPLEY": {
+  "n": 3,
+  "r": "Utilidad 3T26 +53% por Banco Ripley y Perú, pero retail Chile cae (ventas −7%).",
+  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6096322/ripley-corp-aumento-utilidad-neta-532-tercer-trimestre-impulsada-banco-ripley-chile-negocios-peru"
+ },
+ "QUINENCO": {
+  "n": 4,
+  "r": "Utilidad +5% a sep-2026 con un portafolio diversificado (Banco de Chile, CCU, Enex, SAAM) que amortigua la volatilidad naviera de CSAV.",
+  "f": "https://www.riotimesonline.com/quinenco-nine-month-profit-rises-5-percent-2026/"
+ },
+ "FORUS": {
+  "n": 3,
+  "r": "Balance sólido y crecimiento internacional y digital, pero utilidad −27% en 2T26 por Chile y depende de licencias de marcas de terceros.",
+  "f": "https://quartr.com/events/forus-sa-forus-q2-2026_FTgDxdgO"
+ },
+ "EMBONOR-B": {
+  "n": 4,
+  "r": "Utilidad x2,4 a sep-2026 y dividendo de $80, pero más de la mitad del alza vino de Bolivia (tipo de cambio) y en Chile el EBITDA cayó 2,3%.",
+  "f": "https://www.elmostrador.cl/el-semanal/2026/11/30/jorge-quiroz-llegada-la-hora-aparece-el-hombre/"
+ },
+ "EMBONOR-A": {
+  "n": 4,
+  "r": "Mismo negocio que la serie B: franquicia Coca-Cola duradera; riesgo cambiario en Bolivia.",
+  "f": "https://www.df.cl/empresas/resultados-de-empresas/coca-cola-embonor-duplica-sus-ganancias-a-junio-pese-a-caida-en-los"
+ },
+ "CENCOSUD": {
+  "n": 3,
+  "r": "Gran escala regional y programa de fidelización, pero pérdida neta en 2T26 por deuda en UF y tipo de cambio; competencia intensa y exposición a Argentina.",
+  "f": "https://forbes.cl/negocios/2026-08-06/cencosud-acusa-golpe-en-utilidades-en-resultados-del-segundo-trimestre/"
+ },
+ "COLBUN": {
+  "n": 4,
+  "r": "Generadora con buena cartera de contratos, baterías en construcción y Fenix en Perú; la caída de utilidad en 1S26 fue por costos únicos.",
+  "f": "https://www.df.cl/empresas/energia/colbun-reduce-a-la-mitad-sus-utilidades-semestrales-y-reconoce-costos"
+ },
+ "SQM-B": {
+  "n": 3,
+  "r": "Salar de bajo costo y litio recuperado, pero desde 2031 Codelco controla la sociedad conjunta (diluye a SQM) y el litio es muy cíclico.",
+  "f": "https://www.emol.com/noticias/Economia/2026/08/19/1208917/sqm-utilidades-primer-semestre.html"
+ },
+ "SQM-A": {
+  "n": 3,
+  "r": "Mismo negocio que la serie B: salar de bajo costo, pero Codelco controla desde 2031 y el litio es muy cíclico.",
+  "f": "https://www.emol.com/noticias/Economia/2026/08/19/1208917/sqm-utilidades-primer-semestre.html"
+ },
+ "VAPORES": {
+  "n": 2,
+  "r": "Repunte fuerte en el 3T26 (utilidad US$291 millones por mejores tarifas de Hapag-Lloyd), pero a septiembre gana menos que 2025 y la industria sigue con exceso de flota.",
+  "f": "https://www.portalfruticola.com/noticias/2026/11/20/csav-revierte-perdidas/"
+ },
+ "ECL": {
+  "n": 3,
+  "r": "Deja el carbón en 2027 con baterías y renovables, pero deuda ~3,5x EBITDA, inversión alta y menores ventas a Codelco.",
+  "f": "https://www.engie.cl/wp-content/uploads/2024/10/Press-Release-EECL-1H26-English-VF-2.pdf"
+ },
+ "SMU": {
+  "n": 2,
+  "r": "3T26 con pérdida neta por resultados no operacionales y menor margen; ingresos solo +3%. Compite fuerte con Walmart y Cencosud.",
+  "f": "https://quartr.com/events/smu-sa-smu-q3-2026_FTsND6Zl"
+ },
+ "SOQUICOM": {
+  "n": 3,
+  "r": "Distribuidora de fertilizantes filial de SQM, sin deuda, pero con ingresos planos y dependiente del agro chileno.",
+  "f": "https://simplywall.st/stock/snse/soquicom"
+ },
+ "ENTEL": {
+  "n": 4,
+  "r": "Utilidad +19% a sep-2026 y venta de Entel Perú cerrada (dividendo especial de $2.100); queda como empresa solo de Chile, más chica y con competencia fuerte.",
+  "f": "https://www.redimin.cl/entel-gana-32-330-millones-en-el-tercer-trimestre-y-eleva-un-19-sus-utilidades-acumuladas"
+ },
+ "CONCHATORO": {
+  "n": 2,
+  "r": "Marcas fuertes, pero el consumo mundial de vino cae, EE.UU. está débil (aranceles) y su deuda subió a ~3,1x EBITDA.",
+  "f": "https://vinacyt.com/content/uploads/2026/08/vcyt-press-release-2q26-esp-1.pdf"
+ },
+ "CCU": {
+  "n": 3,
+  "r": "Muy dominante en Chile (EBITDA Chile +26% en 2T26), pero Argentina es volátil, el negocio de vino cae y tuvo pérdida en 2T26 por efectos no operacionales.",
+  "f": "https://www.df.cl/empresas/industria/ccu-eleva-sus-perdidas-en-el-segundo-trimestre-pese-a-mejora-del-negocio-en"
+ },
+ "SONDA": {
+  "n": 3,
+  "r": "EBITDA +16% e ingresos +11% a sep-2026 y aumento de capital de US$53 millones, pero márgenes bajos y utilidad pequeña e irregular.",
+  "f": "https://www.revistaeconomia.com/sonda-eleva-sus-ingresos-un-108-llegando-a-us-1-145-y-su-ebitda-crece-159-llegando-a-us941-millones-a-septiembre-de-2026/"
+ },
+ "COPEC": {
+  "n": 4,
+  "r": "Utilidad 3T26 +46% (US$289 millones) y +58% a septiembre por energía y forestal; riesgo: deuda por el proyecto Sucuriú y precio de la celulosa.",
+  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6081566/empresas-copec-eleva-utilidad-58-alcanza-us1001-millones-septiembre"
+ },
+ "ANTARCHILE": {
+  "n": 4,
+  "r": "Controla Empresas Copec, cuya utilidad sube 58% a sep-2026; suma descuento de holding, poca liquidez y la deuda del proyecto Sucuriú.",
+  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6081566/empresas-copec-eleva-utilidad-58-alcanza-us1001-millones-septiembre"
+ },
+ "CAP": {
+  "n": 2,
+  "r": "Cerró la siderúrgica Huachipato, sigue con pérdidas en 1S26 y el precio del hierro baja con nueva oferta mundial (Simandou).",
+  "f": "https://www.reporteminero.cl/noticia/noticias/2026/08/grupo-cap-ebitda-primer-semestre-2026-mineria"
+ },
+ "CMPC": {
+  "n": 3,
+  "r": "Celulosa de bajo costo y diversificada, pero utilidad 1S26 −74%, deuda ~4,2x EBITDA y megaproyecto en Brasil aún sin licencia ambiental.",
+  "f": "https://www.theclinic.cl/2026/09/06/la-compleja-ruta-de-cmpc-en-brasil-para-su-proyecto-estrella-natureza/"
+ },
+ "INVERCAP": {
+  "n": 2,
+  "r": "Holding que depende de CAP: pérdida en 1S26, sin dividendos recibidos de CAP y acciones de CAP prendadas por créditos.",
+  "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/96708470/analisis_razonado/analisis_razonado_96708470_2026Q2.pdf"
+ },
+ "HITES": {
+  "n": 2,
+  "r": "En recuperación, pero aún con pérdidas, financiamiento caro y riesgo de crédito de consumo.",
+  "f": "https://www.df.cl/senal-df/en-la-mente-del-cfo/luis-enrique-fischer-cfo-hites-hace-ano-y-medio-decian-que-era-imposible"
+ },
+ "PAMPA": {
+  "n": 3,
+  "r": "Holding sobre SQM, que gana mucho con el litio en 2026; riesgos: Codelco controla desde 2031, deuda propia del holding y descuento.",
+  "f": "https://www.df.cl/empresas/mineria/sqm-dispara-sus-ganancias-un-165-en-el-primer-trimestre-de-2026-impulsada"
+ },
+ "SOCOVESA": {
+  "n": 2,
+  "r": "Tres años de pérdidas (espera volver a ganar en 2027); inmobiliario cíclico y sensible a tasas, sin dividendos cercanos.",
+  "f": "https://www.latercera.com/pulso/noticia/socovesa-espera-terminar-este-ano-con-la-racha-de-perdidas-y-ve-el-contexto-nacional-con-senales-que-son-favorables/"
+ },
+ "MASISA": {
+  "n": 1,
+  "r": "Reestructuró su deuda en 2026 y aprobó un gran aumento de capital para prepagar pasivos: alta dilución y dividendos improbables.",
+  "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/96802690/hechos_relevantes/hechos_relevantes_96802690_2026Q2.pdf"
+ },
+ "LAS CONDES": {
+  "n": 1,
+  "r": "Irregularidades contables, pérdidas persistentes y aumentos de capital sucesivos; nuevos dueños y recién un EBITDA positivo en 1T26.",
+  "f": "https://www.df.cl/empresas/salud/clc-publica-sus-resultados-2025-redujo-perdidas-un-39-crecieron-las"
+ },
+ "MINERA": {
+  "n": 3,
+  "r": "Holding con 49% de Colbún (buen negocio eléctrico) y acciones de CMPC, que hoy la frena; descuento de holding.",
+  "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/90412000/analisis_razonado_90412000_2025Q4.pdf"
+ }
 }
