@@ -1,0 +1,26 @@
+name: consulta
+on: push
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    if: contains(github.event.head_commit.message, '[consulta]')
+    steps:
+      - run: |
+          python3 - <<'P' || true
+          import json, urllib.request, time
+          H={"User-Agent":"Mozilla/5.0"}
+          out=[]
+          for tk in ["AGUAS-A","IAM","CENCOMALLS","ANDINA-B","CHILE","SALFACORP","MINERA","QUINENCO"]:
+              try:
+                  p2=int(time.time()); p1=p2-3*365*86400
+                  u=f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{tk}.SN?symbol={tk}.SN&type=trailingNetIncomeCommonStockholders,quarterlyNetIncomeCommonStockholders&period1={p1}&period2={p2}&merge=false&padTimeSeries=true"
+                  j=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=20))
+                  s=[]
+                  for res in j["timeseries"]["result"]:
+                      t=res["meta"]["type"][0]
+                      pts=[(x["asOfDate"],x["reportedValue"]["raw"]) for x in (res.get(t) or []) if x and x.get("reportedValue")]
+                      s.append(t[:9]+":"+",".join(f"{d}={v/1e9:.1f}" for d,v in pts[-5:]))
+                  out.append(tk+" "+" ".join(s))
+              except Exception as e: out.append(f"{tk};err {e}")
+          print("::notice::"+" | ".join(out))
+          P
