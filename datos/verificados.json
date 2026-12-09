@@ -812,5 +812,42 @@
   "nota": "Yahoo ajustaba la serie por el aumento de capital de 2026 y omitía el provisorio de 2023 ($9,41). Payout: 50% de la utilidad en 2022-2024 y 30% en 2025.",
   "fuente": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/83628100/hechos_relevantes/hechos_relevantes_83628100_2024Q3.pdf",
   "verificado": "2026-10-15"
+ },
+ "NTGCLGAS": {
+  "div": {
+   "2021": 16,
+   "2022": 7,
+   "2023": 29,
+   "2024": 62,
+   "2025": 44
+  },
+  "po": 0.36,
+  "eventuales": [
+   [
+    "2025-12-10",
+    54
+   ]
+  ],
+  "nota": "Verificado con la empresa: en dic-2025 pagó $79, de los cuales $54 fueron un dividendo EVENTUAL (utilidades de años anteriores) y $25 provisorio; se excluye el eventual. Regulares: $62 en 2024 y $19 + $25 en 2025. La utilidad cayó de $220 mil millones (2024) a $147 mil millones (2025), y con cargo a 2025 solo repartió ~36% como dividendo regular.",
+  "fuente": "https://www.diarioestrategia.cl/texto-diario/mostrar/5685884/naturgy-chile-gas-natural-sa-acordo-distribuir-dividendo-provisorio-eventual",
+  "verificado": "2026-12-09"
+ },
+ "PEHUENCHE": {
+  "div": {
+   "2024": 251.36
+  },
+  "po": 1.0,
+  "nota": "Verificado con la Bolsa de Santiago: Yahoo omitía el dividendo definitivo de mayo 2024 ($88,93); 2024 suma $251,36 (no $162). Reparte prácticamente el 100% de la utilidad en tres pagos al año (enero, mayo y octubre), fijados en dólares. Controlada por Enel Generación (~92,7%).",
+  "fuente": "https://www.bolsadesantiago.com/resumen_instrumento/PEHUENCHE",
+  "verificado": "2026-12-09"
+ },
+ "BICE": {
+  "div": {
+   "2021": 7.4115
+  },
+  "po": 0.5,
+  "nota": "Verificado con BICECORP: en sep-2021 se pagó un provisorio y un EVENTUAL del mismo monto; se excluye el eventual. El pago de abril 2025 ($22,5) fue el 100% de la utilidad 2024 (año de la fusión con Security), por eso 2025 se ve alto; en mayo 2026 pagó $10,45, ~50% de la utilidad 2025. Montos ajustados por el canje de acciones de 2025.",
+  "fuente": "https://www.bicecorp.com/investor-relations/informacion-financiera/historia-de-split-y-dividendos",
+  "verificado": "2026-12-09"
  }
 }

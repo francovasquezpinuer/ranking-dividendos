@@ -136,14 +136,19 @@ def fixes(base, yrs):
         if b["p"] is not None and (b["p"] > 2): b["p"] = None
 
 
-def aplicar_verificados(base, verif, yrs):
-    """Reemplaza datos de Yahoo por datos verificados con fuentes primarias (dividendos regulares por año y payout)."""
+def aplicar_verificados(base, verif, yrs, hoy=None, frescos=None):
+    """Reemplaza datos de Yahoo por datos verificados con fuentes primarias (dividendos regulares por año y payout).
+    "eventuales": [[fecha de corte, monto], ...] se descuentan del dividendo de los últimos 12 meses mientras la fecha esté en ese período
+    (solo si el dato de hoy vino fresco de Yahoo, para no descontarlo dos veces)."""
     for tk, ov in (verif or {}).items():
         if tk.startswith("_") or tk not in base: continue
         b = base[tk]
         for y, val in (ov.get("div") or {}).items():
             if int(y) in yrs: b["dy"][yrs.index(int(y))] = val
         if "po" in ov: b["p"] = ov["po"]
+        if hoy and b.get("t") and (frescos is None or tk in frescos):
+            for f, monto in ov.get("eventuales") or []:
+                if 0 <= (hoy - datetime.date.fromisoformat(f)).days < 365: b["t"] = round(max(0.0, b["t"] - monto), 4)
 
 
 # ---------------------------------------------------------------- deuda: escalas por sector (según clasificadoras de riesgo)
@@ -803,7 +808,8 @@ def main():
     now = ahora_cl(fecha)
     yrs = [now.year - 5 + i for i in range(5)]
     fixes(base, yrs)
-    aplicar_verificados(base, verif, yrs)
+    frescos = None if a.full else {tk for tk in base if tk not in sin}
+    aplicar_verificados(base, verif, yrs, now.date(), frescos)
     rows = aplicar_persp(compute(base, fund, verif), persp); ok = rank(rows)
     hoy = now.strftime("%Y-%m-%d")
     hist = {}
