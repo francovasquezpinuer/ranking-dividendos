@@ -1,0 +1,60 @@
+name: consulta
+on: push
+permissions:
+  contents: write
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    if: contains(github.event.head_commit.message, '[consulta]')
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'P'
+          import json, urllib.request, urllib.parse, http.cookiejar, statistics, time
+          jar=http.cookiejar.CookieJar(); op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+          op.addheaders=[("User-Agent","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"),("Accept","application/json")]
+          def get(u,data=None):
+              for k in range(3):
+                  try:
+                      req=urllib.request.Request(u,data=data,headers={"Content-Type":"application/json"} if data else {})
+                      return json.load(op.open(req,timeout=25))
+                  except Exception as e: err=e; time.sleep(2)
+              print("ERR",u[:90],err); return None
+          try: op.open("https://fc.yahoo.com",timeout=20)
+          except Exception: pass
+          cr=op.open("https://query1.finance.yahoo.com/v1/test/getcrumb",timeout=20).read().decode()
+          uni={x[0] for x in json.load(open("universo.json"))}
+          quotes=[]
+          for off in range(0,1000,250):
+              body={"size":250,"offset":off,"sortField":"intradaymarketcap","sortType":"DESC","quoteType":"EQUITY",
+                    "query":{"operator":"AND","operands":[{"operator":"eq","operands":["exchange","SGO"]}]},"userId":"","userIdType":"guid"}
+              j=get(f"https://query1.finance.yahoo.com/v1/finance/screener?crumb={urllib.parse.quote(cr)}&lang=en-US&region=US",json.dumps(body).encode())
+              q=((((j or {}).get("finance") or {}).get("result") or [{}])[0]).get("quotes") or []
+              quotes+=q
+              if len(q)<250: break
+          print("screener:",len(quotes))
+          out=[]
+          for q in quotes:
+              sym=q.get("symbol",""); tk=sym[:-3].replace("-"," ") if sym.endswith(".SN") else sym
+              e={"sym":sym,"tk":tk,"name":q.get("longName") or q.get("shortName"),"cap":q.get("marketCap"),"px":q.get("regularMarketPrice"),
+                 "cur":q.get("currency"),"en":tk in uni or tk.replace(" ","-") in uni}
+              if not e["en"]:
+                  s=urllib.parse.quote(sym)
+                  j=get(f"https://query1.finance.yahoo.com/v10/finance/quoteSummary/{s}?modules=assetProfile,summaryDetail&crumb={urllib.parse.quote(cr)}")
+                  r=(((j or {}).get("quoteSummary") or {}).get("result") or [{}])[0] or {}
+                  ap=r.get("assetProfile") or {}; e["sector"]=ap.get("sector"); e["ind"]=ap.get("industry")
+                  sd=r.get("summaryDetail") or {}; e["dy"]=(sd.get("dividendYield") or {}).get("raw")
+                  j=get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?range=1y&interval=1d")
+                  rr=(((j or {}).get("chart") or {}).get("result") or [None])[0]
+                  if rr and rr.get("indicators"):
+                      qq=rr["indicators"]["quote"][0]; m=[c*v for c,v in zip(qq.get("close") or [],qq.get("volume") or []) if c is not None and v is not None]
+                      e["med"]=round(statistics.median(m)) if m else None; e["dias"]=len(m)
+                  j=get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?range=6y&interval=1mo")
+                  rr=(((j or {}).get("chart") or {}).get("result") or [None])[0]
+                  e["meses"]=len([c for c in ((rr or {}).get("indicators",{}).get("quote",[{}])[0].get("close") or []) if c is not None]) if rr else 0
+              out.append(e)
+          json.dump(out,open("sgo.json","w"),ensure_ascii=False,indent=0)
+          print("nuevas:",sum(1 for e in out if not e["en"]))
+          P
+          git config user.name ranking-bot; git config user.email ranking-bot@users.noreply.github.com
+          git add sgo.json; git commit -m "Lista SGO (temporal)"; git pull --rebase -q; git push
