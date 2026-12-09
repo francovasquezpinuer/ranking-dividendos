@@ -28,8 +28,8 @@
  },
  "PARAUCO": {
   "n": 4,
-  "r": "Utilidad 3T26 +30% e ingresos +19% con malls en Chile, Perú y Colombia y nuevos proyectos (Chicureo, Quilín); riesgo: deuda ~4,5x EBITDA.",
-  "f": "https://www.peru-retail.com/parque-arauco-elevo-sus-utilidades-30-3-y-supero-los-us37-millones-en-el-tercer-trimestre-de-2026/"
+  "r": "3T26: el mejor tercer trimestre de su historia: utilidad +30%, arriendos +17% y FFO +27% con Perú y Colombia creciendo a doble dígito y nuevos m² (multifamily, compra de Mall Paseo Quilín); deuda neta bajó a ~4,5x EBITDA. Riesgo: cara (P/U ~20x) y reparte poco (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU"
  },
  "ENELGXCH": {
   "n": 3,
@@ -123,8 +123,8 @@
  },
  "ENELAM": {
   "n": 2,
-  "r": "Utilidad +41% a sep-2026 (Colombia, Brasil), pero la mayoría de la Aneel apoya recomendar la caducidad de Enel São Paulo; decide el Ministerio de Minas y Energía.",
-  "f": "https://viva.com.br/noticias/maioria-da-aneel-e-favoravel-a-encerrar-contrato-da-enel-em-sao-paulo.html"
+  "r": "3T26 muy bueno (utilidad ~+90%, Colombia EBITDA +76%, P/U ~7x), pero en parte por el tipo de cambio; mucha inversión y deuda (+US$500 millones para recomprar acciones), cada vez menos acciones en bolsa, y la mayoría de la Aneel apoya quitarle la concesión de Enel São Paulo (Inversor Chileno; Aneel).",
+  "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU"
  },
  "PUCOBRE": {
   "n": 4,
@@ -153,13 +153,13 @@
  },
  "EMBONOR-B": {
   "n": 4,
-  "r": "Utilidad x2,4 a sep-2026 y dividendo de $80, pero más de la mitad del alza vino de Bolivia (tipo de cambio) y en Chile el EBITDA cayó 2,3%.",
-  "f": "https://www.elmostrador.cl/el-semanal/2026/11/30/jorge-quiroz-llegada-la-hora-aparece-el-hombre/"
+  "r": "3T26 el mejor tercer trimestre en años: utilidad $46 por acción (vs. $17), ayudada por la diferencia de cambio; sin ese efecto igual crece 20–30%. Ganancia bruta +21% y flujo operativo más del doble, con Bolivia creciendo 8,7% en volumen y Chile más débil. P/U ~9x, en su promedio (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU"
  },
  "EMBONOR-A": {
   "n": 4,
-  "r": "Mismo negocio que la serie B: franquicia Coca-Cola duradera; riesgo cambiario en Bolivia.",
-  "f": "https://www.df.cl/empresas/resultados-de-empresas/coca-cola-embonor-duplica-sus-ganancias-a-junio-pese-a-caida-en-los"
+  "r": "Mismo negocio que la serie B: 3T26 muy fuerte (utilidad x2,6, ganancia bruta +21%, flujo operativo más del doble), en parte por tipo de cambio; riesgo cambiario en Bolivia (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU"
  },
  "CENCOSUD": {
   "n": 3,
@@ -280,5 +280,10 @@
   "n": 3,
   "r": "Una sola central hidroeléctrica (controlada por Enel Generación) que reparte casi toda su utilidad: 3T26 −10% por menores precios de la energía y tres trimestres seguidos bajo US$30 millones (antes 36–47); P/U ~14,5x y rendimiento ~7% (Inversor Chileno).",
   "f": "https://www.youtube.com/watch?v=_CsAaBSa654"
+ },
+ "SANTA RITA": {
+  "n": 2,
+  "r": "3T26 con resultados muy malos; el consumo de vino sigue cayendo y no se ve un cambio de tendencia cercano (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU"
  }
 }

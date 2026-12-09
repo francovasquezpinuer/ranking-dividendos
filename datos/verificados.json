@@ -444,11 +444,11 @@
   "roe": 0.102,
   "deuda": {
    "t": "nd",
-   "x": 5.6
+   "x": 4.5
   },
-  "nota": "Verificado con juntas de accionistas y Moody's Local: paga 49% de la utilidad distribuible (sin revalorizaciones; Yahoo mostraba 20%). Deuda neta 5,6 veces el EBITDA (escala malls). Aumento de capital de 2026 (~8% más acciones).",
+  "nota": "Verificado con juntas de accionistas y Moody's Local: paga 49% de la utilidad distribuible (sin revalorizaciones; Yahoo mostraba 20%). Deuda financiera neta bajó de 5,6 a 4,5 veces el EBITDA (análisis razonado 3T26, escala malls). Aumento de capital de 2026 (~8% más acciones).",
   "fuente": "https://moodyslocal.cl/wp-content/uploads/2026/06/Parque-Arauco-Resena-Anual-2026.pdf",
-  "verificado": "2026-10-04"
+  "verificado": "2026-12-09"
  },
  "IAM": {
   "po": 0.73,
