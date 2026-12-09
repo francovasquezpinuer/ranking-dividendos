@@ -17,11 +17,16 @@ import json, math, re, sys, argparse, os, datetime
 N = 60
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 MESES_L = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
-FINS = {"ILC", "QUINENCO"}
+FINS = {"ILC", "QUINENCO", "CONSOGRAL"}
+# Desde qué mes cuenta la historia de precios (mes = año*12 + mes-1): LATAM tras su reestructuración y acciones que empezaron a transarse hace menos de 5 años.
+INICIO = {"LTM": 2022 * 12 + 10, "NUAM": 2024 * 12 + 0, "AAISA": 2022 * 12 + 6, "CGET": 2022 * 12 + 9}
 SECTOR_FIX = {"ENTEL": "Comunicación y tecnología", "ENAEX": "Industrial", "EDELPA": "Industrial", "FROWARD": "Industrial",
               "EISA": "Construcción e inmobiliaria", "MOLLER": "Construcción e inmobiliaria", "CENCOMALLS": "Construcción e inmobiliaria",
               "GASCO": "Utilities", "ILC": "Financiero", "HABITAT": "Financiero", "PROVIDA": "Financiero", "CUPRUM": "Financiero",
-              "QUINENCO": "Holdings", "ANTARCHILE": "Holdings", "ALMENDRAL": "Holdings", "INDISA": "Salud", "LAS CONDES": "Salud"}
+              "QUINENCO": "Holdings", "ANTARCHILE": "Holdings", "ALMENDRAL": "Holdings", "INDISA": "Salud", "LAS CONDES": "Salud",
+              "NUAM": "Financiero", "AAISA": "Financiero", "PLANVITAL": "Financiero", "AFPCAPITAL": "Financiero", "CONSOGRAL": "Financiero",
+              "PASUR": "Holdings", "GASCOINV": "Holdings", "ESPANOLA": "Holdings", "NAVARINO": "Holdings", "QUILICURA": "Holdings", "TRICAHUE": "Holdings",
+              "POTASIOS-B": "Holdings", "NTGCLGAS": "Utilities", "OXIQUIM": "Industrial", "UNESPA": "Construcción e inmobiliaria"}
 
 
 # ---------------------------------------------------------------- utilidades
@@ -74,7 +79,7 @@ def apply_delta(base, delta):
     for tk, b in base.items():
         d = delta["data"].get(tk)
         if not d or d[3] is None: sin.append(tk); continue
-        mprev, cprev, mk, px, dy, t, p, fd, lq = d
+        mprev, cprev, mk, px, dy, t, p, fd, lq = d[:9]
         last = b["m0"] + N - 1
         c = b["c"]
         if mk > last:  # cambió el mes: fija el cierre del mes anterior y agrega meses nuevos
@@ -88,6 +93,28 @@ def apply_delta(base, delta):
         if fd is not None: b["fd"] = fd
         if lq is not None: b["lq"] = lq
     return sin
+
+
+def agregar_nuevas(base, delta, universo):
+    """Acciones del universo que aún no están en la página: se arma su serie mensual completa con los datos del día."""
+    m0 = next(iter(base.values()))["m0"]; nuevas = []
+    for tk, sec, name, ipsa in universo:
+        if tk in base: continue
+        d = delta["data"].get(tk)
+        if not d or d[3] is None or len(d) < 10 or not d[9]: continue
+        by = {int(k): v for k, v in d[9].items() if v is not None}
+        by[d[2]] = d[3]
+        c, ult = [], None
+        for m in range(m0, m0 + N):
+            if by.get(m) is not None: ult = by[m]
+            c.append(ult)
+        pri = next((x for x in c if x is not None), None)
+        if pri is None: continue
+        c = [pri if x is None else x for x in c]
+        base[tk] = {"sec": sec, "name": name, "ipsa": bool(ipsa), "m0": m0, "c": c, "dy": d[4] or [0, 0, 0, 0, 0], "t": d[5],
+                    "p": None if d[6] == "keep" else d[6], "fd": d[7], "lq": d[8] or [0, 0]}
+        nuevas.append(tk)
+    return nuevas
 
 
 def base_from_full(full, universo):
@@ -129,7 +156,8 @@ ESCALAS = {
     "bebidas y consumo": (1.5, 3.0, {"ANDINA-A", "ANDINA-B", "CCU", "EMBONOR-A", "EMBONOR-B", "CONCHATORO", "CAROZZI", "WATTS", "IANSA", "VSPT", "SANTA RITA", "EMILIANA"}),
 }
 ESCALA_GENERAL = (2.0, 5.0)
-HOLDINGS = {"QUINENCO", "ANTARCHILE", "ALMENDRAL", "BANVIDA", "INVERCAP", "MARINSA", "POTASIOS-A", "CIC", "MINERA"}
+HOLDINGS = {"QUINENCO", "ANTARCHILE", "ALMENDRAL", "BANVIDA", "INVERCAP", "MARINSA", "POTASIOS-A", "CIC", "MINERA",
+            "AAISA", "PASUR", "GASCOINV", "ESPANOLA", "NAVARINO", "QUILICURA", "TRICAHUE", "POTASIOS-B"}
 
 
 def escala(tk):
@@ -207,12 +235,12 @@ def fund_metrics(tk, f, fd, sec, po, ov=None):
     return eg, cov, roe
 
 
-def rend_hist(v, d, m0):
+def rend_hist(v, d, m0, s=0):
     """Rendimiento promedio 2022-2025 (dividendo regular del año ÷ precio promedio de ese año). None si falta historia."""
     Y = (m0 + len(v) - 1) // 12                      # año actual; d[k] es el año Y-5+k
     ys = []
     for k in range(1, 5):                            # se omite el primer año (casi sin meses de precio)
-        pr = [x for i, x in enumerate(v) if (m0 + i) // 12 == Y - 5 + k and x]
+        pr = [x for i, x in enumerate(v) if (m0 + i) // 12 == Y - 5 + k and x and i >= s]
         if len(pr) >= 6: ys.append(d[k] / (sum(pr) / len(pr)))
     return sum(ys) / len(ys) if len(ys) >= 2 and sum(ys) > 0 else None
 
@@ -222,7 +250,7 @@ def compute(base, fund=None, verif=None):
     for tk, b in base.items():
         ov = (verif or {}).get(tk) or {}
         v = [float(x) for x in b["c"]]
-        s = max(0, 2022 * 12 + 10 - b["m0"]) if tk == "LTM" else 0  # LATAM desde nov-2022 (reestructuración)
+        s = max(0, INICIO[tk] - b["m0"]) if tk in INICIO else 0  # solo se usa la historia desde esa fecha
         xs = list(range(s, len(v))); ys = [v[i] for i in xs]
         pm, pb, pr = lin(xs, ys)
         if min(ys) > 0:
@@ -237,7 +265,7 @@ def compute(base, fund=None, verif=None):
             res = [d[i] - (dm * (i + 1) + db) for i in range(5)]; rcv = math.sqrt(sum(e * e for e in res) / 5) / dav
         else: rcv = 9
         last = v[-1]; yt = (b["t"] or 0) / last if last else 0
-        yh = rend_hist(v, d, b["m0"])
+        yh = rend_hist(v, d, b["m0"], s)
         sv = v[s:]; flat = sum(1 for i in range(1, len(sv)) if sv[i] == sv[i - 1]) / (len(sv) - 1)
         po = b["p"]
         sec = SECTOR_FIX.get(tk, b["sec"])
@@ -326,6 +354,7 @@ def patch_page(html, rows, liq, debt, m0, yrs, fecha_txt, informe_block=None, na
     html = re.sub(r"const label = i => \{ const t = \d+ \+ i; return MES\[t % 12\] \+ \" \" \+ \(\d{4} \+",
                   f'const label = i => {{ const t = {m0 % 12} + i; return MES[t % 12] + " " + ({m0 // 12} +', html)
     html = re.sub(r"String\(\d{4}\+i\)", f"String({yrs[0]}+i)", html)
+    html = re.sub(r'(<div class="eyebrow">[^<·]*· )\d+ acciones', lambda m: f"{m.group(1)}{len(rows)} acciones", html)
     html = re.sub(r"(dividendo anual \(|dividendo )20\d\d–20\d\d", lambda m: f"{m.group(1)}{yrs[0]}–{yrs[-1]}", html)
     html = re.sub(r"[a-z]{3} 20\d\d – [a-z]{3} 20\d\d", f"{label(m0)} – {label(m0 + N - 1)}", html)
     html = re.sub(r"consultados el [0-9]{1,2} de [a-z]+ de 20\d\d( a las \d{1,2}:\d\d)?", f"consultados el {fecha_txt}", html)
@@ -767,6 +796,10 @@ def main():
                 sys.exit(f"ERROR: la suma de control no coincide ({tot} vs {a.total}). Revisa la copia de los datos.")
             print(f"Suma de control OK ({tot})", file=sys.stderr)
         sin = apply_delta(base, delta)
+        uni_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "universo.json")
+        if os.path.exists(uni_path):
+            nuevas = agregar_nuevas(base, delta, json.load(open(uni_path, encoding="utf-8")))
+            if nuevas: print("Acciones nuevas en el ranking:", ", ".join(nuevas), file=sys.stderr)
     now = ahora_cl(fecha)
     yrs = [now.year - 5 + i for i in range(5)]
     fixes(base, yrs)

@@ -63,7 +63,7 @@ def raw(x): return x.get("raw") if isinstance(x, dict) else None
 
 def uno(tk, cr, ahora):
     sym = urllib.parse.quote(tk.replace(" ", "-") + ".SN")
-    o = [None] * 9
+    o = [None] * 10
     h = {}  # histórico público: cierres diarios y dividendos por acción (para la pestaña «Mi cartera»)
     Y = ahora.year; yrs = [Y - 5 + i for i in range(5)]; mk = Y * 12 + ahora.month - 1; now_s = ahora.timestamp()
     j = get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=6y&interval=1mo&events=div")
@@ -75,6 +75,7 @@ def uno(tk, cr, ahora):
         px = (res.get("meta") or {}).get("regularMarketPrice")
         if px: by[mk] = px
         o[0], o[1], o[2], o[3] = mk - 1, p5(by.get(mk - 1)), mk, p5(by.get(mk))
+        o[9] = {str(m): p5(c) for m, c in sorted(by.items())}  # serie mensual completa (para acciones recién agregadas al universo)
         dv = list(((res.get("events") or {}).get("dividends") or {}).values())
         o[4] = [p5(sum(e["amount"] for e in dv if datetime.datetime.fromtimestamp(e["date"], TZ).year == y)) for y in yrs]
         o[5] = p5(sum(e["amount"] for e in dv if e["date"] > now_s - 365 * 86400))

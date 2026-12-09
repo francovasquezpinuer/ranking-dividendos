@@ -1,6 +1,6 @@
 # Ranking de acciones dividenderas — Bolsa de Santiago
 
-Página que se actualiza sola con datos de Yahoo Finance: ranking de 110 acciones de la Bolsa de Santiago
+Página que se actualiza sola con datos de Yahoo Finance: ranking de las acciones de la Bolsa de Santiago
 (y vista solo IPSA) según los criterios de Franco, con un informe diario de candidatas para comprar.
 
 - `site/` — la página publicada (GitHub Pages): `index.html` (Bolsa), `ipsa.html` (IPSA), `informe.md`, `historial.json`.
