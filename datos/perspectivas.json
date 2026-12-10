@@ -98,8 +98,8 @@
  },
  "INGEVEC": {
   "n": 3,
-  "r": "Utilidad +27% a sep-2026, pero construcción cíclica sin gran ventaja competitiva.",
-  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6081877/ingevec-eleva-utilidad-271-septiembre"
+  "r": "3T26: ingresos +30% pero utilidad solo +1,4% (y ayudada por impuestos bajos), por pérdidas en inmobiliarias asociadas; backlog de construcción +6% e inmobiliario creciendo fuerte, ROE ~21%. Su deuda subió a ~2,6x EBITDA y el flujo de caja cayó a la mitad. P/U ~10x (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=GIMSdNyx_5A"
  },
  "EISA": {
   "n": 4,
@@ -232,9 +232,9 @@
   "f": "https://www.youtube.com/watch?v=YbSGZ5wpG3M"
  },
  "CAP": {
-  "n": 2,
-  "r": "Cerró la siderúrgica Huachipato, sigue con pérdidas en 1S26 y el precio del hierro baja con nueva oferta mundial (Simandou).",
-  "f": "https://www.reporteminero.cl/noticia/noticias/2026/08/grupo-cap-ebitda-primer-semestre-2026-mineria"
+  "n": 1,
+  "r": "3T26: pérdida de US$70 millones, el undécimo trimestre en rojo: hasta la minería tuvo ganancia bruta negativa (hierro ~US$90, lluvias, más costos y ahora paga los fletes), Cintac perdió US$24 millones e infraestructura ganó menos. Deuda ~3,4x EBITDA; el flujo se sostiene con devoluciones de impuestos. Las tierras raras recién serían 2027–2028 (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=GIMSdNyx_5A"
  },
  "CMPC": {
   "n": 2,
@@ -298,7 +298,17 @@
  },
  "CINTAC": {
   "n": 1,
-  "r": "Sigue perdiendo plata (pérdida ~US$10 millones mayor que el año anterior) y se retira de la bolsa (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
+  "r": "3T26: pérdida de ~US$24 millones, cada vez mayor (construcción y El Teniente compran menos); CAP la está comprando para sacarla de la bolsa (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=GIMSdNyx_5A"
+ },
+ "ELECMETAL": {
+  "n": 3,
+  "r": "3T26: utilidad −22% por menos venta de bolas de acero a la minería, aranceles, menos compras de vidrio de cerveceras y el vino débil (Santa Rita); lleva dos años estancada. A favor: buen flujo, redujo deuda e intereses y la utilidad a septiembre sube por la venta de un negocio. P/U ~10x; casi no se transa (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=GIMSdNyx_5A"
+ },
+ "SMSAAM": {
+  "n": 4,
+  "r": "3T26: ingresos +8% pero utilidad −5% (US$22,7 millones) por el diésel de los remolcadores y un impuesto puntual en Colombia; aun así es su segundo mejor trimestre en 3 años. Suma contratos en Guatemala, México y Brasil, tiene mucha caja y paga dividendos estables. P/U ~15x y bolsa/libro ~1,1, cerca de mínimos recientes (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=GIMSdNyx_5A"
  }
 }
