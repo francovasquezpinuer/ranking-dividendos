@@ -1,0 +1,21 @@
+name: consulta
+on: push
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    if: contains(github.event.head_commit.message, '[consulta]')
+    steps:
+      - run: |
+          python3 - <<'P' || true
+          import json, urllib.request, datetime
+          H={"User-Agent":"Mozilla/5.0","Accept":"application/json,text/plain,*/*"}
+          T=["^IPSA","CHILE","ANDINA-B","AGUAS-A","IAM","BSANTANDER","ITAUCL","SALFACORP","ILC","BCI","CENCOMALLS","ENELCHILE","QUINENCO","PARAUCO","LTM","SMU","MALLPLAZA","ENTEL","COLBUN","CENCOSUD","FALABELLA","ECL","RIPLEY","CONCHATORO","ENELAM","COPEC","VAPORES","CCU","SQM-B","CMPC","PAMPA","CAP"]
+          out=[]
+          for tk in T:
+              try:
+                  s=tk if tk.startswith("^") else tk+".SN"
+                  m=json.load(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?range=1d&interval=5m",headers=H),timeout=20))["chart"]["result"][0]["meta"]
+                  out.append(f'{tk}={m["regularMarketPrice"]}/{m.get("chartPreviousClose")}@{datetime.datetime.utcfromtimestamp(m["regularMarketTime"]).strftime("%H:%M")}')
+              except Exception as e: out.append(f"{tk} err")
+          for i in range(0,len(out),11): print("::notice::"+" ".join(out[i:i+11]))
+          P
