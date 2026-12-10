@@ -53,13 +53,13 @@
  },
  "CHILE": {
   "n": 4,
-  "r": "Banco más rentable del país, pero la utilidad a sep-2026 crece solo 2,2% y el ROE del 3T bajó a ~20% por menor aporte de la UF.",
-  "f": "https://oespecialista.safra.com.br/analise/banco-de-chile-resultados-3t26-nim-credito-misto/"
+  "r": "Muy estable (\"un roble\"): 3T26 utilidad −2% por más provisiones (+20%) y un bono de negociación colectiva; a septiembre +2,2%. ROE ~20–21%. Tras bajar de $203 a ~$183 quedó en P/U ~15x, en su promedio (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
  },
  "BSANTANDER": {
   "n": 4,
-  "r": "Utilidad +11,9% a sep-2026 con ROAE 24,5%, favorecida por la mayor inflación (UF); riesgo: calidad del crédito de consumo.",
-  "f": "https://www.sec.gov/Archives/edgar/data/0001027552/000102755226000127/mncsept26.htm"
+  "r": "3T26 utilidad −3,9% (a septiembre +12%): bajan comisiones y cuentas corrientes tras el cambio en el beneficio LATAM Pass, pero ahorró costos; provisiones +9,7%. P/U ~12,9x, bajo su promedio histórico (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
  },
  "BESALCO": {
   "n": 3,
@@ -78,13 +78,13 @@
  },
  "ITAUCL": {
   "n": 3,
-  "r": "Mejora clara (utilidad 3T26 +26%, sube su meta de colocaciones), pero su rentabilidad aún es menor que la de los líderes.",
-  "f": "https://www.df.cl/senal-df/en-la-mente-del-cfo/emiliano-muratore-cfo-itau-chile-el-banco-despego-y-esta-tomando-mucha"
+  "r": "3T26 con pérdida contable por la venta de su banca de personas en Colombia y Panamá; sin ese efecto el resultado antes de impuestos sube ~55%, ingresos +15%, comisiones +39% y menos provisiones. P/U normalizado ~11–12x, en la parte alta de su rango (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
  },
  "BCI": {
-  "n": 3,
-  "r": "Utilidad +13,8% a sep-2026 y buen crecimiento de colocaciones, pero ROE menor que Chile y Santander y riesgo en su filial de EE.UU.",
-  "f": "https://ecosistemastartup.com/?p=127492"
+  "n": 4,
+  "r": "3T26 el mejor del negocio entre los bancos: ingresos +4,7%, costos a la baja y resultado antes de provisiones +17,7%, con impulso de su filial en EE.UU.; la utilidad (−2,8%) cayó solo por impuestos altos (29%); a septiembre +13,7%. P/U ~12x, bajo su promedio (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
  },
  "FALABELLA": {
   "n": 3,
@@ -117,9 +117,9 @@
   "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM"
  },
  "PROVIDA": {
-  "n": 3,
-  "r": "Gran escala (MetLife), pero ingresos por comisiones a la baja, pierde afiliados y está expuesta a la licitación de la reforma de pensiones.",
-  "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/76265736/analisis_razonado/analisis_razonado_76265736_2026Q2.pdf"
+  "n": 2,
+  "r": "3T26 el peor trimestre en 3 años: pierde 4,5% de afiliados, ingresos −7,5% y encaje −3,3%; la utilidad se ve mejor solo por impuestos bajos (16,5%). P/U ~12x y expuesta a la licitación de afiliados de la reforma (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
  },
  "ENELAM": {
   "n": 2,
@@ -285,5 +285,20 @@
   "n": 2,
   "r": "3T26 con resultados muy malos; el consumo de vino sigue cayendo y no se ve un cambio de tendencia cercano (Inversor Chileno).",
   "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU"
+ },
+ "CUPRUM": {
+  "n": 3,
+  "r": "3T26 afectado por el encaje (−2,5%), pero aun perdiendo 1,4% de afiliados sus ingresos crecen 5,2%; el gasto en personal subió 15% y pagó pocos impuestos (21%). P/U ~13,8x, dentro de su rango histórico (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
+ },
+ "PLANVITAL": {
+  "n": 3,
+  "r": "La AFP que mejor aguantó el 3T26: ingresos +7% perdiendo solo 0,3% de afiliados y encaje −2,5%; P/U ~8,5x, en su promedio. Ojo: se transa poco y es apretada con los dividendos (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
+ },
+ "CINTAC": {
+  "n": 1,
+  "r": "Sigue perdiendo plata (pérdida ~US$10 millones mayor que el año anterior) y se retira de la bolsa (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
  }
 }
