@@ -450,9 +450,9 @@ ROWS.forEach(r => { if (SECTOR_FIX[r.tk]) r.sec = SECTOR_FIX[r.tk]; });
 const liq = ROWS.filter(r => r.liq), ill = ROWS.filter(r => !r.liq);
 const sectors = [...new Set(ROWS.map(r => r.sec))].sort();
 document.getElementById("sector").innerHTML = `<option value="">Todos los sectores</option>` + sectors.map(s => `<option>${s}</option>`).join("");
-const FILTERS = [["all","Todas"],["ipsa","Solo IPSA"],["noipsa","Fuera del IPSA"],["top","Top 20"]];
-let filt = "all", sec = "";
-try { const f = localStorage.getItem("bs-filt"); if (f && FILTERS.some(x => x[0] === f)) filt = f; } catch (e) {}
+const FILTERS = [["ipsa","Solo IPSA"],["all","Todas"],["noipsa","Fuera del IPSA"],["top","Top 20"]];
+let filt = "ipsa", sec = "";
+try { const f = localStorage.getItem("bs-filt2"); if (f && FILTERS.some(x => x[0] === f)) filt = f; } catch (e) {}
 document.getElementById("chips").innerHTML = FILTERS.map(([k,l]) => `<button class="chip" id="f-${k}" data-f="${k}" aria-pressed="false">${l}</button>`).join("");
 const visible = r => (filt === "all" || (filt === "ipsa" && r.ipsa) || (filt === "noipsa" && !r.ipsa) || (filt === "top" && r.rank && r.rank <= 20)) && (!sec || r.sec === sec);
 
@@ -609,7 +609,7 @@ function apply(){
   ROWS.forEach(r => cards[r.tk].hidden = !visible(r));
   renderRank();
 }
-document.querySelectorAll("#chips .chip").forEach(c => c.addEventListener("click", () => { filt = c.dataset.f; try { localStorage.setItem("bs-filt", filt); } catch (e) {} apply(); }));
+document.querySelectorAll("#chips .chip").forEach(c => c.addEventListener("click", () => { filt = c.dataset.f; try { localStorage.setItem("bs-filt2", filt); } catch (e) {} apply(); }));
 document.getElementById("sector").addEventListener("change", e => { sec = e.target.value; apply(); });
 apply();
 </script>
