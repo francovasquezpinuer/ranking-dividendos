@@ -331,8 +331,8 @@ def aplicar_persp(rows, persp):
     for r in rows:
         p = persp.get(r["tk"]) if not r["tk"].startswith("_") else None
         r["fut"], r["futr"], r["futf"] = (p["n"], p["r"], p.get("f")) if p else (None, None, None)
-        if p and p.get("fo"): r["futfo"] = p["fo"]
-        if p and p.get("de"): r["futde"] = p["de"]
+        if p and p.get("fo"): r["_fo"] = p["fo"]   # fortalezas: se muestran en las tarjetas del informe (no van en ROWS)
+        if p and p.get("de"): r["_de"] = p["de"]   # debilidades
     return rows
 
 
@@ -510,6 +510,11 @@ INF_CSS = """<style>
 #informe .cands:not(.radar) .cand:first-child .ord{color:var(--fit)}
 #informe .cand .pq b{font-size:12.5px;color:var(--fg)}
 #informe .cand p.pq{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+#informe .cand .fode{display:grid;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--grid);font-size:12px;line-height:1.4;color:var(--fg2)}
+#informe .cand .fode ul{margin:2px 0 0;padding-left:16px}
+#informe .cand .fode li{margin:0 0 2px}
+#informe .cand .fode b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+#informe .cand .fode b.fo{color:var(--up)} #informe .cand .fode b.de{color:var(--down)}
 #informe .cand .pts{display:block;font-family:var(--mono);font-size:12.5px;color:var(--fg2);margin-top:2px}
 #informe .cand p{margin:6px 0 0;font-size:12.5px;color:var(--fg2);line-height:1.45}
 #informe table{border-collapse:collapse;width:100%;font-size:13px}
@@ -547,7 +552,10 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
                 + (f'<br>Perspectivas del negocio: {r["fut"]}/5' if r.get("fut") else "")
                 + (f'<br>Rinde hoy {nf(r["d"][-1] / r["last"] * 100, 1)}% vs. {nf(r["yh"] * 100, 1)}% promedio 2022–25' if r.get("yh") and r["d"][-1] else "") + '</p>'
                 f'<p class="pq"><b>Por qué:</b> {esc(pq[0].upper() + pq[1:])}.</p>'
-                + (f'<p class="pq"><span class="warn">Ojo:</span> {esc(ojo)}.</p>' if ojo else "") + "</div>")
+                + (f'<p class="pq"><span class="warn">Ojo:</span> {esc(ojo)}.</p>' if ojo else "")
+                + (('<div class="fode">' + (f'<div><b class="fo">Fortalezas</b><ul>{"".join(f"<li>{esc(x)}</li>" for x in r["_fo"])}</ul></div>' if r.get("_fo") else "")
+                    + (f'<div><b class="de">Debilidades</b><ul>{"".join(f"<li>{esc(x)}</li>" for x in r["_de"])}</ul></div>' if r.get("_de") else "") + "</div>")
+                   if r.get("_fo") or r.get("_de") else "") + "</div>")
     if cand:
         H.append('<div class="cands">' + "".join(tarjeta(r, f"{i + 1}ª opción") for i, r in enumerate(ordenar_cand(cand))) + "</div>")
     else:
