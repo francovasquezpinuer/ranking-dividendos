@@ -102,6 +102,7 @@ td.total{font-weight:600;font-size:16px}
 footer{font-size:12.5px;color:var(--muted);max-width:90ch}
 .ip{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:999px;border:1px solid var(--up);color:var(--up);vertical-align:2px;margin-left:4px}
 .vfc{font-size:12px;color:var(--muted);margin:0;line-height:1.4}.vfc a{color:var(--fg2)}
+.fode{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:12px;line-height:1.4;color:var(--fg2)}.fode ul{margin:3px 0 0;padding-left:16px}.fode li{margin:0 0 2px}.fode b{font-size:11px;letter-spacing:.05em;text-transform:uppercase}.fode b.fo{color:var(--up)}.fode b.de{color:var(--down)}@media (max-width:560px){.fode{grid-template-columns:1fr}}
 td.why{white-space:normal;text-align:left;min-width:240px;max-width:360px;font-size:12.5px;color:var(--fg2);line-height:1.4}
 th.why-h{text-align:left!important;cursor:default}
 #rank{min-width:1220px}
@@ -574,7 +575,7 @@ function makeCard(r, target){
     </div>
     ${liqStrip(r)}
     ${r.liq ? `<div class="scorebox"></div>` : ""}
-    <p class="whyc">${r.why}</p>${r.fut ? `<p class="vfc">Perspectivas del negocio: <b>${r.fut}/5</b>. ${r.futr}${r.futf ? ` · <a href="${r.futf}" target="_blank" rel="noopener">fuente</a>` : ""}</p>` : ""}${r.vf ? `<p class="vfc">${r.vfu ? "✓ " : "⚠ "}${r.vf}${r.vfu ? ` · <a href="${r.vfu}" target="_blank" rel="noopener">fuente</a>` : ""}</p>` : ""}<div class="tip" hidden></div>`;
+    <p class="whyc">${r.why}</p>${r.fut ? `<p class="vfc">Perspectivas del negocio: <b>${r.fut}/5</b>. ${r.futr}${r.futf ? ` · <a href="${r.futf}" target="_blank" rel="noopener">fuente</a>` : ""}</p>` : ""}${r.futfo || r.futde ? `<div class="fode">${r.futfo ? `<div><b class="fo">Fortalezas</b><ul>${r.futfo.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}${r.futde ? `<div><b class="de">Debilidades</b><ul>${r.futde.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>` : ""}${r.vf ? `<p class="vfc">${r.vfu ? "✓ " : "⚠ "}${r.vf}${r.vfu ? ` · <a href="${r.vfu}" target="_blank" rel="noopener">fuente</a>` : ""}</p>` : ""}<div class="tip" hidden></div>`;
   target.appendChild(card); cards[r.tk] = card; if (r.liq) fillScore(r);
   const tip = card.querySelector(".tip");
   const place = (x, y) => { const cb = card.getBoundingClientRect(); let left = x - cb.left; left = Math.max(90, Math.min(cb.width - 90, left)); tip.style.left = left + "px"; tip.style.top = (y - cb.top - 8) + "px"; tip.hidden = false; };

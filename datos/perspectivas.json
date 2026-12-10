@@ -4,7 +4,19 @@
  "ANDINA-B": {
   "n": 4,
   "r": "Utilidad 3T26 +7% y +17% a septiembre, pero buena parte del alza viene del tipo de cambio (peso chileno débil frente a Brasil, Argentina y Paraguay). Muy defensiva, deuda neta ~1,1x EBITDA; P/U ~15,6x, rara vez da oportunidades (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM"
+  "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM",
+  "fo": [
+   "N°1 del ranking: franquicia Coca-Cola en Chile, Brasil, Argentina y Paraguay",
+   "Utilidad creciendo con fuerza (+17% a septiembre) y dividendo al alza",
+   "Deuda baja (~1,2x EBITDA) y payout sano (~58%)",
+   "Negocio defensivo: se consume igual en crisis"
+  ],
+  "de": [
+   "Parte del crecimiento viene del tipo de cambio, que puede revertirse",
+   "Exposición a Argentina (inflación, devaluaciones)",
+   "Rara vez se pone barata (P/U ~15–16x)",
+   "Riesgo de impuestos o regulación a bebidas azucaradas"
+  ]
  },
  "ANDINA-A": {
   "n": 4,
@@ -19,7 +31,18 @@
  "ILC": {
   "n": 3,
   "r": "3T26: salud (isapres) y banca resisten, pero pensiones más débil; la utilidad récord de 2025 tuvo efectos puntuales.",
-  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6112603/resultados-3t26-ilc-reflejan-resiliencia-negocios-salud-banca-compensando-parcialmente-mayor-debilidad-pensiones"
+  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6112603/resultados-3t26-ilc-reflejan-resiliencia-negocios-salud-banca-compensando-parcialmente-mayor-debilidad-pensiones",
+  "fo": [
+   "Holding diversificado: AFP Habitat, Banco Internacional, Consalud, Vida Cámara y Confuturo",
+   "ROE alto (~22%) y deuda del holding baja (~17% del valor)",
+   "Utilidad creciendo y dividendos crecientes desde 2021"
+  ],
+  "de": [
+   "Hoy está cara: ~20% sobre su recta",
+   "Reparte solo ~30% de la utilidad (el mínimo legal)",
+   "Expuesta a la reforma de pensiones y a la crisis de las isapres",
+   "La utilidad 2025 tuvo efectos puntuales (encaje de Habitat)"
+  ]
  },
  "SCHWAGER": {
   "n": 4,
@@ -29,7 +52,18 @@
  "PARAUCO": {
   "n": 4,
   "r": "3T26: el mejor tercer trimestre de su historia: utilidad +30%, arriendos +17% y FFO +27% con Perú y Colombia creciendo a doble dígito y nuevos m² (multifamily, compra de Mall Paseo Quilín); deuda neta bajó a ~4,5x EBITDA. Riesgo: cara (P/U ~20x) y reparte poco (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU"
+  "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU",
+  "fo": [
+   "El mejor tercer trimestre de su historia: FFO +27% y utilidad +30%",
+   "Fuerte crecimiento en Perú y Colombia y nuevos formatos (multifamily)",
+   "Deuda bajando (de 5,6 a 4,5x EBITDA) pese a crecer"
+  ],
+  "de": [
+   "Cara: ~20x utilidades",
+   "Dividendo muy bajo (~1,2%): reparte ~49% y crece con deuda",
+   "Aumento de capital en 2026 (~8% más acciones)",
+   "Riesgo de tasas de interés altas sobre su deuda"
+  ]
  },
  "ENELGXCH": {
   "n": 3,
@@ -39,7 +73,19 @@
  "CENCOMALLS": {
   "n": 5,
   "r": "3T26: FFO +13,6% (9 meses +9,1%) e ingresos +15% con la compra de Plaza Central en Colombia; la utilidad (+29%) incluye revalorizaciones. Proyectos en ejecución suman ~20% más m², sobre todo en Perú y Colombia; deuda neta ~2x EBITDA. Por crecer reparte menos dividendo. P/U ~9–10x, mínimo de 3 años (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=YbSGZ5wpG3M"
+  "f": "https://www.youtube.com/watch?v=YbSGZ5wpG3M",
+  "fo": [
+   "El mall que más crece: FFO +13,6% en el 3T26",
+   "Expansión en Colombia y Perú (~20% más m² en proyectos)",
+   "Deuda baja para un mall (~2x EBITDA) y ocupación alta",
+   "Barata para su crecimiento (P/U ~9–10x) y hoy ~11% bajo su recta"
+  ],
+  "de": [
+   "Bajó su payout de ~91% a 54%: dividendo más bajo por crecer",
+   "Utilidad inflada a veces por revalorizaciones contables",
+   "Controlada por Cencosud, cuyo retail está débil",
+   "Depende del consumo chileno, que está lento"
+  ]
  },
  "ZOFRI": {
   "n": 2,
@@ -49,17 +95,52 @@
  "MALLPLAZA": {
   "n": 4,
   "r": "3T26: ingresos +6,5% y utilidad +25% (ayudada por la venta de un activo), pero el FFO creció solo 2,4% (9 meses: +5,8%), con pocos m² nuevos y menos visitas; va un paso detrás de Parque Arauco. Sigue creciendo con compras en Colombia (consolidan desde octubre) y ampliaciones, financiadas en parte con deuda (+$110.000 millones); EV/EBITDA ~16x, su promedio (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM",
+  "fo": [
+   "Líder en malls de Chile, Perú y Colombia (compra de malls en Colombia)",
+   "Deuda razonable (~3,3x EBITDA)",
+   "Respaldada por Falabella"
+  ],
+  "de": [
+   "El FFO creció solo 2,4% en el 3T26: va un paso detrás de Parque Arauco",
+   "Pocos m² nuevos y menos visitas en el trimestre",
+   "Dividendo bajo (~2%) e irregular",
+   "Utilidad muy contaminada por revalorizaciones"
+  ]
  },
  "CHILE": {
   "n": 4,
   "r": "Muy estable (\"un roble\"): 3T26 utilidad −2% por más provisiones (+20%) y un bono de negociación colectiva; a septiembre +2,2%. ROE ~20–21%. Tras bajar de $203 a ~$183 quedó en P/U ~15x, en su promedio (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw",
+  "fo": [
+   "Banco más rentable del país: ROE ~20–21%, muy por sobre la banca chilena",
+   "Utilidad muy estable año a año, incluso con la economía lenta",
+   "Reparte ~85% de la utilidad: dividendo alto y constante",
+   "Defendido de la inflación por sus créditos en UF"
+  ],
+  "de": [
+   "Crece poco: utilidad a septiembre +2,2% y 3T26 −2%",
+   "Provisiones por créditos malos subiendo (~+20% en el 3T26)",
+   "Rara vez está barato: hoy ~15x utilidades, en su promedio",
+   "Depende 100% de la economía chilena"
+  ]
  },
  "BSANTANDER": {
   "n": 4,
   "r": "3T26 utilidad −3,9% (a septiembre +12%): bajan comisiones y cuentas corrientes tras el cambio en el beneficio LATAM Pass, pero ahorró costos; provisiones +9,7%. P/U ~12,9x, bajo su promedio histórico (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw",
+  "fo": [
+   "Segundo banco más rentable: ROE ~23%",
+   "Utilidad +12% a septiembre y paga 60% como dividendo",
+   "Cotiza bajo su promedio histórico (P/U ~13x)",
+   "Defendido de la inflación por créditos en UF"
+  ],
+  "de": [
+   "Pierde comisiones y cuentas corrientes tras cambiar el beneficio LATAM Pass",
+   "Menos capital propio que Chile (patrimonio ~6,7% de activos)",
+   "Dividendo variable según la utilidad de cada año",
+   "Riesgo en la calidad del crédito de consumo"
+  ]
  },
  "BESALCO": {
   "n": 3,
@@ -69,32 +150,100 @@
  "IAM": {
   "n": 4,
   "r": "Controla ~50% de Aguas Andinas, que sube utilidad 8,2% a sep-2026 con tarifas reajustadas; crece poco y la sequía exige inversión.",
-  "f": "https://elmostrador.cl/mercados/2026/11/26/aguas-andinas-eleva-sus-ganancias-con-mayores-tarifas-y-un-consumo-casi-estancado"
+  "f": "https://elmostrador.cl/mercados/2026/11/26/aguas-andinas-eleva-sus-ganancias-con-mayores-tarifas-y-un-consumo-casi-estancado",
+  "fo": [
+   "Controla ~50% de Aguas Andinas y traspasa casi todos sus dividendos",
+   "Sin deuda propia; misma protección contra la inflación que Aguas Andinas",
+   "A veces cotiza con descuento frente al valor de sus acciones de Aguas Andinas"
+  ],
+  "de": [
+   "Mismos riesgos que Aguas Andinas (sequía, inversión, tarifas)",
+   "Se transa menos que Aguas Andinas",
+   "Solo conviene si el descuento de holding es amplio (tu regla: ≥12%)"
+  ]
  },
  "AGUAS-A": {
   "n": 4,
   "r": "Utilidad +8,2% y EBITDA +8,9% a sep-2026 por reajustes de tarifas (protege de la inflación); consumo casi plano (+0,4%) y fuerte inversión por la sequía. Un director compró muchas acciones cerca de $316 (señal de confianza).",
-  "f": "https://elmostrador.cl/mercados/2026/11/26/aguas-andinas-eleva-sus-ganancias-con-mayores-tarifas-y-un-consumo-casi-estancado"
+  "f": "https://elmostrador.cl/mercados/2026/11/26/aguas-andinas-eleva-sus-ganancias-con-mayores-tarifas-y-un-consumo-casi-estancado",
+  "fo": [
+   "Monopolio regulado del agua en Santiago: ingresos muy estables",
+   "Tarifas indexadas a la inflación: buena protección contra el IPC",
+   "Dividendo semestral confiable; utilidad +8% a septiembre",
+   "Hoy cotiza ~16% bajo su recta de 5 años"
+  ],
+  "de": [
+   "Crece poco: el consumo está casi plano",
+   "Debe invertir mucho por la sequía y el cambio climático",
+   "Deuda algo alta (~3,6x EBITDA) para financiar esas obras",
+   "Riesgo regulatorio en cada revisión tarifaria (cada 5 años)"
+  ]
  },
  "ITAUCL": {
   "n": 3,
   "r": "3T26 con pérdida contable por la venta de su banca de personas en Colombia y Panamá; sin ese efecto el resultado antes de impuestos sube ~55%, ingresos +15%, comisiones +39% y menos provisiones. P/U normalizado ~11–12x, en la parte alta de su rango (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw",
+  "fo": [
+   "Mejora clara del negocio: ingresos +15% y comisiones +39% en el 3T26",
+   "Vendió su banca de personas en Colombia y Panamá: más enfocado y menos provisiones",
+   "Payout subió de 30% a 60% con la utilidad 2025"
+  ],
+  "de": [
+   "Pérdida contable en el 3T26 por esa venta",
+   "Rentabilidad aún menor que Chile y Santander",
+   "Ya está en la parte alta de su rango de valoración y ~13% sobre su recta",
+   "Historial de dividendos irregular (no pagó en 2021)"
+  ]
  },
  "BCI": {
   "n": 4,
   "r": "3T26 el mejor del negocio entre los bancos: ingresos +4,7%, costos a la baja y resultado antes de provisiones +17,7%, con impulso de su filial en EE.UU.; la utilidad (−2,8%) cayó solo por impuestos altos (29%); a septiembre +13,7%. P/U ~12x, bajo su promedio (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw"
+  "f": "https://www.youtube.com/watch?v=LpdKyFaNnEw",
+  "fo": [
+   "El mejor trimestre operativo entre los bancos: ingresos +4,7% y costos a la baja",
+   "Utilidad +13,7% a septiembre",
+   "Diversificado con su filial en EE.UU. (City National Bank of Florida)",
+   "Cotiza bajo su promedio histórico (P/U ~12x)"
+  ],
+  "de": [
+   "Reparte solo ~33% de la utilidad: rendimiento bajo (~2,5%)",
+   "ROE menor que Chile y Santander (~13–14%)",
+   "Provisiones al alza en el 3T26",
+   "Riesgo de que la reforma tributaria reduzca dividendos de quienes pagan el mínimo"
+  ]
  },
  "FALABELLA": {
   "n": 3,
   "r": "3T26: utilidad +18% gracias al banco (resultado +50% con más comisiones de la CMR; ojo: provisiones +30%) y Mallplaza; Falabella Retail y Sodimac restan y los supermercados empatan. Deuda neta bajó a ~1,6x EBITDA (llegó a 8–9x en 2022–23). P/U ~12x; precio lateral en el año (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=Y0azieyfmgc"
+  "f": "https://www.youtube.com/watch?v=Y0azieyfmgc",
+  "fo": [
+   "El banco (comisiones de la CMR) y Mallplaza empujan la utilidad (+18% en el 3T26)",
+   "Deuda bajó a ~1,6x EBITDA (llegó a 8–9x)",
+   "Volvió a pagar dividendos"
+  ],
+  "de": [
+   "Falabella Retail y Sodimac pierden plata",
+   "Provisiones del banco subiendo (+30%)",
+   "Dividendo bajo (~2%) e irregular",
+   "Precio lateral en el año; depende del consumo chileno"
+  ]
  },
  "LTM": {
   "n": 4,
   "r": "3T26 sorprendió pese al combustible caro (conflicto en Medio Oriente): traspasó costos a pasajes, utilidad +16% (+17% por acción con recompras) y mantuvo su guía de EBITDA de US$3.900–4.050 millones. Flujos robustos, deuda neta estable y pérdidas tributarias que le permiten pagar pocos impuestos por años. P/U ~8x, el mínimo de 3 años; riesgo: industria cíclica y combustible (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM",
+  "fo": [
+   "Aerolínea líder de Sudamérica, ya saneada tras el Chapter 11",
+   "Utilidad +16% en el 3T26 pese al combustible caro",
+   "Recompra acciones y pagará pocos impuestos por años (pérdidas tributarias)",
+   "Barata (~8x utilidades) y hoy ~6% bajo su recta"
+  ],
+  "de": [
+   "Industria muy cíclica: combustible, demanda y tipo de cambio",
+   "Reparte solo el 30% de la utilidad; historial de dividendos corto",
+   "Conflicto en Medio Oriente mantiene el combustible caro",
+   "Más deuda y arriendos por la renovación de flota"
+  ]
  },
  "INGEVEC": {
   "n": 3,
@@ -109,7 +258,18 @@
  "SALFACORP": {
   "n": 2,
   "r": "3T26: pérdida de $7,2 por acción por los sobrecostos de Centinela (consorcio con Fluor), aunque la venta de viviendas impulsó el negocio propio; ingeniería y construcción bajan, el backlog está estancado y la deuda subió a ~5,6x EBITDA, muy sobre la competencia. La acción cayó ~20% (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=Y-0Sb1Cz0yo"
+  "f": "https://www.youtube.com/watch?v=Y-0Sb1Cz0yo",
+  "fo": [
+   "Mayor constructora del país, con fuerte presencia en minería",
+   "La venta de viviendas impulsó el negocio inmobiliario en el 3T26",
+   "Presencia en Perú, favorecida por el tipo de cambio"
+  ],
+  "de": [
+   "Pérdida en el 3T26 por sobrecostos en Centinela (~$30.000 millones)",
+   "Cartera de proyectos estancada y deuda alta (~5,6x EBITDA)",
+   "Ingeniería y construcción, su negocio central, viene bajando",
+   "Negocio cíclico; utilidades muy volátiles"
+  ]
  },
  "HABITAT": {
   "n": 3,
@@ -124,7 +284,18 @@
  "ENELAM": {
   "n": 2,
   "r": "3T26 muy bueno (utilidad ~+90%, Colombia EBITDA +76%, P/U ~7x), pero en parte por el tipo de cambio; mucha inversión y deuda (+US$500 millones para recomprar acciones), cada vez menos acciones en bolsa, y la mayoría de la Aneel apoya quitarle la concesión de Enel São Paulo (Inversor Chileno; Aneel).",
-  "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU"
+  "f": "https://www.youtube.com/watch?v=FUr4-CQtHlU",
+  "fo": [
+   "Distribución eléctrica en Brasil, Colombia, Perú y Argentina",
+   "Utilidad ~+90% en el 3T26; barata (~7x)",
+   "Deuda baja (~1,1x EBITDA)"
+  ],
+  "de": [
+   "Riesgo de perder la concesión de Enel São Paulo",
+   "Recta de precio de 5 años negativa (tu regla de venta)",
+   "Cada vez menos acciones en bolsa (Enel compra)",
+   "Parte del alza por tipo de cambio; payout solo 30%"
+  ]
  },
  "PUCOBRE": {
   "n": 4,
@@ -134,17 +305,49 @@
  "ENELCHILE": {
   "n": 3,
   "r": "3T26: utilidad US$117 millones (+10%, ayudada por el tipo de cambio); en el largo plazo gana más o menos lo mismo, con alta inversión, más arriendos y dividendo chico (~$0,84 en enero). P/U ~10x (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=_CsAaBSa654"
+  "f": "https://www.youtube.com/watch?v=_CsAaBSa654",
+  "fo": [
+   "Mayor eléctrica del país (generación y distribución)",
+   "Paga 50% de la utilidad como dividendo",
+   "Deuda manejable (~3x EBITDA)"
+  ],
+  "de": [
+   "Gana más o menos lo mismo hace años: sin crecimiento",
+   "Dividendo bajo e irregular (2025: ~$1)",
+   "Mucha inversión y arriendos que absorben caja",
+   "Sus resultados dependen de la lluvia y de precios de la energía"
+  ]
  },
  "RIPLEY": {
   "n": 3,
   "r": "3T26: el banco en Chile (utilidad +46%, más colocaciones pero más provisiones) y el negocio inmobiliario (+9,6%) compensan el retail, que pierde en Chile (ventas −7%) y gana poco en Perú. Deuda neta subió a ~5,7x EBITDA, los arriendos se duplicaron y en el 4T anotará ~$27.000 millones de pérdida contable por la ley de reconstrucción. EV/EBITDA en su promedio (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=Y-0Sb1Cz0yo"
+  "f": "https://www.youtube.com/watch?v=Y-0Sb1Cz0yo",
+  "fo": [
+   "El banco (utilidad Chile +46%) y el negocio inmobiliario sostienen al grupo",
+   "Perú creciendo"
+  ],
+  "de": [
+   "El retail pierde plata en Chile (ventas −7%)",
+   "Deuda alta (~5,7x EBITDA) y arriendos al alza",
+   "Pérdida contable de ~$27.000 millones en el 4T26 por la ley de reconstrucción",
+   "Dividendo muy bajo e irregular"
+  ]
  },
  "QUINENCO": {
   "n": 4,
   "r": "Utilidad +5% a sep-2026 con un portafolio diversificado (Banco de Chile, CCU, Enex, SAAM) que amortigua la volatilidad naviera de CSAV.",
-  "f": "https://www.riotimesonline.com/quinenco-nine-month-profit-rises-5-percent-2026/"
+  "f": "https://www.riotimesonline.com/quinenco-nine-month-profit-rises-5-percent-2026/",
+  "fo": [
+   "Holding muy diversificado: Banco de Chile, CCU, Enex, CSAV y SM SAAM",
+   "Caja neta y deuda del holding baja (~14% del valor)",
+   "Pagó el 100% de la utilidad 2025: alto rendimiento (~8,7%)"
+  ],
+  "de": [
+   "Descuento de holding persistente",
+   "Dividendo muy variable (depende de CSAV y de eventos puntuales)",
+   "La utilidad bajó fuerte desde el máximo de 2022",
+   "Riesgo de que la reforma tributaria cambie la política de dividendos"
+  ]
  },
  "FORUS": {
   "n": 2,
@@ -164,17 +367,48 @@
  "CENCOSUD": {
   "n": 2,
   "r": "Sin Cenco Malls ganaría muy poco: supermercados planos o a la baja (Chile +0,6%, Brasil −10%, EE.UU. −1%), EBITDA ajustado Chile −20% y Brasil −68%; cierra tiendas Easy y en Brasil, y los impuestos de Brasil y Argentina pesan. La acción cayó ~48% en el año; EV/EBITDA ~10x (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=YbSGZ5wpG3M"
+  "f": "https://www.youtube.com/watch?v=YbSGZ5wpG3M",
+  "fo": [
+   "Escala regional y dueña de ~71% de Cenco Malls",
+   "Flujo operativo sano"
+  ],
+  "de": [
+   "Sin Cenco Malls ganaría muy poco: supermercados planos o a la baja",
+   "EBITDA de Chile −20% y Brasil −68% en el 3T26; cierra tiendas",
+   "Deuda alta (~5,7x EBITDA) e impuestos de Brasil y Argentina",
+   "La acción cayó ~48% en el año; dividendo bajo"
+  ]
  },
  "COLBUN": {
   "n": 4,
   "r": "Utilidad 3T26 US$72 millones (vs. 25 en 3T25, base débil) por más generación hidroeléctrica (+63%) y mejores precios en Perú; bajó su deuda a ~2,4x EBITDA y podría dar dividendo a fin de año (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM"
+  "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM",
+  "fo": [
+   "Generadora con mucha hidroelectricidad, favorecida por las lluvias de 2026",
+   "Bajó su deuda (~2,4x EBITDA)",
+   "Expansión en Perú"
+  ],
+  "de": [
+   "Utilidad muy dependiente de la hidrología",
+   "Dividendo irregular y bajo en los últimos años",
+   "Grandes inversiones en energías renovables y transmisión por delante"
+  ]
  },
  "SQM-B": {
   "n": 3,
   "r": "3T26 muy fuerte (utilidad US$544 millones, ingresos de litio +151%, volumen +8% y yodo +7%), pero el litio cayó de US$20–25 mil a ~US$14 mil por tonelada desde septiembre, así que el 4T vendrá más débil. Deuda sana, menos capex y buena caja; desde 2031 Codelco controla la sociedad del salar y el litio es muy cíclico (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=Y-0Sb1Cz0yo"
+  "f": "https://www.youtube.com/watch?v=Y-0Sb1Cz0yo",
+  "fo": [
+   "Salar de bajo costo y deuda muy baja",
+   "Muy rentable con el litio alto (utilidad 3T26 US$544 millones)",
+   "Yodo y fertilizantes estables"
+  ],
+  "de": [
+   "El litio cayó ~40% desde septiembre: el 4T26 vendrá más débil",
+   "Desde 2031 Codelco controla la sociedad del salar",
+   "Dividendos extremadamente variables (2022: $7.341; 2024: $221)",
+   "Muy cíclica: no es una acción de dividendo estable"
+  ]
  },
  "SQM-A": {
   "n": 3,
@@ -184,17 +418,49 @@
  "VAPORES": {
   "n": 3,
   "r": "Del infierno al cielo en 2026: los fletes se mantienen en US$3.000–4.000 por contenedor, Hapag-Lloyd ganó ~US$1.000 millones en el 3T26 (CSAV se anotó US$292 millones) y subió su guía 2026 a EBIT US$2.000–2.400 millones. Con eso, el dividendo de mayo 2027 podría rondar $6–7 por acción (~10–15% de rendimiento). Riesgo: funciona como un commodity muy volátil (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=9lMiy8LedHM"
+  "f": "https://www.youtube.com/watch?v=9lMiy8LedHM",
+  "fo": [
+   "Dueña de ~30% de Hapag-Lloyd: con fletes altos gana mucho",
+   "Reparte casi el 100% de lo que recibe: posible dividendo de $6–7 en mayo 2027",
+   "Sin deuda"
+  ],
+  "de": [
+   "Funciona como un commodity: los fletes pueden caer rápido",
+   "Dividendos muy volátiles (2024: $4,5; 2023: $25,9)",
+   "Recta de precio de 5 años negativa (tu regla de venta)",
+   "Exceso de flota en la industria"
+  ]
  },
  "ECL": {
   "n": 4,
   "r": "La que mejor aprovechó el 3T26: utilidad US$82 millones (vs. 22; ~+30% normalizado) comprando energía barata en el mercado spot; deuda bajó a ~3,4x EBITDA, ROE ~15% y P/U ~6,7x. Sigue invirtiendo en baterías y eólica (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=_CsAaBSa654"
+  "f": "https://www.youtube.com/watch?v=_CsAaBSa654",
+  "fo": [
+   "Utilidad recuperada (~+30% normalizado en el 3T26) y ROE ~15%",
+   "Barata (~7x utilidades)",
+   "Invierte en baterías y eólica para dejar el carbón"
+  ],
+  "de": [
+   "Dividendos irregulares (años sin pago)",
+   "Deuda todavía alta para su escala (~3,4x EBITDA)",
+   "Hoy ~18% sobre su recta",
+   "Resultados sensibles a precios de energía y combustibles"
+  ]
  },
  "SMU": {
   "n": 1,
   "r": "3T26 con pérdida de $5.600 millones sin ayudas contables: ingresos +3% pero ganancia bruta solo +0,8%, más costos de distribución y deuda, y un plan de reestructuración (venta de locales Alvi). Quema caja: pidió ~$92.000 millones de deuda, lo mismo que le queda en caja. El resultado operativo ya venía negativo y la economía se enfría; EV/EBITDA ~12,5x (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=Y0azieyfmgc"
+  "f": "https://www.youtube.com/watch?v=Y0azieyfmgc",
+  "fo": [
+   "Escala nacional (Unimarc, Alvi, Mayorista 10)",
+   "Plan de reestructuración que podría mejorar márgenes"
+  ],
+  "de": [
+   "Pérdida en el 3T26 sin ayudas contables; el negocio no genera",
+   "Quema caja y se endeuda (~4,4x EBITDA)",
+   "Competencia fuerte de Walmart y Cencosud",
+   "El controlador viene vendiendo acciones; la acción cayó a la mitad desde 2025"
+  ]
  },
  "SOQUICOM": {
   "n": 3,
@@ -204,17 +470,49 @@
  "ENTEL": {
   "n": 3,
   "r": "Tras vender Entel Perú queda como empresa de Chile, estable pero sin crecer: 3T26 ingresos +5% (fibra +28%) y resultado operacional +2,3%; la utilidad se mueve por derivados e impuestos. En el 4T anotará una pérdida contable de ~$31.000 millones por la ley de reconstrucción (sin salida de caja). Flujos sanos: paga arriendos, intereses y dividendos sin agrandar la deuda; EV/EBIT ~16x, su promedio (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM",
+  "fo": [
+   "Líder en telefonía móvil y fibra en Chile",
+   "Flujos sanos: paga arriendos, intereses y dividendos sin agrandar la deuda",
+   "Dividendo especial por la venta de Entel Perú"
+  ],
+  "de": [
+   "Sin crecimiento tras vender Perú: empresa más chica",
+   "Industria muy competitiva e intensiva en capital",
+   "Pérdida contable de ~$31.000 millones en el 4T26 por la ley de reconstrucción",
+   "Hoy muy sobre su recta (~45%) tras la venta"
+  ]
  },
  "CONCHATORO": {
   "n": 2,
   "r": "3T26: ventas +0,7% en moneda constante y volumen −1,3%; resultado operacional −9% (−20% sin una venta de activos) y la utilidad (+2,6%) sube solo por impuestos. Flujo de caja libre negativo: pidió ~$74.000 millones de deuda, en parte para pagar dividendos. Cotiza a 0,73 veces su valor libro y ~10x utilidades; espera ventas +2–5% en 2027 (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM",
+  "fo": [
+   "Marcas de vino fuertes con presencia global",
+   "Cotiza bajo su valor libro (~0,73x)"
+  ],
+  "de": [
+   "El consumo mundial de vino cae: ventas y márgenes a la baja",
+   "Flujo de caja negativo: se endeuda para pagar dividendos",
+   "Deuda alta (~4,9x EBITDA)",
+   "Aranceles en EE.UU. y competencia"
+  ]
  },
  "CCU": {
   "n": 3,
   "r": "3T26: ventas +15% (Chile y la compra a Nestlé del negocio de aguas), pero gastos de administración +31% y distribución más cara dejaron el resultado operacional igual; vino (EBITDA −35%) e internacional casi no aportan y la utilidad sube por impuestos. Buen flujo (+50%), menos deuda; P/U ~18x y EV/EBITDA ~8x, su promedio; precio lateral en ~$5.000 (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM",
+  "fo": [
+   "Muy dominante en bebidas y cerveza en Chile",
+   "Buen flujo de caja (+50%) y menos deuda",
+   "Compró el negocio de aguas a Nestlé"
+  ],
+  "de": [
+   "Utilidad estancada hace años; vino e internacional casi no aportan",
+   "Gastos de administración +31% en el 3T26",
+   "Dividendo bajo y en caída frente a 2021",
+   "Precio lateral en ~$5.000"
+  ]
  },
  "SONDA": {
   "n": 2,
@@ -224,7 +522,18 @@
  "COPEC": {
   "n": 5,
   "r": "3T26: utilidad +45% (US$289 millones) con todas las áreas sumando: combustibles +37% (Terpel +45%), Abastible +27% y Arauco de vuelta a ganancia; deuda neta bajo 3x EBITDA y la planta Sucuriú (81% avanzada) parte en 2027. P/U ~7x y EV/EBITDA ~7x, cerca de mínimos; riesgo: ciclo de la celulosa (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=YbSGZ5wpG3M"
+  "f": "https://www.youtube.com/watch?v=YbSGZ5wpG3M",
+  "fo": [
+   "Holding diversificado: combustibles (Copec, Terpel), Abastible, Arauco y una mina",
+   "Utilidad +45% en el 3T26 con todas las áreas sumando",
+   "Planta Sucuriú parte en 2027; barata (~7x)"
+  ],
+  "de": [
+   "Dividendo cayó a la mitad desde 2021 y hoy rinde ~3%",
+   "Deuda por el proyecto Sucuriú (~4x EBITDA según Yahoo)",
+   "Ciclo de la celulosa débil",
+   "Reparte solo ~30% de la utilidad"
+  ]
  },
  "ANTARCHILE": {
   "n": 4,
@@ -234,12 +543,33 @@
  "CAP": {
   "n": 1,
   "r": "3T26: pérdida de US$70 millones, el undécimo trimestre en rojo: hasta la minería tuvo ganancia bruta negativa (hierro ~US$90, lluvias, más costos y ahora paga los fletes), Cintac perdió US$24 millones e infraestructura ganó menos. Deuda ~3,4x EBITDA; el flujo se sostiene con devoluciones de impuestos. Las tierras raras recién serían 2027–2028 (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=GIMSdNyx_5A"
+  "f": "https://www.youtube.com/watch?v=GIMSdNyx_5A",
+  "fo": [
+   "Infraestructura (agua, puertos, energía) estable",
+   "Proyecto de tierras raras a futuro (2027–2028)"
+  ],
+  "de": [
+   "11 trimestres seguidos con pérdidas; la minería ya no gana",
+   "Hierro a ~US$90 y ahora paga los fletes",
+   "Cintac pierde cada vez más",
+   "Sin dividendos en 2024–2025 y deuda ~3,4–4x EBITDA"
+  ]
  },
  "CMPC": {
   "n": 2,
   "r": "3T26 primer trimestre con pérdida (−US$7 millones): celulosa en la parte baja del ciclo, márgenes que se achican y costos financieros +30% por bonos renovados a tasas más altas; deuda ~4,2x EBITDA con grandes vencimientos en 2027 y el megaproyecto Natureza sin financiamiento claro. Vende activos (cajas, bosques); bolsa/libro en mínimos de 10 años (Inversor Chileno).",
-  "f": "https://www.youtube.com/watch?v=YbSGZ5wpG3M"
+  "f": "https://www.youtube.com/watch?v=YbSGZ5wpG3M",
+  "fo": [
+   "Gran productora de celulosa, papel tissue y empaques",
+   "Cotiza en mínimos de 10 años frente a su valor libro",
+   "Vende activos para hacer caja"
+  ],
+  "de": [
+   "Primer trimestre con pérdida (3T26) por celulosa barata",
+   "Deuda alta (~4–6x EBITDA) con grandes vencimientos en 2027",
+   "Megaproyecto Natureza en Brasil sin financiamiento claro",
+   "Dividendo casi desaparecido"
+  ]
  },
  "INVERCAP": {
   "n": 2,
@@ -254,7 +584,15 @@
  "PAMPA": {
   "n": 3,
   "r": "Holding sobre SQM, que gana mucho con el litio en 2026; riesgos: Codelco controla desde 2031, deuda propia del holding y descuento.",
-  "f": "https://www.df.cl/empresas/mineria/sqm-dispara-sus-ganancias-un-165-en-el-primer-trimestre-de-2026-impulsada"
+  "f": "https://www.df.cl/empresas/mineria/sqm-dispara-sus-ganancias-un-165-en-el-primer-trimestre-de-2026-impulsada",
+  "fo": [
+   "Holding sobre SQM, que gana mucho con el litio alto"
+  ],
+  "de": [
+   "Yahoo no informa bien sus dividendos (en dólares)",
+   "Mismos riesgos que SQM (litio, Codelco desde 2031)",
+   "Deuda propia y descuento de holding"
+  ]
  },
  "SOCOVESA": {
   "n": 2,

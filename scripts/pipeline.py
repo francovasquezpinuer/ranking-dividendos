@@ -331,6 +331,8 @@ def aplicar_persp(rows, persp):
     for r in rows:
         p = persp.get(r["tk"]) if not r["tk"].startswith("_") else None
         r["fut"], r["futr"], r["futf"] = (p["n"], p["r"], p.get("f")) if p else (None, None, None)
+        if p and p.get("fo"): r["futfo"] = p["fo"]
+        if p and p.get("de"): r["futde"] = p["de"]
     return rows
 
 
