@@ -48,8 +48,8 @@
  },
  "MALLPLAZA": {
   "n": 4,
-  "r": "3T26: ingresos +6,5% y EBITDA +8,7%, compra de 8 malls en Colombia; la utilidad a septiembre cae 27% (base 2025 alta). Riesgo: integrar Colombia y deuda.",
-  "f": "https://www.theclinic.cl/2026/11/03/mallplaza-aumenta-sus-ingresos-en-el-tercer-trimestre-por-negocio-de-estacionamientos-y-outlet-pero-el-ano-sigue-en-terreno-negativo-utilidades-caen-27-a-septiembre/"
+  "r": "3T26: ingresos +6,5% y utilidad +25% (ayudada por la venta de un activo), pero el FFO creció solo 2,4% (9 meses: +5,8%), con pocos m² nuevos y menos visitas; va un paso detrás de Parque Arauco. Sigue creciendo con compras en Colombia (consolidan desde octubre) y ampliaciones, financiadas en parte con deuda (+$110.000 millones); EV/EBITDA ~16x, su promedio (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
  },
  "CHILE": {
   "n": 4,
@@ -92,9 +92,9 @@
   "f": "https://www.theclinic.cl/2026/11/10/grupo-falabella-eleva-sus-ganancias-18-y-sus-clientes-activos-llegan-a-88-millones-en-la-region/"
  },
  "LTM": {
-  "n": 3,
-  "r": "Utilidad 3T26 de US$441 millones (+16%), saneada y con dividendos, pero la industria aérea es muy cíclica (combustible, demanda).",
-  "f": "https://www.larepublica.co/empresas/mallplaza-reporto-ingresos-cercanos-a-us-532-6-millones-hasta-septiembre-4517643"
+  "n": 4,
+  "r": "3T26 sorprendió pese al combustible caro (conflicto en Medio Oriente): traspasó costos a pasajes, utilidad +16% (+17% por acción con recompras) y mantuvo su guía de EBITDA de US$3.900–4.050 millones. Flujos robustos, deuda neta estable y pérdidas tributarias que le permiten pagar pocos impuestos por años. P/U ~8x, el mínimo de 3 años; riesgo: industria cíclica y combustible (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
  },
  "INGEVEC": {
   "n": 3,
@@ -202,19 +202,19 @@
   "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM"
  },
  "ENTEL": {
-  "n": 4,
-  "r": "Utilidad +19% a sep-2026 y venta de Entel Perú cerrada (dividendo especial de $2.100); queda como empresa solo de Chile, más chica y con competencia fuerte.",
-  "f": "https://www.redimin.cl/entel-gana-32-330-millones-en-el-tercer-trimestre-y-eleva-un-19-sus-utilidades-acumuladas"
+  "n": 3,
+  "r": "Tras vender Entel Perú queda como empresa de Chile, estable pero sin crecer: 3T26 ingresos +5% (fibra +28%) y resultado operacional +2,3%; la utilidad se mueve por derivados e impuestos. En el 4T anotará una pérdida contable de ~$31.000 millones por la ley de reconstrucción (sin salida de caja). Flujos sanos: paga arriendos, intereses y dividendos sin agrandar la deuda; EV/EBIT ~16x, su promedio (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
  },
  "CONCHATORO": {
   "n": 2,
-  "r": "Marcas fuertes, pero el consumo mundial de vino cae, EE.UU. está débil (aranceles) y su deuda subió a ~3,1x EBITDA.",
-  "f": "https://vinacyt.com/content/uploads/2026/08/vcyt-press-release-2q26-esp-1.pdf"
+  "r": "3T26: ventas +0,7% en moneda constante y volumen −1,3%; resultado operacional −9% (−20% sin una venta de activos) y la utilidad (+2,6%) sube solo por impuestos. Flujo de caja libre negativo: pidió ~$74.000 millones de deuda, en parte para pagar dividendos. Cotiza a 0,73 veces su valor libro y ~10x utilidades; espera ventas +2–5% en 2027 (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
  },
  "CCU": {
   "n": 3,
-  "r": "Muy dominante en Chile (EBITDA Chile +26% en 2T26), pero Argentina es volátil, el negocio de vino cae y tuvo pérdida en 2T26 por efectos no operacionales.",
-  "f": "https://www.df.cl/empresas/industria/ccu-eleva-sus-perdidas-en-el-segundo-trimestre-pese-a-mejora-del-negocio-en"
+  "r": "3T26: ventas +15% (Chile y la compra a Nestlé del negocio de aguas), pero gastos de administración +31% y distribución más cara dejaron el resultado operacional igual; vino (EBITDA −35%) e internacional casi no aportan y la utilidad sube por impuestos. Buen flujo (+50%), menos deuda; P/U ~18x y EV/EBITDA ~8x, su promedio; precio lateral en ~$5.000 (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM"
  },
  "SONDA": {
   "n": 2,
