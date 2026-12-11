@@ -1,0 +1,19 @@
+name: consulta
+on: push
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    if: contains(github.event.head_commit.message, '[consulta]')
+    steps:
+      - run: |
+          python3 - <<'P' || true
+          import json, urllib.request, datetime
+          H={"User-Agent":"Mozilla/5.0","Accept":"application/json,text/plain,*/*"}
+          for iv in ["1m","5m"]:
+              try:
+                  d=json.load(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/AGUAS-A.SN?range=1d&interval={iv}",headers=H),timeout=20))["chart"]["result"][0]
+                  m=d["meta"]; q=d["indicators"]["quote"][0]; ts=d["timestamp"]
+                  lo=[(x,ts[i]) for i,x in enumerate(q["low"]) if x]; mn=min(lo)
+                  print(f'::notice::{iv} px={m["regularMarketPrice"]} dayLow={m.get("regularMarketDayLow")} dayHigh={m.get("regularMarketDayHigh")} minBar={mn[0]}@{datetime.datetime.utcfromtimestamp(mn[1]).strftime("%H:%M")} t={datetime.datetime.utcfromtimestamp(m["regularMarketTime"]).strftime("%H:%M")}')
+              except Exception as e: print("::notice::err "+str(e))
+          P
