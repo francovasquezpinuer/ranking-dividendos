@@ -819,18 +819,24 @@
    "2022": 7,
    "2023": 29,
    "2024": 62,
-   "2025": 44
+   "2025": 44,
+   "2026": 32
   },
   "po": 0.36,
   "eventuales": [
    [
     "2025-12-10",
     54
+   ],
+   [
+    "2026-12-11",
+    50
    ]
   ],
-  "nota": "Verificado con la empresa: en dic-2025 pagó $79, de los cuales $54 fueron un dividendo EVENTUAL (utilidades de años anteriores) y $25 provisorio; se excluye el eventual. Regulares: $62 en 2024 y $19 + $25 en 2025. La utilidad cayó de $220 mil millones (2024) a $147 mil millones (2025), y con cargo a 2025 solo repartió ~36% como dividendo regular.",
+  "nota": "Verificado con la empresa: en dic-2025 pagó $79, de los cuales $54 fueron un dividendo EVENTUAL (utilidades de años anteriores) y $25 provisorio; se excluye el eventual. Regulares: $62 en 2024 y $19 + $25 en 2025. La utilidad cayó de $220 mil millones (2024) a $147 mil millones (2025), y con cargo a 2025 solo repartió ~36% como dividendo regular. Dic-2026: $32 provisorio (regular) + $50 eventual; se excluye el eventual.",
   "fuente": "https://www.diarioestrategia.cl/texto-diario/mostrar/5685884/naturgy-chile-gas-natural-sa-acordo-distribuir-dividendo-provisorio-eventual",
-  "verificado": "2026-12-09"
+  "verificado": "2026-12-11",
+  "fuente2": "https://trii.cl/blog/recibe-dividendos-chile"
  },
  "PEHUENCHE": {
   "div": {

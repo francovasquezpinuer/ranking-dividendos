@@ -25,23 +25,23 @@
  },
  "LIPIGAS": {
   "n": 4,
-  "r": "Líder en gas licuado con ~30% del EBITDA en Colombia, Perú y Ecuador; crece en GNL para transporte. Riesgo de largo plazo: electrificación de la calefacción. El alza del sol peruano y el peso colombiano en el 3T26 la favorece.",
-  "f": "https://www.portalminero.com/index.php/lipiandes-incrementa-237-su-ebitda-en-el-primer-trimestre-de-2026"
+  "r": "3T26: utilidad +6,6% con Chile, Colombia y Perú-Ecuador creciendo (ventas +20%, volúmenes en Colombia +16%), aunque el combustible encareció la distribución. Paga $170 en diciembre, ROE >30%, flujo que cubre inversión y dividendos crecientes; P/U ~13x, aún bajo la década anterior (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=QqjIteDgg_8"
  },
  "ILC": {
   "n": 3,
-  "r": "3T26: salud (isapres) y banca resisten, pero pensiones más débil; la utilidad récord de 2025 tuvo efectos puntuales.",
-  "f": "https://www.diarioestrategia.cl/texto-diario/mostrar/6112603/resultados-3t26-ilc-reflejan-resiliencia-negocios-salud-banca-compensando-parcialmente-mayor-debilidad-pensiones",
+  "r": "3T26: utilidad −7% (a septiembre +26%) porque Banco Internacional y las AFP (Habitat, AAISA) aportaron menos tras un primer semestre muy fuerte; Confuturo (rentas vitalicias, primas +15%) y RedSalud (utilidad x3 con el Sanatorio Alemán) empujaron; Consalud vuelve a ganar poco. Bolsa/libro ~1,6x y P/U ~7x (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=QqjIteDgg_8",
   "fo": [
-   "Holding diversificado: AFP Habitat, Banco Internacional, Consalud, Vida Cámara y Confuturo",
-   "ROE alto (~22%) y deuda del holding baja (~17% del valor)",
-   "Utilidad creciendo y dividendos crecientes desde 2021"
+   "Holding muy diversificado: Confuturo, RedSalud, Banco Internacional, AFP Habitat, Consalud y Vida Cámara",
+   "Utilidad +26% a septiembre; RedSalud creciendo fuerte con el Sanatorio Alemán",
+   "ROE alto (~22%), deuda del holding baja (~17% del valor) y P/U ~7x"
   ],
   "de": [
-   "Hoy está cara: ~20% sobre su recta",
+   "Hoy está cara frente a su recta (~20% sobre ella)",
    "Reparte solo ~30% de la utilidad (el mínimo legal)",
-   "Expuesta a la reforma de pensiones y a la crisis de las isapres",
-   "La utilidad 2025 tuvo efectos puntuales (encaje de Habitat)"
+   "Expuesta a la reforma de pensiones (Habitat) y a la fragilidad de las isapres",
+   "Confuturo y las AFP dependen de los mercados: resultados volátiles"
   ]
  },
  "SCHWAGER": {
@@ -164,18 +164,19 @@
  },
  "AGUAS-A": {
   "n": 4,
-  "r": "Utilidad +8,2% y EBITDA +8,9% a sep-2026 por reajustes de tarifas (protege de la inflación); consumo casi plano (+0,4%) y fuerte inversión por la sequía. Un director compró muchas acciones cerca de $316 (señal de confianza).",
-  "f": "https://elmostrador.cl/mercados/2026/11/26/aguas-andinas-eleva-sus-ganancias-con-mayores-tarifas-y-un-consumo-casi-estancado",
+  "r": "3T26 (trimestre débil): utilidad +27% porque las lluvias del fenómeno de El Niño bajaron sus costos, con tarifas reajustadas por inflación y consumo casi plano (+0,4%). Redujo deuda prepagando un bono y Feller Rate mejoró su clasificación; dividendo de $7,35 en diciembre. Funciona como un bono: sube cuando bajan las tasas y sufre cuando suben. En el 4T anotará una pérdida contable de ~$5.900 millones por la ley de reconstrucción (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=QqjIteDgg_8",
   "fo": [
    "Monopolio regulado del agua en Santiago: ingresos muy estables",
    "Tarifas indexadas a la inflación: buena protección contra el IPC",
-   "Dividendo semestral confiable; utilidad +8% a septiembre",
-   "Hoy cotiza ~16% bajo su recta de 5 años"
+   "Utilidad +27% en el 3T26 y +8% a septiembre; flujo de caja que cubre inversión, intereses y dividendos",
+   "Redujo deuda y mejoró su clasificación de riesgo",
+   "Rinde ~6% y hoy cotiza ~16% bajo su recta"
   ],
   "de": [
    "Crece poco: el consumo está casi plano",
-   "Debe invertir mucho por la sequía y el cambio climático",
-   "Deuda algo alta (~3,6x EBITDA) para financiar esas obras",
+   "Sensible a las tasas de interés (se comporta como un bono)",
+   "Debe invertir mucho por la sequía y el cambio climático; deuda ~3,6x EBITDA",
    "Riesgo regulatorio en cada revisión tarifaria (cada 5 años)"
   ]
  },
@@ -663,5 +664,20 @@
   "n": 3,
   "r": "3T26: utilidad +260% (US$32,8 millones), su mejor trimestre en 3 años por la pesca en el sur, harina y aceite de pescado; compra participaciones minoritarias y casi no tiene deuda (0,14x EBITDA). P/U ~5x, muy bajo, pero es cíclica y depende de capturas y precios (Inversor Chileno).",
   "f": "https://www.youtube.com/watch?v=7BubJqsCeLo"
+ },
+ "NUAM": {
+  "n": 4,
+  "r": "Bolsas de Santiago, Lima y Colombia: 3T26 utilidad +23% con todas las líneas de negocio creciendo y Colombia como la más rentable; sin casi deuda, paga dividendos con su flujo y aún aumenta su caja. Cara para Chile: P/U ~17x (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=QqjIteDgg_8"
+ },
+ "OXIQUIM": {
+  "n": 2,
+  "r": "3T26 utilidad +16%, pero frente a un 2025 con bono de negociación colectiva: en realidad gana lo mismo hace 3 años (sin crecer y perdiendo frente a la inflación). Paga más dividendo que su flujo y se endeuda para hacerlo; tras subir de ~$12.000 a ~$16.000 cotiza a ~16x utilidades vs. 8–10x histórico (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=QqjIteDgg_8"
+ },
+ "MOLYMET": {
+  "n": 3,
+  "r": "3T26 utilidad +42% por mayores volúmenes y márgenes (molibdeno y renio) y compró una planta de renio en EE.UU.; el controlador lanzó una OPA para subir de ~31% a ~54%. Pero el flujo operativo es negativo hace años (cobra muy tarde) y se endeudó ~US$317 millones; P/U ~11x; poco líquida (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=QqjIteDgg_8"
  }
 }
