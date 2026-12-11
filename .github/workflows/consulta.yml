@@ -1,0 +1,24 @@
+name: consulta
+on: push
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    if: contains(github.event.head_commit.message, '[consulta]')
+    steps:
+      - run: |
+          python3 - <<'P' || true
+          import json, urllib.request, datetime
+          H={"User-Agent":"Mozilla/5.0","Accept":"application/json,text/plain,*/*"}
+          def g(rg,iv):
+              return json.load(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/AGUAS-A.SN?range={rg}&interval={iv}",headers=H),timeout=20))["chart"]["result"][0]
+          try:
+              d=g("1d","5m"); m=d["meta"]; q=d["indicators"]["quote"][0]
+              lo=[x for x in q["low"] if x]; hi=[x for x in q["high"] if x]
+              print(f"::notice::HOY px={m['regularMarketPrice']} min={min(lo) if lo else None} max={max(hi) if hi else None} prev={m.get('chartPreviousClose')} t={datetime.datetime.utcfromtimestamp(m['regularMarketTime']).strftime('%H:%M')}")
+              y=g("1y","1d"); ts=y["timestamp"]; q=y["indicators"]["quote"][0]
+              rows=[(datetime.datetime.utcfromtimestamp(t).strftime('%m-%d'),q["low"][i],q["close"][i]) for i,t in enumerate(ts) if q["low"][i]]
+              mn=min(rows,key=lambda r:r[1])
+              print(f"::notice::1A min={mn[1]:.1f} el {mn[0]} max={max(r[2] for r in rows):.1f}")
+              print("::notice::ULT30 "+" ".join(f"{r[0]}:{r[1]:.0f}/{r[2]:.0f}" for r in rows[-30:]))
+          except Exception as e: print("::notice::err "+str(e))
+          P
