@@ -1,4 +1,4 @@
-## Ranking de dividendos — 12 de diciembre de 2026 a las 3:32
+## Ranking de dividendos — 12 de diciembre de 2026 a las 7:06
 
 **Top 10 (modo Crecimiento, con requisito de liquidez)**
 
