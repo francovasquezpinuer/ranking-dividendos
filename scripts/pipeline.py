@@ -289,26 +289,27 @@ def compute(base, fund=None, verif=None):
 
 
 # --- puntaje (idéntico al de la página)
-def pay_high(p): return 11 * (0 if p is None or p <= 0 or p > 1 else .4 if p > .90 else .75 if p > .75 else 1 if p >= .40 else .5 if p >= .30 else .15 if p >= .20 else 0)
+def pay_high(p, mx=9): return mx * (0 if p is None or p <= 0 or p > 1 else .4 if p > .90 else .75 if p > .75 else 1 if p >= .40 else .5 if p >= .30 else .15 if p >= .20 else 0)
 
 
 def chw(r): return (r["yt"] or 0) + (max(-0.1, min(0.10, r["dm"] / r["dav"])) if r["dav"] > 0 else 0)
 
 
 def score_crec(r):
-    S = [12 * clamp(r["g"], 0, .25) * max(0.0, r["pr"]),                       # crecimiento firme del precio (tendencia × crecimiento)
-         6 * (r["dr"] + 1) / 2 if r["dav"] > 0 else 0,                            # tendencia dividendo
-         8 * clamp(r["dm"] / r["dav"], 0, .20) if r["dav"] > 0 else 0,            # crecimiento dividendo
-         pay_high(r["po"]),                                                     # % de pago sano (11)
+    S = [10 * clamp(r["g"], 0, .25) * max(0.0, r["pr"]),                       # crecimiento firme del precio (tendencia × crecimiento)
+         5 * (r["dr"] + 1) / 2 if r["dav"] > 0 else 0,                            # tendencia dividendo
+         6 * clamp(r["dm"] / r["dav"], 0, .20) if r["dav"] > 0 else 0,            # crecimiento dividendo
+         pay_high(r["po"]),                                                     # % de pago sano (9)
          6 * clamp(0.6 - r["rcv"], 0, 0.6),                                     # constancia
-         11 * clamp(chw(r), .05, .17),                                          # rendimiento + crecimiento
-         debt_pts(r),                                                           # deuda (11)
-         11 * clamp(r["eg"], 0, .15) if r.get("eg") is not None else 0,         # crecimiento de utilidades
-         8 * clamp(r["roe"], .05, .20) if r.get("roe") is not None else 0,      # ROE
-         4 * clamp(r["cov"], .8, 1.5) if r.get("cov") is not None else 0,       # cobertura del dividendo con caja
+         9 * clamp(chw(r), .05, .17),                                           # rendimiento + crecimiento
+         debt_pts(r, 10),                                                       # deuda (10)
+         9 * clamp(r["eg"], 0, .15) if r.get("eg") is not None else 0,          # crecimiento de utilidades
+         6 * clamp(r["roe"], .05, .20) if r.get("roe") is not None else 0,      # ROE
+         5 * clamp(r["cov"], .8, 1.5) if r.get("cov") is not None else 0,       # cobertura del dividendo con caja
          4 * clamp(math.log10(max(r["_mv"], 1)), math.log10(5e6), 9),          # liquidez
-         (r["fut"] - 1) if r.get("fut") else 2,                                 # perspectivas del negocio (1-5 → 0-4; sin evaluación = 2)
-         4 * clamp(rend_rel(r), .7, 1.3)]                                       # rendimiento de hoy vs. su promedio 2022-2025
+         1.25 * (r["fut"] - 1) if r.get("fut") else 2.5,                        # perspectivas del negocio (1-5 → 0-5; sin evaluación = 2,5)
+         4 * clamp(rend_rel(r), .7, 1.3),                                       # rendimiento de hoy vs. su promedio 2022-2025
+         12 * clamp(r["yt"] or 0, .02, .08)]                                    # rendimiento actual (12 meses): 2% = 0; 8% o más = 12
     return S, sum(S)
 
 
@@ -319,7 +320,7 @@ def rend_rel(r):
 
 
 CRIT = ["Crecimiento firme del precio", "Tendencia dividendo", "Crecimiento dividendo", "% de pago sano", "Constancia",
-        "Rendimiento + crecimiento", "Deuda", "Crecimiento de utilidades", "ROE", "Cobertura con caja", "Liquidez", "Perspectivas del negocio", "Rendimiento vs. su historia"]
+        "Rendimiento + crecimiento", "Deuda", "Crecimiento de utilidades", "ROE", "Cobertura con caja", "Liquidez", "Perspectivas del negocio", "Rendimiento vs. su historia", "Rendimiento actual"]
 
 
 _RADAR_F = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos", "radar.json")
@@ -379,13 +380,13 @@ def clean(r): return {k: v for k, v in r.items() if not k.startswith("_")}
 
 
 # ---------------------------------------------------------------- orden de compra entre las candidatas
-SMAX = [12, 6, 8, 11, 6, 11, 11, 11, 8, 4, 4, 4, 4]  # suma 100
+SMAX = [10, 5, 6, 9, 6, 9, 10, 9, 6, 5, 4, 5, 4, 12]  # suma 100
 FUERTE = ["el precio crece firme", "el dividendo tiene tendencia al alza", "el dividendo viene creciendo", "reparte un % sano de sus utilidades",
           "paga dividendos con constancia", "buen rendimiento más crecimiento", "deuda acotada para su sector", "utilidades creciendo",
-          "ROE alto", "el dividendo está cubierto con caja", "se transa mucho", "buenas perspectivas para el negocio", "rinde más que su promedio histórico"]
+          "ROE alto", "el dividendo está cubierto con caja", "se transa mucho", "buenas perspectivas para el negocio", "rinde más que su promedio histórico", "alto rendimiento actual"]
 DEBIL = ["el precio no crece firme", "el dividendo no muestra tendencia clara", "el dividendo crece poco", "reparte un % de utilidades fuera del rango sano",
          "dividendo irregular", "rendimiento bajo", "deuda alta para su sector", "utilidades que no crecen",
-         "ROE bajo", "la caja no cubre bien el dividendo", "se transa poco", "el negocio enfrenta riesgos a futuro", "rinde menos que su promedio histórico (precio exigente)"]
+         "ROE bajo", "la caja no cubre bien el dividendo", "se transa poco", "el negocio enfrenta riesgos a futuro", "rinde menos que su promedio histórico (precio exigente)", "rinde poco hoy"]
 
 
 def prioridad(T, dev, mv, devx=None):
@@ -408,7 +409,7 @@ def razones(r):
     nota = ("precio con descuento" if dv <= -0.05 and dx <= 0 else "precio justo" if dv <= 0 and dx <= 0.05
             else "levemente cara" if dv <= 0.05 and dx <= 0.10 else "cara: mejor esperar una baja")
     pq.append(f"cotiza {vs(dv, 'recta de precio de 5 años')} y {vs(dx, 'tendencia exponencial')} ({nota})")
-    fuertes = sorted([i for i in list(range(10)) + [11, 12] if frac[i] >= (0.75 if i == 11 else 0.85)], key=lambda i: -SMAX[i])[:3]
+    fuertes = sorted([i for i in list(range(10)) + [11, 12, 13] if frac[i] >= (0.75 if i == 11 else 0.85)], key=lambda i: -SMAX[i])[:3]
     if fuertes: pq.append(", ".join(FUERTE[i] for i in fuertes))
     pq.append(f"rinde {nf(r['yt'] * 100, 1)}% en 12 meses")
     debiles = sorted([i for i in range(len(SMAX)) if frac[i] < 0.4], key=lambda i: frac[i] * SMAX[i] - SMAX[i])[:2]
