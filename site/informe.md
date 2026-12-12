@@ -1,4 +1,4 @@
-## Ranking de dividendos — 12 de diciembre de 2026 a las 20:16
+## Ranking de dividendos — 12 de diciembre de 2026 a las 20:23
 
 **Top 10 (modo Crecimiento, con requisito de liquidez)**
 
@@ -16,10 +16,10 @@
 | 10 | IAM (IPSA) | 69,8 | ▲6 | −15% (bajo su recta) | −21% | media |
 
 **Candidatas para comprar hoy, en orden de compra** (entre las 12 mejores del ranking, las 5 de mayor puntaje cuyo precio está en o bajo su recta de precio de 5 años y a no más de 5% sobre su tendencia exponencial; el orden suma al puntaje un premio por el descuento promedio entre la recta y la tendencia y resta 3 pts si se transa poco):
-1. **AGUAS-A** (70,6 pts, puesto 9). Por qué: cotiza 17% bajo su recta de precio de 5 años y 21% bajo su tendencia exponencial (precio con descuento); deuda acotada para su sector, reparte un % sano de sus utilidades, el dividendo está cubierto con caja; rinde 5,6% en 12 meses. Ojo: el dividendo crece poco, ROE bajo.
-2. **ZOFRI** (72,2 pts, puesto 5). Por qué: cotiza 15% bajo su recta de precio de 5 años y 23% bajo su tendencia exponencial (precio con descuento); alto rendimiento actual, el precio crece firme, deuda acotada para su sector; rinde 7,4% en 12 meses. Ojo: la caja no cubre bien el dividendo, rinde menos que su promedio histórico (precio exigente), se transa poco.
-3. **IAM** (69,8 pts, puesto 10). Por qué: cotiza 15% bajo su recta de precio de 5 años y 21% bajo su tendencia exponencial (precio con descuento); deuda acotada para su sector, reparte un % sano de sus utilidades, el dividendo está cubierto con caja; rinde 5,8% en 12 meses. Ojo: ROE bajo, el dividendo crece poco.
-4. **CENCOMALLS** (69,4 pts, puesto 12). Por qué: cotiza 11% bajo su recta de precio de 5 años y 17% bajo su tendencia exponencial (precio con descuento); el precio crece firme, deuda acotada para su sector, reparte un % sano de sus utilidades; rinde 2,5% en 12 meses. Ojo: rinde poco hoy, ROE bajo.
+1. **AGUAS-A** (70,6 pts, puesto 9). Compra: orden límite $316 (~3.145 acciones por $1M con comisión); no pagar más de $379. Por qué: cotiza 17% bajo su recta de precio de 5 años y 21% bajo su tendencia exponencial (precio con descuento); deuda acotada para su sector, reparte un % sano de sus utilidades, el dividendo está cubierto con caja; rinde 5,6% en 12 meses. Ojo: el dividendo crece poco, ROE bajo.
+2. **ZOFRI** (72,2 pts, puesto 5). Compra: orden límite $980 (~1.014 acciones por $1M con comisión); no pagar más de $1.151. Por qué: cotiza 15% bajo su recta de precio de 5 años y 23% bajo su tendencia exponencial (precio con descuento); alto rendimiento actual, el precio crece firme, deuda acotada para su sector; rinde 7,4% en 12 meses. Ojo: la caja no cubre bien el dividendo, rinde menos que su promedio histórico (precio exigente), se transa poco.
+3. **CENCOMALLS** (69,4 pts, puesto 12). Compra: orden límite $2.194 (~453 acciones por $1M con comisión); no pagar más de $2.465. Por qué: cotiza 11% bajo su recta de precio de 5 años y 17% bajo su tendencia exponencial (precio con descuento); el precio crece firme, deuda acotada para su sector, reparte un % sano de sus utilidades; rinde 2,5% en 12 meses. Ojo: rinde poco hoy, ROE bajo.
+- IAM queda fuera: cotiza solo 7,9% bajo el valor de sus acciones de Aguas Andinas y tu regla pide al menos 12% (con Aguas Andinas a $316, IAM cumpliría a $853 o menos).
 
 **Buenas, pero caras hoy (mejor esperar una baja):** LIPIGAS (+22%), ILC (+21%), SCHWAGER (+31%)
 
