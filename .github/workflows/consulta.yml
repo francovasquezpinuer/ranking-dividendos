@@ -1,0 +1,16 @@
+name: consulta
+on: push
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    if: contains(github.event.head_commit.message, '[consulta]')
+    steps:
+      - run: |
+          curl -sfL -o h.json "https://francovasquezpinuer.github.io/ranking-dividendos/historico.json"
+          python3 - <<'P' || true
+          import json, datetime
+          d=json.load(open("h.json"))["d"]; f=lambda n:(datetime.date(1970,1,1)+datetime.timedelta(n)).isoformat()
+          T="CHILE COPEC SONDA PARAUCO ANDINA-B QUINENCO VAPORES MALLPLAZA AGUAS-A ENELAM BSANTANDER ANTARCHILE MINERA SOQUICOM EMBONOR-B ENTEL SMU ENELCHILE ENELGXCH IAM CENCOMALLS".split()
+          out=[f"{t}:{f(a)}={x}" for t in T for a,x in (d.get(t,{}).get("dv") or []) if f(a)>="2026-11-15"]
+          print("::notice::"+" | ".join(out))
+          P
