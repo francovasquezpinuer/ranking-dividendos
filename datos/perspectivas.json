@@ -1,6 +1,6 @@
 {
  "_nota": "Perspectivas del negocio a 5-10 años (1 a 5): ventaja competitiva, tendencia de su industria y riesgos conocidos (concesiones, regulación, deuda, reestructuraciones). Puntaje = (nota − 1) → 0 a 4 pts. Las acciones sin evaluación reciben 3 (neutral, 2 pts). Revisión: diciembre de 2026, con los resultados del tercer trimestre de 2026.",
- "_fecha": "2026-12-09",
+ "_fecha": "2026-12-12",
  "ANDINA-B": {
   "n": 4,
   "r": "Utilidad 3T26 +7% y +17% a septiembre, pero buena parte del alza viene del tipo de cambio (peso chileno débil frente a Brasil, Argentina y Paraguay). Muy defensiva, deuda neta ~1,1x EBITDA; P/U ~15,6x, rara vez da oportunidades (Inversor Chileno).",
@@ -89,8 +89,8 @@
  },
  "ZOFRI": {
   "n": 2,
-  "r": "La concesión vence en 2030: la extensión a 2050 fue paralizada por el Gobierno (marzo 2026) y hay presión política para estatizarla.",
-  "f": "https://www.df.cl/regiones/tarapaca/empresas/tras-intensa-polemica-gobierno-decide-paralizar-la-renovacion-anticipada-de"
+  "r": "3T26: gana lo de siempre (~$23 por acción; ~$80 al año) y reparte ~80% → rinde ~7–8%, sin crédito tributario (zona franca). Ingresos a la baja con vacancia en el mall y los parques, compensada con menos gastos; P/U ~12x, su promedio histórico. Riesgo mayor: la concesión vence en 2030 y la extensión a 2050 está paralizada (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s"
  },
  "MALLPLAZA": {
   "n": 4,
@@ -253,7 +253,7 @@
  },
  "EISA": {
   "n": 3,
-  "r": "3T26: utilidad −32% porque los costos subieron más que las ventas y los intereses +35%; el backlog total crece por edificación, pero el montaje industrial (minería) baja. Flujos sanos y redujo deuda. P/U ~12x; se transa poco (Inversor Chileno).",
+  "r": "3T26: utilidad −32% porque los costos subieron más que las ventas y los intereses +35%; el backlog total crece por edificación, pero el montaje industrial (minería) baja. Flujos sanos y redujo deuda. P/U ~12x; se transa poco (Inversor Chileno). Dividendo de $8,47 a mediados de diciembre.",
   "f": "https://www.youtube.com/watch?v=9lMiy8LedHM"
  },
  "SALFACORP": {
@@ -300,8 +300,8 @@
  },
  "PUCOBRE": {
   "n": 4,
-  "r": "Cobre alto y el proyecto El Espino (91% de avance) impulsan su crecimiento; riesgos: un solo metal, costos al alza y deuda del proyecto.",
-  "f": "https://www.reporteminero.cl/noticia/noticias/2026/08/pucobre-utilidades-primer-semestre-2026-cobre-el-espino"
+  "r": "3T26: utilidad +70% (~US$43 millones) por el precio del cobre (+37%), con volumen plano y pese a un incidente operacional; invierte fuerte en El Espino, con más deuda. El 4T debería ser más débil por la baja del cobre. P/U ~12x, pero en mineras manda el precio del metal (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s"
  },
  "ENELCHILE": {
   "n": 3,
@@ -336,17 +336,20 @@
  },
  "QUINENCO": {
   "n": 4,
-  "r": "Utilidad +5% a sep-2026 con un portafolio diversificado (Banco de Chile, CCU, Enex, SAAM) que amortigua la volatilidad naviera de CSAV.",
-  "f": "https://www.riotimesonline.com/quinenco-nine-month-profit-rises-5-percent-2026/",
+  "r": "3T26: utilidad +15% ($149,6 por acción, su tercer mejor trimestre): Banco de Chile estable, Enex (combustibles) casi duplicó su utilidad y CSAV viene con un 4T fuerte; CCU no aporta. Valor bolsa/libro 0,8–0,9x, cerca del rango bajo de la década anterior, y P/U ~10–11x; el autor cree que el mercado no le paga más por las tasas altas (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s",
   "fo": [
-   "Holding muy diversificado: Banco de Chile, CCU, Enex, CSAV y SM SAAM",
-   "Caja neta y deuda del holding baja (~14% del valor)",
-   "Pagó el 100% de la utilidad 2025: alto rendimiento (~8,7%)"
+   "Holding muy diversificado: Banco de Chile, Enex, CSAV, SM SAAM y CCU",
+   "Utilidad 3T26 +15%: Enex casi duplicó la suya y ya gana ~40% de lo que aporta el Banco de Chile",
+   "CSAV hoy sin deuda y con un 4T que se ve igual o mejor que el 3T",
+   "Caja neta (venta de Nexans) y poca deuda en el holding",
+   "Barata frente a su historia: 0,8–0,9 veces su valor libro"
   ],
   "de": [
    "Descuento de holding persistente",
    "Dividendo muy variable (depende de CSAV y de eventos puntuales)",
-   "La utilidad bajó fuerte desde el máximo de 2022",
+   "Acumula mucha caja que todavía no reparte",
+   "CCU y otras filiales menores anotan pérdidas",
    "Riesgo de que la reforma tributaria cambie la política de dividendos"
   ]
  },
@@ -382,7 +385,7 @@
  },
  "COLBUN": {
   "n": 4,
-  "r": "Utilidad 3T26 US$72 millones (vs. 25 en 3T25, base débil) por más generación hidroeléctrica (+63%) y mejores precios en Perú; bajó su deuda a ~2,4x EBITDA y podría dar dividendo a fin de año (Inversor Chileno).",
+  "r": "Utilidad 3T26 US$72 millones (vs. 25 en 3T25, base débil) por más generación hidroeléctrica (+63%) y mejores precios en Perú; bajó su deuda a ~2,4x EBITDA y anunció un dividendo de $8,1 por acción para fin de año (Inversor Chileno).",
   "f": "https://www.youtube.com/watch?v=XLfbsPv6LlM",
   "fo": [
    "Generadora con mucha hidroelectricidad, favorecida por las lluvias de 2026",
@@ -486,7 +489,7 @@
  },
  "CONCHATORO": {
   "n": 2,
-  "r": "3T26: ventas +0,7% en moneda constante y volumen −1,3%; resultado operacional −9% (−20% sin una venta de activos) y la utilidad (+2,6%) sube solo por impuestos. Flujo de caja libre negativo: pidió ~$74.000 millones de deuda, en parte para pagar dividendos. Cotiza a 0,73 veces su valor libro y ~10x utilidades; espera ventas +2–5% en 2027 (Inversor Chileno).",
+  "r": "3T26: ventas +0,7% en moneda constante y volumen −1,3%; resultado operacional −9% (−20% sin una venta de activos) y la utilidad (+2,6%) sube solo por impuestos. Flujo de caja libre negativo: pidió ~$74.000 millones de deuda, en parte para pagar dividendos. Cotiza a 0,73 veces su valor libro y ~10x utilidades; espera ventas +2–5% en 2027 (Inversor Chileno). Pese a eso anunció dos dividendos de $5 (diciembre y marzo).",
   "f": "https://www.youtube.com/watch?v=XLP9RjB8UDM",
   "fo": [
    "Marcas de vino fuertes con presencia global",
@@ -596,9 +599,9 @@
   ]
  },
  "SOCOVESA": {
-  "n": 2,
-  "r": "Tres años de pérdidas (espera volver a ganar en 2027); inmobiliario cíclico y sensible a tasas, sin dividendos cercanos.",
-  "f": "https://www.latercera.com/pulso/noticia/socovesa-espera-terminar-este-ano-con-la-racha-de-perdidas-y-ve-el-contexto-nacional-con-senales-que-son-favorables/"
+  "n": 1,
+  "r": "3T26: pérdida de ~$4.500 millones por menos viviendas vendidas; la caja quedó muy débil y hará un aumento de capital a $140 por acción que diluye ~18%. Sin valoración posible mientras pierda plata (Inversor Chileno).",
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s"
  },
  "MASISA": {
   "n": 1,
@@ -612,7 +615,7 @@
  },
  "MINERA": {
   "n": 3,
-  "r": "Holding con 49% de Colbún (buen negocio eléctrico) y acciones de CMPC, que hoy la frena; descuento de holding.",
+  "r": "Holding con 49% de Colbún (buen negocio eléctrico) y acciones de CMPC, que hoy la frena; descuento de holding. Anunció un dividendo de US$0,918 por acción (~$930, cerca de 10% de su precio) para diciembre (Inversor Chileno).",
   "f": "https://anlpubxgxwsaypiyrmec.storage.supabase.co/storage/v1/object/public/analisis-razonado/90412000/analisis_razonado_90412000_2025Q4.pdf"
  },
  "PEHUENCHE": {
@@ -679,5 +682,35 @@
   "n": 3,
   "r": "3T26 utilidad +42% por mayores volúmenes y márgenes (molibdeno y renio) y compró una planta de renio en EE.UU.; el controlador lanzó una OPA para subir de ~31% a ~54%. Pero el flujo operativo es negativo hace años (cobra muy tarde) y se endeudó ~US$317 millones; P/U ~11x; poco líquida (Inversor Chileno).",
   "f": "https://www.youtube.com/watch?v=QqjIteDgg_8"
+ },
+ "MANQUEHUE": {
+  "n": 2,
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s",
+  "r": "3T26: utilidad de solo ~$430 millones, salvada por venta de macrolotes (terrenos) y efectos tributarios; sin eso, cuarto año casi siempre en pérdida y los intereses suben ~80%. Posible valor oculto: los terrenos están a costo histórico y cotiza a ~0,35 veces su valor libro (Inversor Chileno)."
+ },
+ "ENAEX": {
+  "n": 4,
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s",
+  "r": "3T26: ventas +30% y margen bruto +9,5%, pero la utilidad creció solo 2,9% (US$52,7 millones) porque el transporte del explosivo subió 57% por el combustible. ROE ~21%, crecimiento estable año a año, balance sólido y más caja. P/U ~14x, bajo su promedio histórico (~18x) (Inversor Chileno)."
+ },
+ "SK": {
+  "n": 3,
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s",
+  "r": "3T26: utilidad −35% (~US$23,5 millones): Enaex anduvo bien, pero ingeniería y construcción pasó a pérdida por la lentitud de permisos en proyectos mineros. Flujos y caja sólidos; P/U ~13x, en la parte baja de su historia. Para el autor, conviene más Enaex (la filial) que el holding (Inversor Chileno)."
+ },
+ "CAROZZI": {
+  "n": 3,
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s",
+  "r": "3T26: utilidad +33% ($123 por acción) por mejores márgenes (ventas +4,5% en Chile, costos contenidos) y menos costo financiero; triplicó su flujo y fortaleció la caja tras comprar la parte minoritaria. P/U ~7,4x vs ~13x de la década anterior, pero paga solo el dividendo mínimo (30%) y se transa poco (Inversor Chileno)."
+ },
+ "BANVIDA": {
+  "n": 3,
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s",
+  "r": "Holding dueño de ~45% de Consorcio Financiero (seguros y rentas vitalicias); 3T26 utilidad −7,3%, pero siempre gana plata (~$135.000 millones en 12 meses) y reparte casi todo lo que recibe. P/U ~9x, en la parte baja de su rango normal (8–12x); se transa poco (Inversor Chileno)."
+ },
+ "BICE": {
+  "n": 3,
+  "f": "https://www.youtube.com/watch?v=oBKL8ia5Q7s",
+  "r": "3T26: utilidad +12% pero −8% por acción, por la fusión con Security (más acciones). El banco aún no se afina: ROE 13% (18–20% antes de la fusión) y más pérdidas por créditos de los clientes de Security; los gastos de integración se irán en 2027. P/U ~14x, valoración justa según el autor (Inversor Chileno)."
  }
 }
