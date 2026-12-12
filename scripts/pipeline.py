@@ -395,6 +395,35 @@ def prioridad(T, dev, mv, devx=None):
     return T + 50 * min(max(-d, 0), 0.20) - (3 if mv < 1e8 else 0)
 
 
+COMISION = 0.00595  # Banchile: 0,5% + IVA
+
+
+def px_txt(v): return "$" + nf(v, 0 if v >= 100 else 2)
+
+
+def compra(r):
+    """(precio límite sugerido = último precio, tope de la regla de compra, acciones por bloque de $1M con comisión)."""
+    lim = r["last"]
+    topes = [x for x in (r.get("_tend"), (r.get("_tendx") or 0) * 1.05) if x]
+    tope = max(lim, min(topes)) if topes else lim
+    return lim, tope, int(1_000_000 / (lim * (1 + COMISION))) if lim else 0
+
+
+IAM_AA = 3.0657  # acciones de Aguas Andinas por cada acción de IAM
+IAM_DESC = 0.12  # regla de Franco: IAM solo si cotiza al menos 12% bajo el valor de sus acciones de Aguas Andinas
+
+
+def filtro_iam(cand, ok):
+    """Saca a IAM de las candidatas si no cumple la regla del descuento frente a Aguas Andinas; devuelve (candidatas, nota)."""
+    iam = next((r for r in cand if r["tk"] == "IAM"), None)
+    aa = next((r for r in ok if r["tk"] == "AGUAS-A"), None)
+    if not iam or not aa or not aa["last"]: return cand, ""
+    d = iam["last"] / (aa["last"] * IAM_AA) - 1
+    if d <= -IAM_DESC: return cand, ""
+    return [r for r in cand if r is not iam], (f"IAM queda fuera: cotiza solo {nf(abs(d) * 100, 1)}% {'bajo' if d < 0 else 'sobre'} el valor de sus acciones de Aguas Andinas "
+                                               f"y tu regla pide al menos {nf(IAM_DESC * 100, 0)}% (con Aguas Andinas a {px_txt(aa['last'])}, IAM cumpliría a {px_txt(aa['last'] * IAM_AA * (1 - IAM_DESC))} o menos).")
+
+
 def ordenar_cand(cand):
     return sorted(cand, key=lambda r: -prioridad(r["_T"], r["_dev"], r["_mv"], r.get("_devx")))
 
@@ -458,6 +487,7 @@ def sgn_pct(x): return ("+" if x >= 0 else "−") + nf(abs(x) * 100, 0) + "%"
 def informe(ok, prev_rank, fecha_txt, sin_datos):
     set_dev(ok)
     cand, caras = picks(ok)
+    cand, nota_iam = filtro_iam(cand, ok)
     L = [f"## Ranking de dividendos — {fecha_txt}", ""]
     L.append("**Top 10 (modo Crecimiento, con requisito de liquidez)**")
     L.append("")
@@ -471,10 +501,12 @@ def informe(ok, prev_rank, fecha_txt, sin_datos):
     if cand:
         for i, r in enumerate(ordenar_cand(cand)):
             pq, ojo = razones(r)
-            L.append(f"{i + 1}. **{r['tk']}** ({nf(r['_T'], 1)} pts, puesto {r['_rk']}). Por qué: {pq}."
-                     + (f" Ojo: {ojo}." if ojo else ""))
+            lim, tope, n = compra(r)
+            L.append(f"{i + 1}. **{r['tk']}** ({nf(r['_T'], 1)} pts, puesto {r['_rk']}). Compra: orden límite {px_txt(lim)} (~{nf(n, 0)} acciones por $1M con comisión); "
+                     f"no pagar más de {px_txt(tope)}. Por qué: {pq}." + (f" Ojo: {ojo}." if ojo else ""))
     else:
         L.append("- Ninguna hoy: las mejor rankeadas están sobre su recta de precio.")
+    if nota_iam: L.append(f"- {nota_iam}")
     radar = ordenar_cand([r for r in ok if r["tk"] in RADAR and r not in cand])
     if radar:
         L.append("")
@@ -516,6 +548,9 @@ INF_CSS = """<style>
 #informe .cand .fode li{margin:0 0 2px}
 #informe .cand .fode b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
 #informe .cand .fode b.fo{color:var(--up)} #informe .cand .fode b.de{color:var(--down)}
+#informe .reco{margin:0;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--fg2);font-size:14px;line-height:1.5}
+#informe .reco small{display:block;margin-top:2px}
+#informe .cand p.buy{color:var(--fg);background:var(--surface);border:1px dashed var(--rule);border-radius:8px;padding:6px 8px}
 #informe .cand .pts{display:block;font-family:var(--mono);font-size:12.5px;color:var(--fg2);margin-top:2px}
 #informe .cand p{margin:6px 0 0;font-size:12.5px;color:var(--fg2);line-height:1.45}
 #informe table{border-collapse:collapse;width:100%;font-size:13px}
@@ -539,7 +574,7 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
     set_dev(ok)
     pos = {r["tk"]: i + 1 for i, r in enumerate(ok)}
     top = ok[:12]
-    cand = [r for r in top if es_cand(r)][:5]
+    cand, nota_iam = filtro_iam([r for r in top if es_cand(r)][:5], ok)
     caras = [r for r in top if es_cara(r)]
     H = ["<!--INFORME-->", INF_CSS, '<section id="informe">',
          f'<div><h2>{esc(titulo)}</h2><p class="sub">Actualizado el {esc(fecha_txt)} (hora de Chile) · se actualiza solo varias veces al día hábil</p></div>',
@@ -548,6 +583,7 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
     def tarjeta(r, etiqueta):
         pq, ojo = razones(r)
         return (f'<div class="cand"><span class="ord">{etiqueta}</span><b>{esc(r["tk"])}</b><span class="pts">{nf(r["_T"], 1)} pts · #{pos[r["tk"]]} del ranking</span>'
+                + (lambda c: f'<p class="buy"><b>Compra:</b> orden límite <b>{px_txt(c[0])}</b> · ~{nf(c[2], 0)} acciones por $1M (con comisión) · no pagar más de <b>{px_txt(c[1])}</b></p>')(compra(r)) +
                 f'<p>Precio {sgn_pct(r["_dev"])} vs. su recta · {sgn_pct(r["_devx"])} vs. su tendencia · rinde {nf(r["yt"] * 100, 1)}%<br>'
                 f'Payout {"s/d" if r["po"] is None else nf(r["po"] * 100, 0) + "%"} · liquidez {tier(r["_mv"])}'
                 + (f'<br>Perspectivas del negocio: {r["fut"]}/5' if r.get("fut") else "")
@@ -558,7 +594,15 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
                     + (f'<div><b class="de">Debilidades</b><ul>{"".join(f"<li>{esc(x)}</li>" for x in r["_de"])}</ul></div>' if r.get("_de") else "") + "</div>")
                    if r.get("_fo") or r.get("_de") else "") + "</div>")
     if cand:
-        H.append('<div class="cands">' + "".join(tarjeta(r, f"{i + 1}ª opción") for i, r in enumerate(ordenar_cand(cand))) + "</div>")
+        oc = ordenar_cand(cand)
+        def reco(r, k):
+            lim, tope, n = compra(r)
+            return f'<b>{esc(r["tk"])}</b> ({k}, #{pos[r["tk"]]} del ranking) con orden límite <b>{px_txt(lim)}</b>, unas {nf(n, 0)} acciones por bloque de $1M; no pagues más de {px_txt(tope)}'
+        H.append('<p class="reco"><b>Qué comprar hoy:</b> ' + reco(oc[0], "1ª opción") + "."
+                 + (" Si ya tienes suficiente de ella o de su sector (tus límites por empresa y por sector), sigue con " + reco(oc[1], "2ª opción") + "." if len(oc) > 1 else "")
+                 + ' <small>El límite es el último precio de esta actualización: revísalo con el panel “Mercado en vivo” antes de ingresar la orden.</small></p>')
+        H.append('<div class="cands">' + "".join(tarjeta(r, f"{i + 1}ª opción") for i, r in enumerate(oc)) + "</div>")
+    if nota_iam: H.append(f'<p class="sub">{esc(nota_iam)}</p>')
     else:
         H.append('<p class="sub">Ninguna hoy: las mejor rankeadas están sobre su recta de precio.</p>')
     radar = ordenar_cand([r for r in ok if r["tk"] in RADAR and r not in cand])
@@ -722,7 +766,7 @@ VIVO_JS = r"""<script>
       return `<div class="q"><div class="t"><b>${m[0]}</b><span class="vk">${tab === "cand" ? (i + 1) + "ª" : m[1] ? "#" + m[1] : ""}</span></div><small>${m[1] ? nf(m[2], 1) + " pts" + (tab === "cand" ? " · #" + m[1] + " del ranking" : "") : "sin puesto en el ranking"}</small>` +
         `<div class="t"><span class="px">$${pxf(q[0])}</span><span class="${c >= 0 ? "up" : "down"}">${pct(c)}</span></div>` +
         spark(q[4], q[1], c >= 0) +
-        `<div class="r"><span>Monto</span><span>${mm(q[2])}</span></div>` +
+        (tab === "cand" && m[5] ? `<div class="r"><span>Comprar hasta</span><span>$${pxf(m[5])}</span></div>` : `<div class="r"><span>Monto</span><span>${mm(q[2])}</span></div>`) +
         (d != null ? `<div class="r"><span>vs. recta</span><span class="${d <= 0 ? "up" : d > 0.10 ? "down" : ""}">${Math.round(d * 100) === 0 ? "0%" : (d > 0 ? "+" : "−") + Math.abs(Math.round(d * 100)) + "%"}</span></div>` : "") + `</div>`;
     }).join("") : `<p class="sub" style="margin:0">Ninguna en este momento.</p>`;
   }
@@ -744,7 +788,8 @@ VIVO_JS = r"""<script>
 def vivo_html(rows, ok):
     """Panel con precios del día (lee precios.json en el navegador). rows: todas las filas de la página; ok: su ranking."""
     pos = {r["tk"]: i + 1 for i, r in enumerate(ok)}
-    meta = [[r["tk"], pos.get(r["tk"]), round(r["_T"], 1), (round(r["_tend"], 4) if r.get("_tend") else None), 1 if r["_mv"] < 1e8 else 0] for r in rows]
+    meta = [[r["tk"], pos.get(r["tk"]), round(r["_T"], 1), (round(r["_tend"], 4) if r.get("_tend") else None), 1 if r["_mv"] < 1e8 else 0,
+             (round(min(x for x in (r["_tend"], (r.get("_tendx") or 0) * 1.05) if x), 4) if r.get("_tend") else None)] for r in rows]
     tabs = [("cand", "Candidatas"), ("top", "Top ranking"), ("mia", "Mi cartera"), ("alzas", "Más suben"), ("bajas", "Más bajan"), ("mont", "Más transadas")]
     return ("<!--VIVO-->" + VIVO_CSS +
             f"<section id=\"vivo\" hidden data-meta='{esc(json.dumps(meta, ensure_ascii=False))}'>"
