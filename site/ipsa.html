@@ -122,6 +122,10 @@ th.why-h{text-align:left!important;cursor:default}
 .sel select{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--fg)}
 .jump{font-size:13px;color:var(--price);text-decoration:none;border-bottom:1px solid currentColor}
 .sel select:focus-visible{outline:2px solid var(--price);outline-offset:2px}
+.sel input{font:inherit;font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--fg);width:18em;max-width:70vw}
+.sel input:focus-visible{outline:2px solid var(--price);outline-offset:2px}
+#bres{font-size:13px;color:var(--fg2)}
+.hsearch{margin-top:12px;flex-wrap:wrap}.hsearch small{color:var(--muted);font-size:12px}
 </style>
 
 <div class="wrap"><!--NAV--><nav class="topnav"><a href="ipsa.html" class="on">Solo IPSA</a><a href="index.html" class="">Bolsa de Santiago</a><a href="cartera.html" class="">Mi cartera</a></nav><!--/NAV-->
@@ -129,6 +133,7 @@ th.why-h{text-align:left!important;cursor:default}
     <div class="eyebrow">IPSA · 31 acciones · ene 2022 – dic 2026</div>
     <h1>Ranking del IPSA</h1>
     <p>Las 31 acciones del IPSA, evaluadas con datos de Yahoo Finance corregidos con fuentes oficiales (CMF y las propias empresas) en las acciones marcadas con ✓ en su ficha, la recta del precio mensual (5 años) y la recta del dividendo anual (2021–2025). El puntaje premia dividendos sanos y crecientes, respaldados por utilidades, con precio al alza y deuda acotada para su sector (13 criterios, máximo 100 pts: crecimiento firme del precio 12 pts; % de pago sano, rendimiento + crecimiento, deuda y crecimiento de utilidades 11 c/u; crecimiento del dividendo y ROE 8 c/u; tendencia y constancia del dividendo 6 c/u; cobertura con caja, liquidez, perspectivas del negocio y rendimiento vs. su historia 4 c/u).</p>
+    <div class="sel hsearch"><span>Buscar acción</span><input id="buscar0" type="search" placeholder="Ticker o nombre (ej. Aguas)" list="acciones-dl" autocomplete="off" aria-label="Buscar acción en esta página"><small>Enter para ir a su ficha</small></div>
   </header><!--VIVO--><style>
 #vivo{display:grid;gap:12px;border:1px solid var(--rule);background:var(--surface);border-radius:12px;padding:16px 20px;min-width:0}
 #vivo[hidden]{display:none}
@@ -316,7 +321,7 @@ header p,.method div,#informe p,#informe small,#vivo>small{text-align:justify;hy
   <div style="display:grid;gap:8px">
     <div class="eyebrow">Mostrar</div>
     <div class="chips" id="chips"></div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><label class="sel"><span>Sector</span><select id="sector"></select></label><a class="jump" href="#fichas">Ir a los gráficos ↓</a><a class="jump" href="#ranking">Ir al ranking ↓</a></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><label class="sel"><span>Buscar acción</span><input id="buscar" type="search" placeholder="Ticker o nombre (ej. Aguas)" list="acciones-dl" autocomplete="off" aria-describedby="bres"></label><datalist id="acciones-dl"></datalist><label class="sel"><span>Sector</span><select id="sector"></select></label><span id="bres" aria-live="polite"></span><a class="jump" href="#fichas">Ir a los gráficos ↓</a><a class="jump" href="#ranking">Ir al ranking ↓</a></div>
   </div>
 
   <section style="display:grid;gap:12px">
@@ -452,7 +457,10 @@ const FILTERS = [["all","Todas"],["top","Top 10"]];
 let filt = "all", sec = "";
 try { const f = localStorage.getItem("ip-filt"); if (f && FILTERS.some(x => x[0] === f)) filt = f; } catch (e) {}
 document.getElementById("chips").innerHTML = FILTERS.map(([k,l]) => `<button class="chip" id="f-${k}" data-f="${k}" aria-pressed="false">${l}</button>`).join("");
-const visible = r => (filt === "all" || (filt === "ipsa" && r.ipsa) || (filt === "noipsa" && !r.ipsa) || (filt === "top" && r.rank && r.rank <= 10)) && (!sec || r.sec === sec);
+let q = "";
+const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const matchQ = r => norm(r.tk + " " + r.name).includes(q) || norm(r.tk.replace(/[-\s]/g, "")).includes(q.replace(/[-\s]/g, ""));
+const visible = r => q ? matchQ(r) : (filt === "all" || (filt === "ipsa" && r.ipsa) || (filt === "noipsa" && !r.ipsa) || (filt === "top" && r.rank && r.rank <= 10)) && (!sec || r.sec === sec);
 
 var rK = "rank", rDir = 1;
 function renderRank(){
@@ -462,7 +470,7 @@ function renderRank(){
     <td class="tk">${r.tk}${r.ipsa ? ' <span class="ip">IPSA</span>' : ''}<small>${r.name} · ${r.sec}</small></td>
     ${CRIT.map(([k,,mx]) => `<td title="${SRC(k)(r)}"><span class="sc">${nf(r[k],1)}<i><b style="width:${r[k]/mx*100}%"></b></i></span></td>`).join("")}
     <td class="total sep">${nf(r.tot,1)}</td>
-    <td class="why">${r.why}</td></tr>`).join("") || `<tr><td colspan="10" style="text-align:center;color:var(--muted)">Ninguna acción cumple este filtro.</td></tr>`;
+    <td class="why">${r.why}</td></tr>`).join("") || `<tr><td colspan="10" style="text-align:center;color:var(--muted)">${q && ROWS.some(matchQ) ? "No está en el ranking porque se transa poco; su ficha está más abajo, en las acciones que no cumplen el requisito de liquidez." : "Ninguna acción cumple este filtro."}</td></tr>`;
   document.querySelectorAll("#rankhead th[data-k]").forEach(th => th.setAttribute("aria-sort", th.dataset.k === rK ? (rDir < 0 ? "descending" : "ascending") : "none"));
 }
 
@@ -609,6 +617,22 @@ function apply(){
 }
 document.querySelectorAll("#chips .chip").forEach(c => c.addEventListener("click", () => { filt = c.dataset.f; try { localStorage.setItem("ip-filt", filt); } catch (e) {} apply(); }));
 document.getElementById("sector").addEventListener("change", e => { sec = e.target.value; apply(); });
+document.getElementById("acciones-dl").innerHTML = [...ROWS].sort((a, c) => a.tk.localeCompare(c.tk)).map(r => `<option value="${r.tk}">${r.name}</option>`).join("");
+const buscar = document.getElementById("buscar"), bres = document.getElementById("bres");
+const buscar0 = document.getElementById("buscar0");
+function irAFicha(){ const r = ROWS.find(x => norm(x.tk) === q) || ROWS.find(matchQ); if (r && cards[r.tk]) cards[r.tk].scrollIntoView({behavior: "smooth", block: "start"}); }
+function buscarAccion(src){
+  const v = (src || buscar).value; buscar.value = v; buscar0.value = v;
+  q = norm(v.trim()); apply();
+  if (!q) { bres.textContent = ""; return; }
+  const n = ROWS.filter(matchQ).length;
+  bres.innerHTML = n ? `${n} ${n === 1 ? "acción del IPSA encontrada" : "acciones del IPSA encontradas"} (borra la búsqueda o presiona Esc para ver todas)` : `Ninguna acción del IPSA coincide. Búscala en <a href="index.html">Bolsa de Santiago</a>.`;
+}
+for (const el of [buscar, buscar0]) {
+  el.addEventListener("input", () => buscarAccion(el));
+  el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); buscarAccion(el); irAFicha(); } if (e.key === "Escape") { el.value = ""; buscarAccion(el); } });
+  el.addEventListener("change", () => { buscarAccion(el); if (ROWS.some(x => norm(x.tk) === q)) irAFicha(); });
+}
 apply();
 </script>
 </html>
