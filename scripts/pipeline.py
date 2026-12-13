@@ -402,11 +402,11 @@ def px_txt(v): return "$" + nf(v, 0 if v >= 100 else 2)
 
 
 def compra(r):
-    """(precio límite sugerido = último precio, tope de la regla de compra, acciones por bloque de $1M con comisión)."""
+    """(precio límite sugerido = último precio, tope de la regla de compra, acciones por bloque de $1M; la comisión se paga aparte)."""
     lim = r["last"]
     topes = [x for x in (r.get("_tend"), (r.get("_tendx") or 0) * 1.05) if x]
     tope = max(lim, min(topes)) if topes else lim
-    return lim, tope, int(1_000_000 / (lim * (1 + COMISION))) if lim else 0
+    return lim, tope, int(1_000_000 / lim) if lim else 0  # Franco compra $1M exacto; la comisión va aparte
 
 
 IAM_AA = 3.0657  # acciones de Aguas Andinas por cada acción de IAM
@@ -502,7 +502,7 @@ def informe(ok, prev_rank, fecha_txt, sin_datos):
         for i, r in enumerate(ordenar_cand(cand)):
             pq, ojo = razones(r)
             lim, tope, n = compra(r)
-            L.append(f"{i + 1}. **{r['tk']}** ({nf(r['_T'], 1)} pts, puesto {r['_rk']}). Compra: orden límite {px_txt(lim)} (~{nf(n, 0)} acciones por $1M con comisión); "
+            L.append(f"{i + 1}. **{r['tk']}** ({nf(r['_T'], 1)} pts, puesto {r['_rk']}). Compra: orden límite {px_txt(lim)} (~{nf(n, 0)} acciones por $1M; comisión aparte, ~$5.950); "
                      f"no pagar más de {px_txt(tope)}. Por qué: {pq}." + (f" Ojo: {ojo}." if ojo else ""))
     else:
         L.append("- Ninguna hoy: las mejor rankeadas están sobre su recta de precio.")
@@ -583,7 +583,7 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
     def tarjeta(r, etiqueta):
         pq, ojo = razones(r)
         return (f'<div class="cand"><span class="ord">{etiqueta}</span><b>{esc(r["tk"])}</b><span class="pts">{nf(r["_T"], 1)} pts · #{pos[r["tk"]]} del ranking</span>'
-                + (lambda c: f'<p class="buy"><b>Compra:</b> orden límite <b>{px_txt(c[0])}</b> · ~{nf(c[2], 0)} acciones por $1M (con comisión) · no pagar más de <b>{px_txt(c[1])}</b></p>')(compra(r)) +
+                + (lambda c: f'<p class="buy"><b>Compra:</b> orden límite <b>{px_txt(c[0])}</b> · ~{nf(c[2], 0)} acciones por $1M (comisión aparte) · no pagar más de <b>{px_txt(c[1])}</b></p>')(compra(r)) +
                 f'<p>Precio {sgn_pct(r["_dev"])} vs. su recta · {sgn_pct(r["_devx"])} vs. su tendencia · rinde {nf(r["yt"] * 100, 1)}%<br>'
                 f'Payout {"s/d" if r["po"] is None else nf(r["po"] * 100, 0) + "%"} · liquidez {tier(r["_mv"])}'
                 + (f'<br>Perspectivas del negocio: {r["fut"]}/5' if r.get("fut") else "")
@@ -597,7 +597,7 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
         oc = ordenar_cand(cand)
         def reco(r, k):
             lim, tope, n = compra(r)
-            return f'<b>{esc(r["tk"])}</b> ({k}, #{pos[r["tk"]]} del ranking) con orden límite <b>{px_txt(lim)}</b>, unas {nf(n, 0)} acciones por bloque de $1M; no pagues más de {px_txt(tope)}'
+            return f'<b>{esc(r["tk"])}</b> ({k}, #{pos[r["tk"]]} del ranking) con orden límite <b>{px_txt(lim)}</b>, unas {nf(n, 0)} acciones por bloque de $1M (comisión aparte); no pagues más de {px_txt(tope)}'
         H.append('<p class="reco"><b>Qué comprar hoy:</b> ' + reco(oc[0], "1ª opción") + "."
                  + (" Si ya tienes suficiente de ella o de su sector (tus límites por empresa y por sector), sigue con " + reco(oc[1], "2ª opción") + "." if len(oc) > 1 else "")
                  + ' <small>El límite es el último precio de esta actualización: revísalo con el panel “Mercado en vivo” antes de ingresar la orden.</small></p>')
