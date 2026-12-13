@@ -289,26 +289,26 @@ def compute(base, fund=None, verif=None):
 
 
 # --- puntaje (idéntico al de la página)
-def pay_high(p, mx=9): return mx * (0 if p is None or p <= 0 or p > 1 else .4 if p > .90 else .75 if p > .75 else 1 if p >= .40 else .5 if p >= .30 else .15 if p >= .20 else 0)
+def pay_high(p, mx=10): return mx * (0 if p is None or p <= 0 or p > 1 else .4 if p > .90 else .75 if p > .75 else 1 if p >= .40 else .5 if p >= .30 else .15 if p >= .20 else 0)
 
 
 def chw(r): return (r["yt"] or 0) + (max(-0.1, min(0.10, r["dm"] / r["dav"])) if r["dav"] > 0 else 0)
 
 
 def score_crec(r):
-    S = [10 * clamp(r["g"], 0, .25) * max(0.0, r["pr"]),                       # crecimiento firme del precio (tendencia × crecimiento)
-         5 * (r["dr"] + 1) / 2 if r["dav"] > 0 else 0,                            # tendencia dividendo
-         6 * clamp(r["dm"] / r["dav"], 0, .20) if r["dav"] > 0 else 0,            # crecimiento dividendo
-         pay_high(r["po"]),                                                     # % de pago sano (9)
+    S = [8 * clamp(r["g"], 0, .25) * max(0.0, r["pr"]),                       # crecimiento firme del precio (tendencia × crecimiento)
+         4 * (r["dr"] + 1) / 2 if r["dav"] > 0 else 0,                            # tendencia dividendo
+         5 * clamp(r["dm"] / r["dav"], 0, .20) if r["dav"] > 0 else 0,            # crecimiento dividendo
+         pay_high(r["po"]),                                                     # % de pago sano (10) — salud financiera
          6 * clamp(0.6 - r["rcv"], 0, 0.6),                                     # constancia
-         9 * clamp(chw(r), .05, .17),                                           # rendimiento + crecimiento
-         debt_pts(r, 10),                                                       # deuda (10)
-         9 * clamp(r["eg"], 0, .15) if r.get("eg") is not None else 0,          # crecimiento de utilidades
+         7 * clamp(chw(r), .05, .17),                                           # rendimiento + crecimiento
+         debt_pts(r, 14),                                                       # deuda (14) — salud financiera
+         8 * clamp(r["eg"], 0, .15) if r.get("eg") is not None else 0,          # crecimiento de utilidades
          6 * clamp(r["roe"], .05, .20) if r.get("roe") is not None else 0,      # ROE
-         5 * clamp(r["cov"], .8, 1.5) if r.get("cov") is not None else 0,       # cobertura del dividendo con caja
-         4 * clamp(math.log10(max(r["_mv"], 1)), math.log10(5e6), 9),          # liquidez
+         9 * clamp(r["cov"], .8, 1.5) if r.get("cov") is not None else 0,       # cobertura del dividendo con caja (9) — salud financiera
+         3 * clamp(math.log10(max(r["_mv"], 1)), math.log10(5e6), 9),          # liquidez
          1.25 * (r["fut"] - 1) if r.get("fut") else 2.5,                        # perspectivas del negocio (1-5 → 0-5; sin evaluación = 2,5)
-         4 * clamp(rend_rel(r), .7, 1.3),                                       # rendimiento de hoy vs. su promedio 2022-2025
+         3 * clamp(rend_rel(r), .7, 1.3),                                       # rendimiento de hoy vs. su promedio 2022-2025
          12 * clamp(r["yt"] or 0, .02, .08)]                                    # rendimiento actual (12 meses): 2% = 0; 8% o más = 12
     return S, sum(S)
 
@@ -380,7 +380,13 @@ def clean(r): return {k: v for k, v in r.items() if not k.startswith("_")}
 
 
 # ---------------------------------------------------------------- orden de compra entre las candidatas
-SMAX = [10, 5, 6, 9, 6, 9, 10, 9, 6, 5, 4, 5, 4, 12]  # suma 100
+SMAX = [8, 4, 5, 10, 6, 7, 14, 8, 6, 9, 3, 5, 3, 12]  # suma 100
+SALUD = (3, 6, 9)  # % de pago sano + deuda + cobertura con caja = 33 pts
+SALUD_MIN = 0.6    # bajo 60% de salud no se recomienda comprar
+
+
+def salud(r): return sum(r["_S"][i] for i in SALUD) / sum(SMAX[i] for i in SALUD)
+def salud_txt(x): return "buena" if x >= 0.8 else "regular" if x >= SALUD_MIN else "débil"
 FUERTE = ["el precio crece firme", "el dividendo tiene tendencia al alza", "el dividendo viene creciendo", "reparte un % sano de sus utilidades",
           "paga dividendos con constancia", "buen rendimiento más crecimiento", "deuda acotada para su sector", "utilidades creciendo",
           "ROE alto", "el dividendo está cubierto con caja", "se transa mucho", "buenas perspectivas para el negocio", "rinde más que su promedio histórico", "alto rendimiento actual"]
@@ -444,6 +450,7 @@ def razones(r):
     debiles = sorted([i for i in range(len(SMAX)) if frac[i] < 0.4], key=lambda i: frac[i] * SMAX[i] - SMAX[i])[:2]
     ojo = [DEBIL[i] for i in debiles]
     if r["_mv"] < 1e8 and DEBIL[10] not in ojo: ojo.append(DEBIL[10])
+    if salud(r) < SALUD_MIN: ojo.insert(0, f"salud financiera débil ({nf(salud(r) * 33, 1)}/33)")
     return "; ".join(pq), ", ".join(ojo)
 
 
@@ -503,7 +510,7 @@ def informe(ok, prev_rank, fecha_txt, sin_datos):
             pq, ojo = razones(r)
             lim, tope, n = compra(r)
             L.append(f"{i + 1}. **{r['tk']}** ({nf(r['_T'], 1)} pts, puesto {r['_rk']}). Compra: orden límite {px_txt(lim)} (~{nf(n, 0)} acciones por $1M; comisión aparte, ~$5.950); "
-                     f"no pagar más de {px_txt(tope)}. Por qué: {pq}." + (f" Ojo: {ojo}." if ojo else ""))
+                     f"no pagar más de {px_txt(tope)}. Salud financiera {nf(salud(r) * 33, 1)}/33 ({salud_txt(salud(r))}). Por qué: {pq}." + (f" Ojo: {ojo}." if ojo else ""))
     else:
         L.append("- Ninguna hoy: las mejor rankeadas están sobre su recta de precio.")
     if nota_iam: L.append(f"- {nota_iam}")
@@ -586,6 +593,7 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
                 + (lambda c: f'<p class="buy"><b>Compra:</b> orden límite <b>{px_txt(c[0])}</b> · ~{nf(c[2], 0)} acciones por $1M (comisión aparte) · no pagar más de <b>{px_txt(c[1])}</b></p>')(compra(r)) +
                 f'<p>Precio {sgn_pct(r["_dev"])} vs. su recta · {sgn_pct(r["_devx"])} vs. su tendencia · rinde {nf(r["yt"] * 100, 1)}%<br>'
                 f'Payout {"s/d" if r["po"] is None else nf(r["po"] * 100, 0) + "%"} · liquidez {tier(r["_mv"])}'
+                + f'<br>Salud financiera: {nf(salud(r) * 33, 1)}/33 ({salud_txt(salud(r))})'
                 + (f'<br>Perspectivas del negocio: {r["fut"]}/5' if r.get("fut") else "")
                 + (f'<br>Rinde hoy {nf(r["d"][-1] / r["last"] * 100, 1)}% vs. {nf(r["yh"] * 100, 1)}% promedio 2022–25' if r.get("yh") and r["d"][-1] else "") + '</p>'
                 f'<p class="pq"><b>Por qué:</b> {esc(pq[0].upper() + pq[1:])}.</p>'
@@ -595,11 +603,13 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
                    if r.get("_fo") or r.get("_de") else "") + "</div>")
     if cand:
         oc = ordenar_cand(cand)
+        sanas = [r for r in oc if salud(r) >= SALUD_MIN]
         def reco(r, k):
             lim, tope, n = compra(r)
             return f'<b>{esc(r["tk"])}</b> ({k}, #{pos[r["tk"]]} del ranking) con orden límite <b>{px_txt(lim)}</b>, unas {nf(n, 0)} acciones por bloque de $1M (comisión aparte); no pagues más de {px_txt(tope)}'
-        H.append('<p class="reco"><b>Qué comprar hoy:</b> ' + reco(oc[0], "1ª opción") + "."
-                 + (" Si ya tienes suficiente de ella o de su sector (tus límites por empresa y por sector), sigue con " + reco(oc[1], "2ª opción") + "." if len(oc) > 1 else "")
+        H.append('<p class="reco"><b>Qué comprar hoy:</b> ' + (reco(sanas[0], f"{oc.index(sanas[0]) + 1}ª opción") + "." if sanas else "ninguna candidata tiene buena salud financiera hoy.")
+                 + (" Si ya tienes suficiente de ella o de su sector (tus límites por empresa y por sector), sigue con " + reco(sanas[1], f"{oc.index(sanas[1]) + 1}ª opción") + "." if len(sanas) > 1 else "")
+                 + (" No se recomienda " + ", ".join(esc(r["tk"]) for r in oc if r not in sanas) + " por su salud financiera débil (menos de 60% en deuda, cobertura con caja y % de pago)." if len(sanas) < len(oc) else "")
                  + ' <small>El límite es el último precio de esta actualización: revísalo con el panel “Mercado en vivo” antes de ingresar la orden.</small></p>')
         H.append('<div class="cands">' + "".join(tarjeta(r, f"{i + 1}ª opción") for i, r in enumerate(oc)) + "</div>")
     if nota_iam: H.append(f'<p class="sub">{esc(nota_iam)}</p>')
