@@ -295,8 +295,14 @@ def pay_high(p, mx=10): return mx * (0 if p is None or p <= 0 or p > 1 else .4 i
 def chw(r): return (r["yt"] or 0) + (max(-0.1, min(0.10, r["dm"] / r["dav"])) if r["dav"] > 0 else 0)
 
 
+def precio_pts(r):
+    """Crecimiento firme del precio: hasta +8 si sube rápido y parejo; si la recta va a la baja, resta hasta 8 (cae 10% al año o más, de forma pareja)."""
+    if r["g"] < 0 and r["pr"] < 0: return -8 * clamp(-r["g"], 0, .10) * -r["pr"]
+    return 8 * clamp(r["g"], 0, .25) * max(0.0, r["pr"])
+
+
 def score_crec(r):
-    S = [8 * clamp(r["g"], 0, .25) * max(0.0, r["pr"]),                       # crecimiento firme del precio (tendencia × crecimiento)
+    S = [precio_pts(r),                       # crecimiento firme del precio (tendencia × crecimiento)
          4 * (r["dr"] + 1) / 2 if r["dav"] > 0 else 0,                            # tendencia dividendo
          5 * clamp(r["dm"] / r["dav"], 0, .20) if r["dav"] > 0 else 0,            # crecimiento dividendo
          pay_high(r["po"]),                                                     # % de pago sano (10) — salud financiera
@@ -448,7 +454,7 @@ def razones(r):
     if fuertes: pq.append(", ".join(FUERTE[i] for i in fuertes))
     pq.append(f"rinde {nf(r['yt'] * 100, 1)}% en 12 meses")
     debiles = sorted([i for i in range(len(SMAX)) if frac[i] < 0.4], key=lambda i: frac[i] * SMAX[i] - SMAX[i])[:2]
-    ojo = [DEBIL[i] for i in debiles]
+    ojo = [("el precio va a la baja (recta negativa: tu criterio de venta)" if i == 0 and S[0] < 0 else DEBIL[i]) for i in debiles]
     if r["_mv"] < 1e8 and DEBIL[10] not in ojo: ojo.append(DEBIL[10])
     if salud(r) < SALUD_MIN: ojo.insert(0, f"salud financiera débil ({nf(salud(r) * 33, 1)}/33)")
     return "; ".join(pq), ", ".join(ojo)
