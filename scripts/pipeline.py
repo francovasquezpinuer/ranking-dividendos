@@ -609,14 +609,6 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
                    if r.get("_fo") or r.get("_de") else "") + "</div>")
     if cand:
         oc = ordenar_cand(cand)
-        sanas = [r for r in oc if salud(r) >= SALUD_MIN]
-        def reco(r, k):
-            lim, tope, n = compra(r)
-            return f'<b>{esc(r["tk"])}</b> ({k}, #{pos[r["tk"]]} del ranking) con orden límite <b>{px_txt(lim)}</b>, unas {nf(n, 0)} acciones por bloque de $1M (comisión aparte); no pagues más de {px_txt(tope)}'
-        H.append('<p class="reco"><b>Qué comprar hoy:</b> ' + (reco(sanas[0], f"{oc.index(sanas[0]) + 1}ª opción") + "." if sanas else "ninguna candidata tiene buena salud financiera hoy.")
-                 + (" Si ya tienes suficiente de ella o de su sector (tus límites por empresa y por sector), sigue con " + reco(sanas[1], f"{oc.index(sanas[1]) + 1}ª opción") + "." if len(sanas) > 1 else "")
-                 + (" No se recomienda " + ", ".join(esc(r["tk"]) for r in oc if r not in sanas) + " por su salud financiera débil (menos de 60% en deuda, cobertura con caja y % de pago)." if len(sanas) < len(oc) else "")
-                 + ' <small>El límite es el último precio de esta actualización: revísalo con el panel “Mercado en vivo” antes de ingresar la orden.</small></p>')
         H.append('<div class="cands">' + "".join(tarjeta(r, f"{i + 1}ª opción") for i, r in enumerate(oc)) + "</div>")
     if nota_iam: H.append(f'<p class="sub">{esc(nota_iam)}</p>')
     else:
