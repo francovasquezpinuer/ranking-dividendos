@@ -52,6 +52,9 @@ small,.muted{color:var(--muted)}
 /* indicadores */
 #reco .rc{border:1px solid var(--fg2);border-radius:10px;padding:12px 14px;background:var(--bg);display:grid;gap:4px}
 #reco .rc.alt{border-color:var(--rule)}
+#reco .rc.noipsa{border-color:var(--down);border-width:1.5px}
+#reco .rc .fx{color:var(--down)}
+#reco .rc.noipsa b.t{color:var(--down)}
 #reco .rc .o{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 #reco .rc b.t{font-size:17px}
 #reco .rc .buy{font-size:14px}
@@ -476,7 +479,7 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
       const lista = [...ok(eI), ...ok(eR)];
       const tarjeta = (r, k) => {
         const p = px(r), n = Math.floor(BLOQUE / p), tope = Math.min(r.rc, r.tx * 1.05);
-        return `<div class="rc${k ? " alt" : ""}"><span class="o">${k ? (k + 1) + "ª opción" : "Compra hoy"}${r.ip ? " · IPSA" : " · fuera del IPSA"}</span><b class="t">${esc(r.tk)}</b>` +
+        return `<div class="rc${k ? " alt" : ""}${r.ip ? "" : " noipsa"}"><span class="o">${k ? (k + 1) + "ª opción" : "Compra hoy"}${r.ip ? " · IPSA" : ' · <span class="fx">fuera del IPSA</span>'}</span><b class="t">${esc(r.tk)}</b>` +
           `<span class="buy">Orden límite <b>${$o(p)}</b> · <b>${nf(n)}</b> acciones = ${$f(n * p)} + comisión ~${$f(n * p * COM)}</span>` +
           `<small>No pagues más de ${$o(tope)} · ${pc(p / r.rc - 1)} vs. su recta · ${pc(p / r.tx - 1)} vs. su tendencia · ${nf(r.T, 1)} pts, #${r.rk} del ranking · salud ${nf(salud(r) * 33, 1)}/33` +
           `${tiene[r.tk] ? " · ya tienes " + nf(tiene[r.tk] / BLOQUE, 0) + " bloque" + (Math.round(tiene[r.tk] / BLOQUE) === 1 ? "" : "s") : " · nueva en tu cartera"}</small></div>`;
