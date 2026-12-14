@@ -50,6 +50,15 @@ small,.muted{color:var(--muted)}
 #lock label.rec{font-size:13px;color:var(--fg2);display:flex;gap:6px;align-items:center}
 #err{color:var(--down);font-size:13px;min-height:1.2em}
 /* indicadores */
+#reco .rc{border:1px solid var(--fg2);border-radius:10px;padding:12px 14px;background:var(--bg);display:grid;gap:4px}
+#reco .rc.alt{border-color:var(--rule)}
+#reco .rc .o{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#reco .rc b.t{font-size:17px}
+#reco .rc .buy{font-size:14px}
+#reco .rc small,#reco .nota2{color:var(--fg2);font-size:12.5px}
+#reco .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+#reco ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--fg2)}
+#reco li{margin:2px 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .kpi{border:1px solid var(--rule);background:var(--surface);border-radius:12px;padding:14px 16px;display:grid;gap:2px}
 .kpi .l{font-size:12.5px;color:var(--fg2)}
@@ -164,6 +173,10 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
 
   <div id="app" hidden>
     <section class="kpis" id="kpis"></section>
+    <section class="card" id="reco">
+      <div><h2>Qué comprar ahora, según tu cartera</h2><p class="sub" id="recoSub"></p></div>
+      <div id="recoBox"></div>
+    </section>
     <section class="card">
       <div><h2>Valor de tu cartera día a día</h2><p class="sub" id="evoSub"></p></div>
       <div id="evo"></div>
@@ -428,6 +441,53 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
       ["Dividendos últimos 12 meses", $f(ult12), `≈ ${$f(ult12 / 12)} al mes en promedio · ${pu(ult12 / costo, 2)} anual`],
       ["Retorno total", conPx.length ? `<span class="${capTot + divTot >= 0 ? "up" : "down"}">${pc((capTot + divTot) / costo)}</span>` : "s/d", `${$m(capTot + divTot)}: precio ${$m(capTot)} + dividendos ${$m(divTot)}`],
     ];
+
+    // ---------- qué comprar según tu cartera (tus reglas: recta, tendencia +5%, topes por empresa y sector, IAM, salud)
+    (function recomendar(){
+      const BLOQUE = 1e6, COM = 0.00595, TOPE_EMP = 0.10;
+      const SECT = [["agua", ["AGUAS-A", "IAM", "ESVAL-C", "ESSBIO-C"], 0.13], ["malls", ["PARAUCO", "MALLPLAZA", "CENCOMALLS"], 0.20]];
+      const tiene = {}; for (const p of P) tiene[p.tk] = (tiene[p.tk] || 0) + p.total;
+      const TOT = costo;
+      const rows = Object.values(R).filter(r => r.rc && r.tx && r.px);
+      if (!rows.length) { $("#recoBox").innerHTML = '<p class="sub">Aún no hay datos del ranking con precios (se agregan en la próxima actualización).</p>'; return; }
+      const px = r => Q[r.tk] && Q[r.tk][0] ? Q[r.tk][0] : r.px;
+      const $o = v => "$" + nf(v, v >= 100 ? 0 : 2);
+      const salud = r => (r.S[3] + r.S[6] + r.S[9]) / 33;
+      const ipsa = rows.filter(r => r.ip).sort((a, b) => a.rk - b.rk).slice(0, 12);
+      const resto = rows.filter(r => !r.ip).sort((a, b) => a.rk - b.rk).slice(0, 12);
+      const vivo = Object.keys(Q).length > 0;
+      const motivo = r => {
+        const p = px(r), dv = p / r.rc - 1, dx = p / r.tx - 1;
+        if (dv > 0 || dx > 0.05) return null;  // no es candidata por precio: no se lista
+        const ya = tiene[r.tk] || 0;
+        if ((ya + BLOQUE) / (TOT + BLOQUE) > TOPE_EMP) return `ya tienes ${nf(ya / BLOQUE, 0)} bloque${Math.round(ya / BLOQUE) === 1 ? "" : "s"} (${pu(ya / TOT)} de tu cartera); otro la dejaría sobre ${pu(TOPE_EMP, 0)}`;
+        for (const [n, tks, tope] of SECT) if (tks.includes(r.tk)) {
+          const s = tks.reduce((a, t) => a + (tiene[t] || 0), 0);
+          if ((s + BLOQUE) / (TOT + BLOQUE) > tope) return `tope de ${n}: ya tienes ${pu(s / TOT)} y pasaría tu ${pu(tope, 0)}`;
+        }
+        if (r.tk === "IAM" && R["AGUAS-A"]) { const d = p / (px(R["AGUAS-A"]) * 3.0657) - 1; if (d > -0.12) return `cotiza solo ${pu(Math.max(-d, 0))} bajo el valor de sus acciones de Aguas Andinas (tu regla pide 12%)`; }
+        if (salud(r) < 0.6) return `salud financiera débil (${nf(salud(r) * 33, 1)}/33)`;
+        return "";
+      };
+      const prio = r => { const p = px(r); return r.T + 50 * Math.min(Math.max(-((p / r.rc - 1) + (p / r.tx - 1)) / 2, 0), 0.2) - (r.lq ? 3 : 0); };
+      const evalua = L => L.map(r => ({r, m: motivo(r)})).filter(x => x.m !== null);
+      const ok = L => L.filter(x => x.m === "").sort((a, b) => prio(b.r) - prio(a.r)).map(x => x.r);
+      const eI = evalua(ipsa), eR = evalua(resto);
+      const lista = [...ok(eI), ...ok(eR)];
+      const tarjeta = (r, k) => {
+        const p = px(r), n = Math.floor(BLOQUE / p), tope = Math.min(r.rc, r.tx * 1.05);
+        return `<div class="rc${k ? " alt" : ""}"><span class="o">${k ? (k + 1) + "ª opción" : "Compra hoy"}${r.ip ? " · IPSA" : " · fuera del IPSA"}</span><b class="t">${esc(r.tk)}</b>` +
+          `<span class="buy">Orden límite <b>${$o(p)}</b> · <b>${nf(n)}</b> acciones = ${$f(n * p)} + comisión ~${$f(n * p * COM)}</span>` +
+          `<small>No pagues más de ${$o(tope)} · ${pc(p / r.rc - 1)} vs. su recta · ${pc(p / r.tx - 1)} vs. su tendencia · ${nf(r.T, 1)} pts, #${r.rk} del ranking · salud ${nf(salud(r) * 33, 1)}/33` +
+          `${tiene[r.tk] ? " · ya tienes " + nf(tiene[r.tk] / BLOQUE, 0) + " bloque" + (Math.round(tiene[r.tk] / BLOQUE) === 1 ? "" : "s") : " · nueva en tu cartera"}</small></div>`;
+      };
+      const desc = [...eI, ...eR].filter(x => x.m);
+      $("#recoSub").textContent = `Con tus reglas: precio en o bajo su recta y a no más de 5% sobre su tendencia; máximo ${pu(TOPE_EMP, 0)} por empresa, agua 13% y malls 20% (sobre lo invertido); IAM solo con 12% de descuento; salud financiera de al menos 60%. ` +
+        `Primero las del IPSA. Precios ${vivo ? "en vivo (con ~15–30 min de retraso)" : "de la última actualización del ranking"}; bloques de $1.000.000 con la comisión aparte.`;
+      $("#recoBox").innerHTML = (lista.length ? `<div class="grid2">${lista.slice(0, 3).map(tarjeta).join("")}</div>` : '<p class="sub">Hoy ninguna acción cumple todas tus reglas. Mejor esperar.</p>') +
+        (desc.length ? `<div class="nota2"><b>Descartadas por tu cartera o tus reglas</b> (tienen buen precio):<ul>${desc.map(x => `<li><b>${esc(x.r.tk)}</b>: ${esc(x.m)}</li>`).join("")}</ul></div>` : "") +
+        '<p class="nota2" style="margin:0">Se calcula solo en tu navegador con tu cartera descifrada. Análisis con tus criterios, no recomendación de un asesor financiero.</p>';
+    })();
     $("#kpis").innerHTML = K.map(k => `<div class="kpi"><span class="l">${k[0]}</span><span class="v">${k[1]}</span><span class="s">${k[2]}</span></div>`).join("");
     META.v0 = completo ? valor : valor + (costo - costoPx) || costo;
     META.rend = META.v0 ? ult12 / META.v0 : 0.045;

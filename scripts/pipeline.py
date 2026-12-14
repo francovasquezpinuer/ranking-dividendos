@@ -909,7 +909,9 @@ def main():
         open(os.path.join(a.out, "ranking-bolsa.html"), "w", encoding="utf-8").write(patch_page(html, out_rows, liq, debt, m0, yrs, ftxt))
         open(os.path.join(a.out, "ranking-ipsa.html"), "w", encoding="utf-8").write(patch_page(hip, ip_rows, liq, debt, m0, yrs, ftxt))
     open(os.path.join(a.out, "informe.md"), "w", encoding="utf-8").write(rep)
-    res = [{"tk": r["tk"], "rk": r["_rk"], "T": round(r["_T"], 1), "S": [round(x, 1) for x in r["_S"]], "dev": round(r["_dev"], 3), "devx": round(r["_devx"], 3)} for r in ok]
+    res = [{"tk": r["tk"], "rk": r["_rk"], "T": round(r["_T"], 1), "S": [round(x, 1) for x in r["_S"]], "dev": round(r["_dev"], 3), "devx": round(r["_devx"], 3),
+            "ip": bool(r["ipsa"]), "px": r["last"], "rc": round(r["_tend"], 4) if r.get("_tend") else None, "tx": round(r["_tendx"], 4) if r.get("_tendx") else None,
+            "lq": 1 if r["_mv"] < 1e8 else 0} for r in ok]  # ip/px/rc/tx/lq: para la recomendación personal de «Mi cartera»
     json.dump({"fecha": fecha, "ranking": res}, open(os.path.join(a.out, "resumen.json"), "w"), ensure_ascii=False)
     if a.hist:
         hist[hoy] = {r["tk"]: r["_rk"] for r in ok}
