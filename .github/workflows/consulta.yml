@@ -1,0 +1,17 @@
+name: consulta
+on: push
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    if: contains(github.event.head_commit.message, '[consulta]')
+    steps:
+      - run: |
+          python3 - <<'P' || true
+          import json, urllib.request, datetime
+          H={"User-Agent":"Mozilla/5.0","Accept":"application/json,text/plain,*/*"}
+          d=json.load(urllib.request.urlopen(urllib.request.Request("https://query1.finance.yahoo.com/v8/finance/chart/CENCOMALLS.SN?range=1d&interval=1m",headers=H),timeout=20))["chart"]["result"][0]
+          m=d["meta"]; q=d["indicators"]["quote"][0]; ts=d["timestamp"]
+          L=[(q["low"][i],ts[i]) for i in range(len(ts)) if q["low"][i]]
+          mn=min(L); f=lambda t: datetime.datetime.utcfromtimestamp(t-3*3600).strftime('%H:%M')
+          print(f"::notice::px={m['regularMarketPrice']} dayLow={m.get('regularMarketDayLow')} dayHigh={m.get('regularMarketDayHigh')} minBar={mn[0]}@{f(mn[1])} t={f(m['regularMarketTime'])} prev={m.get('chartPreviousClose')}")
+          P
