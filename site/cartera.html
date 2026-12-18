@@ -398,9 +398,11 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
     const corte = aDia(d.actualizado), AUTO = [];
     for (const p of d.pos) {
       p.au = {};
+      const anotado = JSON.parse(JSON.stringify(p.div || {}));  // lo que ya está en tu Excel / cartera
       for (const [dd, x] of ((H[p.tk] || {}).dv || [])) {
         if (dd <= corte || !x) continue;
         const f = deDia(dd), a = String(f.getUTCFullYear()), m = f.getUTCMonth(), monto = Math.round(x * p.cant);
+        if ((anotado[a] || [])[m] > 0) continue;  // ese mes ya tiene el dividendo anotado: no se cuenta dos veces
         p.div[a] = p.div[a] || Array(12).fill(0); p.div[a][m] += monto;
         p.au[a] = p.au[a] || Array(12).fill(0); p.au[a][m] += monto;
         AUTO.push({tk: p.tk, dd, x, cant: p.cant, monto, fut: dd > HOY, reciente: HOY - dd < 10});
