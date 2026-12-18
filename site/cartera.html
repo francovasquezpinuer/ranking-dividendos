@@ -50,6 +50,27 @@ small,.muted{color:var(--muted)}
 #lock label.rec{font-size:13px;color:var(--fg2);display:flex;gap:6px;align-items:center}
 #err{color:var(--down);font-size:13px;min-height:1.2em}
 /* indicadores */
+#sim .simIn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;align-items:end}
+#sim label{display:grid;gap:3px;font-size:12.5px;color:var(--fg2)}
+#sim select,#sim input{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg)}
+#sim input{font-family:var(--mono)}
+#simOut{display:grid;gap:12px}
+#simOut .reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 16px;margin:0;padding:0;list-style:none;font-size:13px}
+#simOut .reglas li{display:flex;gap:6px;align-items:baseline}
+#simOut .reglas .ok{color:var(--up)} #simOut .reglas .no{color:var(--down)}
+#simOut .veredicto{padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);font-size:14px}
+#simOut .veredicto.si{border-color:var(--up)} #simOut .veredicto.no{border-color:var(--down)}
+#esperaT{border-collapse:collapse;width:100%;font-size:13px}
+#esperaT th,#esperaT td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+#esperaT th:first-child,#esperaT td:first-child{text-align:left}
+#esperaT td.cerca{color:var(--up);font-weight:600}
+#esperaT tr.noipsa td:first-child b{color:var(--down)}
+#limites{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+#limites .lm{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--bg);display:grid;gap:4px;font-size:13px}
+#limites .lm b{font-size:14px}
+#limites .bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+#limites .bar i{display:block;height:100%;background:var(--div)}
+#limites .lm.lleno .bar i{background:var(--down)}
 #reco .rc{border:1px solid var(--fg2);border-radius:10px;padding:12px 14px;background:var(--bg);display:grid;gap:4px}
 #reco .rc.alt{border-color:var(--rule)}
 #reco .rc.noipsa{border-color:var(--down);border-width:1.5px}
@@ -132,22 +153,8 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
 .lista .it small{grid-column:1/-1}
 .tag{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--fg2);margin-left:6px;white-space:nowrap}
 .tag.ok{border-color:var(--upbar);color:var(--up)}
-#evo svg,#metaG svg{display:block;width:100%;height:240px;overflow:visible}
-#evo text,#metaG text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
-/* meta 2036 */
-.metaIn{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px;align-items:end}
-.metaIn label{display:grid;gap:3px;font-size:12.5px;color:var(--fg2)}
-.metaIn input{font:inherit;font-family:var(--mono);font-size:14px;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
-.metaIn label.chk{display:flex;gap:6px;align-items:center;align-self:end;padding-bottom:8px}
-.metaIn label.chk input{width:auto}
-.metaRes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.metaRes .kpi .v{font-size:19px}
-#meta .tw{overflow-x:auto}
-#metaT td:first-child{font-family:var(--mono)}
-#metaT tr.ok td{color:var(--up)}
-#metaT tr.fin td{font-weight:600;background:var(--track)}
-@media (max-width:1180px){#metaT{font-size:12px}#metaT th,#metaT td{padding:5px 4px}}
-@media (max-width:600px){#metaT th:nth-child(3),#metaT td:nth-child(3){display:none}}
+#evo svg{display:block;width:100%;height:240px;overflow:visible}
+#evo text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
 /* textos justificados */
 .card p.sub,.nota,.lista small,.kpi .s{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--fg);color:var(--bg);font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .1s}
@@ -180,26 +187,23 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
       <div><h2>Qué comprar ahora, según tu cartera</h2><p class="sub" id="recoSub"></p></div>
       <div id="recoBox"></div>
     </section>
+    <section class="card" id="sim">
+      <div><h2>Simulador: ¿y si compro…?</h2><p class="sub">Elige una acción del ranking y cuánto invertir: te muestra cuántas acciones alcanzan, si cumple cada una de tus reglas y cómo cambia tu cartera (peso de la empresa y del sector, y dividendos al año).</p></div>
+      <div class="simIn">
+        <label>Acción<select id="sTk"></select></label>
+        <label>Monto a invertir<input id="sMonto" type="number" step="100000" min="0" value="1000000"></label>
+        <label>Precio (vacío = el de ahora)<input id="sPx" type="number" step="any" min="0" placeholder="precio actual"></label>
+      </div>
+      <div id="simOut"></div>
+    </section>
+    <section class="card" id="espera">
+      <div><h2>En espera: a qué precio comprarías</h2><p class="sub" id="esperaSub"></p></div>
+      <div class="tw"><table id="esperaT"></table></div>
+      <div id="limites"></div>
+    </section>
     <section class="card">
       <div><h2>Valor de tu cartera día a día</h2><p class="sub" id="evoSub"></p></div>
       <div id="evo"></div>
-    </section>
-    <section class="card" id="meta">
-      <div><h2>Meta 2036: ¿cuándo vivo de los dividendos?</h2><p class="sub">Proyección año a año partiendo del valor de hoy de tu cartera. Todo se expresa en pesos de hoy (descontando la inflación), para compararlo directo con tu meta. Cambia cualquier supuesto y se recalcula al instante. Es una simulación con supuestos fijos: la bolsa real sube y baja, y los dividendos cambian año a año.</p></div>
-      <div class="metaIn">
-        <label>Meta mensual (pesos de hoy)<input id="mMeta" type="number" step="100000" min="0" value="3000000"></label>
-        <label>Aporte mensual<input id="mAp" type="number" step="50000" min="0" value="1000000"></label>
-        <label>Rendimiento por dividendo (%/año)<input id="mRend" type="number" step="0.1" min="0" max="20"></label>
-        <label>Crecimiento del precio (%/año)<input id="mCrec" type="number" step="0.5" min="-10" max="20" value="3"></label>
-        <label>Inflación (%/año)<input id="mInf" type="number" step="0.5" min="0" max="20" value="3"></label>
-        <label>Otros ingresos al mes (arriendos, etc.)<input id="mOtros" type="number" step="50000" min="0" value="0"></label>
-        <label>Año meta<input id="mAnio" type="number" step="1" min="2027" max="2070" value="2036"></label>
-        <label class="chk"><input id="mAjus" type="checkbox" checked> El aporte sube con la inflación</label>
-        <label class="chk"><input id="mReinv" type="checkbox" checked> Reinvertir los dividendos</label>
-      </div>
-      <div class="metaRes" id="metaRes"></div>
-      <div id="metaG"></div>
-      <div class="tw"><table id="metaT"></table></div>
     </section>
     <section class="card">
       <div><h2>Dividendos cobrados por mes</h2><p class="sub" id="mesSub"></p></div>
@@ -319,73 +323,6 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
     }).join("");
   }
 
-  // ---------- Meta 2036: proyección mes a mes, resultados en pesos de hoy
-  const META = {v0: 0, rend: 0.045, mes: 0, anio: 2026};
-  function simular(o, aporte){
-    // o: {v0, y, g, inf, otros, reinv, ajus, hasta}; devuelve una fila por cada fin de año
-    const gm = (1 + o.g) ** (1 / 12) - 1, filas = [];
-    let V = o.v0, aport = 0, cobr = 0, t = 0;
-    for (let a = META.anio; a <= o.hasta; a++) {
-      for (let m = a === META.anio ? META.mes + 1 : 0; m < 12; m++) {
-        t++;
-        const defl = (1 + o.inf) ** (t / 12);
-        const div = V * o.y / 12, ap = aporte * (o.ajus ? defl : 1);
-        V = V * (1 + gm) + ap + (o.reinv ? div : 0);
-        aport += ap; cobr += o.reinv ? 0 : div;
-      }
-      const defl = (1 + o.inf) ** (t / 12);
-      filas.push({a, V, Vr: V / defl, divR: V * o.y / 12 / defl, aport, cobr});
-    }
-    return filas;
-  }
-  function metaCalc(){
-    if (!META.v0) return;
-    const num = id => { const x = parseFloat($(id).value); return isFinite(x) ? x : 0; };
-    if ($("#mRend").value === "") $("#mRend").value = (Math.round(META.rend * 1000) / 10).toFixed(1);
-    const meta = num("#mMeta"), A = num("#mAp"), otros = num("#mOtros");
-    const anioM = Math.max(META.anio + 1, Math.round(num("#mAnio")));
-    const o = {v0: META.v0, y: num("#mRend") / 100, g: num("#mCrec") / 100, inf: num("#mInf") / 100, reinv: $("#mReinv").checked, ajus: $("#mAjus").checked, hasta: anioM + 30};
-    const F = simular(o, A), falta = Math.max(meta - otros, 0);
-    const lograda = F.find(f => f.divR >= falta);
-    const enMeta = F.find(f => f.a === anioM);
-    // aporte necesario para llegar justo en el año meta (bisección)
-    let apNec = null;
-    if (o.y > 0) {
-      const ok = ap => simular({...o, hasta: anioM}, ap).at(-1).divR >= falta;
-      if (ok(0)) apNec = 0;
-      else if (ok(5e7)) { let lo = 0, hi = 5e7; for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (ok(mid)) hi = mid; else lo = mid; } apNec = Math.ceil(hi / 10000) * 10000; }
-    }
-    const capNec = o.y > 0 ? falta * 12 / o.y : null;
-    const R = [
-      [`Ingreso al mes en ${anioM}`, `${$f(enMeta.divR + otros)}`, `${pu((enMeta.divR + otros) / (meta || 1), 0)} de tu meta de ${$f(meta)}` + (otros ? ` (dividendos ${$f(enMeta.divR)} + otros ${$f(otros)})` : "")],
-      ["Año en que alcanzas la meta", lograda ? String(lograda.a) : `después de ${o.hasta}`, lograda ? (lograda.a <= anioM ? `<span class="up">${anioM - lograda.a ? anioM - lograda.a + " años antes de lo previsto" : "justo a tiempo"}</span>` : `<span class="down">${lograda.a - anioM} años después de ${anioM}</span>`) : "con estos supuestos no se alcanza en el horizonte"],
-      [`Aporte mensual para llegar en ${anioM}`, apNec == null ? "más de $50 M" : $f(apNec), apNec == null ? "" : apNec <= A ? `<span class="up">tu aporte actual (${$f(A)}) alcanza</span>` : `<span class="down">${$f(apNec - A)} más que hoy</span>${o.ajus ? ", subiendo con la inflación" : ""}`],
-      ["Capital necesario (pesos de hoy)", capNec != null ? $m(capNec) : "s/d", capNec != null ? `para cubrir ${$f(falta)} al mes con un ${pu(o.y)} de rendimiento · en ${anioM} tendrías ${$m(enMeta.Vr)}` : ""],
-    ];
-    $("#metaRes").innerHTML = R.map(k => `<div class="kpi"><span class="l">${k[0]}</span><span class="v">${k[1]}</span><span class="s">${k[2]}</span></div>`).join("");
-    // gráfico: dividendos al mes (pesos de hoy) vs. la meta
-    const G = F.filter(f => f.a <= Math.max(anioM, lograda ? lograda.a : 0) + 2 && f.a <= o.hasta);
-    const box = $("#metaG"), W = Math.max(box.clientWidth, 300), Hh = 240, L = 8, Rm = 78, T = 12, B = 24;
-    const hi = Math.max(meta, ...G.map(f => f.divR + otros)) * 1.08, Yp = v => T + (1 - v / hi) * (Hh - T - B);
-    const bw = (W - L - Rm) / G.length, ticks = [0, 1, 2, 3, 4].map(k => hi / 4 * k);
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Dividendos al mes proyectados frente a la meta">` +
-      ticks.map(v => `<line x1="${L}" x2="${W - Rm}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="var(--grid)"/><text x="${W - Rm + 6}" y="${Yp(v) + 4}">$${nf(v / 1e6, 1)} M</text>`).join("") +
-      G.map((f, i) => { const x = L + i * bw + bw * 0.15, w = bw * 0.7, yv = Yp(f.divR), yo = Yp(f.divR + otros);
-        const tip = `<b>${f.a}</b><br>Dividendos: ${$f(f.divR)} al mes${otros ? `<br>Otros ingresos: ${$f(otros)}` : ""}<br>Cartera: ${$m(f.Vr)} (pesos de hoy)<br>${$m(f.V)} en pesos de ${f.a}<br>Aportado desde hoy: ${$m(f.aport)}`;
-        return `<g data-tip="${esc(tip)}"><rect x="${x}" y="${T}" width="${w}" height="${Hh - T - B}" fill="transparent"/>` +
-          (otros ? `<rect x="${x}" y="${yo}" width="${w}" height="${yv - yo}" fill="var(--price)" opacity=".45" rx="2"/>` : "") +
-          `<rect x="${x}" y="${yv}" width="${w}" height="${Hh - B - yv}" fill="${f.a === anioM ? "var(--fit)" : "var(--div)"}" rx="2"/></g>` +
-          (i % Math.ceil(30 / bw) === 0 ? `<text x="${x + w / 2}" y="${Hh - 6}" text-anchor="middle">${G.length > 12 ? "’" + String(f.a).slice(2) : f.a}</text>` : ""); }).join("") +
-      `<line x1="${L}" x2="${W - Rm}" y1="${Yp(meta)}" y2="${Yp(meta)}" stroke="var(--fg)" stroke-dasharray="5 4"/><text x="${L + 4}" y="${Yp(meta) - 6}" style="fill:var(--fg)">meta ${$f(meta)} al mes</text></svg>` +
-      `<div class="ley"><span><i></i>Dividendos al mes, en pesos de hoy</span>${otros ? `<span><i style="background:var(--price);opacity:.45"></i>Otros ingresos</span>` : ""}<span><i style="background:var(--fit)"></i>Año meta</span><span>— — Meta ${$f(meta)}</span></div>`;
-    // tabla año a año
-    const filasT = F.filter(f => f.a <= Math.max(anioM, lograda ? Math.min(lograda.a, anioM + 10) : anioM));
-    $("#metaT").innerHTML = `<thead><tr><th>Año</th><th>Cartera (pesos de hoy)</th><th>Cartera (pesos de cada año)</th><th>Dividendos al mes (pesos de hoy)</th><th>% de la meta</th><th>Aportado desde hoy</th></tr></thead><tbody>` +
-      filasT.map(f => `<tr class="${f.a === anioM ? "fin" : ""}${f.divR + otros >= meta ? " ok" : ""}"><td data-l="Año">${f.a}</td><td data-l="Cartera hoy">${$m(f.Vr)}</td><td data-l="Nominal">${$m(f.V)}</td><td data-l="Div. al mes">${$f(f.divR)}</td><td data-l="% meta">${pu((f.divR + otros) / (meta || 1), 0)}</td><td data-l="Aportado">${$m(f.aport)}</td></tr>`).join("") + "</tbody>";
-  }
-  document.addEventListener("input", ev => { if (ev.target.closest(".metaIn")) metaCalc(); });
-  addEventListener("resize", () => { clearTimeout(META.rz); META.rz = setTimeout(metaCalc, 150); });
-
   // ---------- página
   async function pintar(d){
     let Q = {}, R = {};
@@ -493,11 +430,91 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
         (desc.length ? `<div class="nota2"><b>Descartadas por tu cartera o tus reglas</b> (tienen buen precio):<ul>${desc.map(x => `<li><b>${esc(x.r.tk)}</b>: ${esc(x.m)}</li>`).join("")}</ul></div>` : "") +
         '<p class="nota2" style="margin:0">Se calcula solo en tu navegador con tu cartera descifrada. Análisis con tus criterios, no recomendación de un asesor financiero.</p>';
     })();
+
+    // ---------- reglas compartidas por el simulador y la lista de espera
+    const REG = (() => {
+      const BLOQUE = 1e6, TOPE_EMP = 0.10, COM = 0.00595;
+      const SECT = [["Agua", ["AGUAS-A", "IAM", "ESVAL-C", "ESSBIO-C"], 0.13], ["Malls", ["PARAUCO", "MALLPLAZA", "CENCOMALLS"], 0.20]];
+      const tiene = {}; for (const p of P) tiene[p.tk] = (tiene[p.tk] || 0) + p.total;
+      const px = tk => Q[tk] && Q[tk][0] ? Q[tk][0] : (R[tk] ? R[tk].px : null);
+      const salud = r => (r.S[3] + r.S[6] + r.S[9]) / 33;
+      const tope = r => Math.min(r.rc, r.tx * 1.05);
+      function chequeo(r, monto, precio){
+        const p = precio || px(r.tk), ya = tiene[r.tk] || 0, T = costo + monto, out = [];
+        out.push([p <= r.rc, `Precio en o bajo su recta ($${nf(r.rc, r.rc >= 100 ? 0 : 2)}): ${pc(p / r.rc - 1)}`]);
+        out.push([p <= r.tx * 1.05, `No más de 5% sobre su tendencia: ${pc(p / r.tx - 1)}`]);
+        out.push([(ya + monto) / T <= TOPE_EMP, `Empresa bajo ${pu(TOPE_EMP, 0)} de tu cartera: quedaría en ${pu((ya + monto) / T)}`]);
+        for (const [n, tks, tp] of SECT) if (tks.includes(r.tk)) {
+          const sv = tks.reduce((a, t) => a + (tiene[t] || 0), 0);
+          out.push([(sv + monto) / T <= tp, `${n} bajo ${pu(tp, 0)}: quedaría en ${pu((sv + monto) / T)}`]);
+        }
+        if (r.tk === "IAM" && R["AGUAS-A"]) { const dsc = p / (px("AGUAS-A") * 3.0657) - 1; out.push([dsc <= -0.12, `IAM con 12% de descuento sobre sus acciones de Aguas Andinas: hoy ${pc(dsc)}`]); }
+        out.push([salud(r) >= 0.6, `Salud financiera de al menos 60%: ${nf(salud(r) * 33, 1)}/33`]);
+        out.push([r.S[0] >= 0, r.S[0] >= 0 ? "Recta de precio de 5 años al alza" : "Recta de precio de 5 años a la baja (tu criterio de venta)"]);
+        out.push([r.ip, r.ip ? "Es del IPSA" : "Fuera del IPSA (prefieres las del IPSA)"]);
+        return out;
+      }
+      return {BLOQUE, COM, SECT, tiene, px, salud, tope, chequeo};
+    })();
+    const fx = v => "$" + nf(v, v >= 100 ? 0 : 2);
+
+    // ---------- simulador
+    (function simulador(){
+      const L = Object.values(R).filter(r => r.rc && r.tx && r.px).sort((a, b) => (b.ip - a.ip) || (a.rk - b.rk));
+      if (!L.length) { $("#simOut").innerHTML = '<p class="sub">Aún no hay datos del ranking para simular.</p>'; return; }
+      const sel = $("#sTk");
+      sel.innerHTML = `<optgroup label="IPSA">` + L.filter(r => r.ip).map(r => `<option value="${r.tk}">#${r.rk} ${r.tk}</option>`).join("") + `</optgroup>` +
+        `<optgroup label="Fuera del IPSA">` + L.filter(r => !r.ip).map(r => `<option value="${r.tk}">#${r.rk} ${r.tk}</option>`).join("") + `</optgroup>`;
+      function calc(){
+        const r = R[sel.value]; if (!r) return;
+        const monto = Math.max(+$("#sMonto").value || 0, 0), p = +$("#sPx").value || REG.px(r.tk), n = Math.floor(monto / p), inv = n * p;
+        const ch = REG.chequeo(r, inv, p), duras = ch.slice(0, -1), cumple = duras.every(x => x[0]);
+        const ya = REG.tiene[r.tk] || 0;
+        const divAn = inv * (r.yt || 0), rendAct = ult12 / costo, rendNuevo = (ult12 + divAn) / (costo + inv + inv * REG.COM);
+        $("#simOut").innerHTML =
+          `<div class="veredicto ${cumple ? "si" : "no"}">${cumple ? "✅ <b>Cumple todas tus reglas.</b>" : "❌ <b>No cumple " + duras.filter(x => !x[0]).length + " de tus reglas.</b>"} ` +
+          `${esc(r.tk)}: <b>${nf(n)}</b> acciones a ${fx(p)} = <b>${$f(inv)}</b> + comisión ~${$f(inv * REG.COM)} · no pagues más de ${fx(REG.tope(r))} · #${r.rk} del ranking (${nf(r.T, 1)} pts)</div>` +
+          `<ul class="reglas">${ch.map(([ok, t]) => `<li><span class="${ok ? "ok" : "no"}">${ok ? "✔" : "✘"}</span><span>${esc(t)}</span></li>`).join("")}</ul>` +
+          `<div class="kpis">` +
+          `<div class="kpi"><span class="l">Dividendo al año estimado</span><span class="v">${$f(divAn)}</span><span class="s">rinde ${pu(r.yt || 0, 1)} en los últimos 12 meses (≈ ${$f(divAn / 12)} al mes)</span></div>` +
+          `<div class="kpi"><span class="l">Peso de ${esc(r.tk)} en tu cartera</span><span class="v">${pu(ya / costo)} → ${pu((ya + inv) / (costo + inv))}</span><span class="s">${ya ? "ya tienes " + $f(ya) : "nueva en tu cartera"}</span></div>` +
+          `<div class="kpi"><span class="l">Rendimiento de tu cartera</span><span class="v">${pu(rendAct, 2)} → ${pu(rendNuevo, 2)}</span><span class="s">dividendos 12 meses ÷ lo invertido</span></div>` +
+          `<div class="kpi"><span class="l">Salud y perspectivas</span><span class="v">${nf(REG.salud(r) * 33, 1)}/33</span><span class="s">${r.fut ? "perspectivas " + r.fut + "/5 · " : ""}payout ${r.po == null ? "s/d" : pu(r.po, 0)}</span></div>` +
+          `</div>`;
+      }
+      sel.addEventListener("change", () => { $("#sPx").value = ""; calc(); });
+      $("#sMonto").addEventListener("input", calc); $("#sPx").addEventListener("input", calc);
+      const primera = (lista => lista[0])([...document.querySelectorAll("#recoBox .rc b.t")].map(b => b.textContent));
+      sel.value = primera && R[primera] ? primera : L[0].tk;
+      calc();
+    })();
+
+    // ---------- lista de espera y límites
+    (function espera(){
+      const L = Object.values(R).filter(r => r.rc && r.tx && r.px);
+      const filas = [];
+      for (const r of L) {
+        const ch = REG.chequeo(r, REG.BLOQUE), p = REG.px(r.tk), tp = REG.tope(r);
+        const otras = ch.slice(2, -2).every(x => x[0]) && ch.at(-2)[0];  // topes, IAM, salud y recta al alza
+        if (!otras || p <= tp) continue;                                  // solo las que fallan únicamente por precio
+        if (r.rk > 30) continue;
+        filas.push({r, p, tp, d: tp / p - 1});
+      }
+      filas.sort((a, b) => (b.r.ip - a.r.ip) || (b.d - a.d));
+      $("#esperaSub").textContent = "Acciones del top 30 que cumplen todas tus reglas menos el precio: aquí está el precio al que pasarían a ser candidatas (lo más bajo entre su recta y su tendencia +5%). Primero las del IPSA.";
+      $("#esperaT").innerHTML = filas.length ? `<thead><tr><th>Acción</th><th>Puesto</th><th>Precio hoy</th><th>Compra bajo</th><th>Le falta bajar</th><th>Rinde</th><th>Salud</th></tr></thead><tbody>` +
+        filas.slice(0, 12).map(f => `<tr class="${f.r.ip ? "" : "noipsa"}"><td><b>${esc(f.r.tk)}</b>${f.r.ip ? "" : " <small>fuera del IPSA</small>"}${REG.tiene[f.r.tk] ? " <small>· la tienes</small>" : ""}</td><td>#${f.r.rk}</td><td>${fx(f.p)}</td><td><b>${fx(f.tp)}</b></td>` +
+          `<td class="${f.d > -0.03 ? "cerca" : ""}">${pc(f.d)}</td><td>${pu(f.r.yt || 0, 1)}</td><td>${nf(REG.salud(f.r) * 33, 0)}/33</td></tr>`).join("") + "</tbody>"
+        : '<tbody><tr><td>Ninguna en espera: las del top 30 que cumplen tus reglas ya están a buen precio (mira «Qué comprar ahora»).</td></tr></tbody>';
+      // límites por sector y por empresa
+      const T = costo, emp = Object.entries(REG.tiene).map(([tk, v]) => [tk, v / T]).filter(x => x[1] >= 0.08).sort((a, b) => b[1] - a[1]);
+      const lm = REG.SECT.map(([n, tks, tp]) => { const v = tks.reduce((a, t) => a + (REG.tiene[t] || 0), 0) / T;
+        return `<div class="lm${v + REG.BLOQUE / (T + REG.BLOQUE) > tp ? " lleno" : ""}"><b>${n}: ${pu(v)} de ${pu(tp, 0)}</b><div class="bar"><i style="width:${Math.min(v / tp, 1) * 100}%"></i></div>` +
+          `<small>${v + REG.BLOQUE / (T + REG.BLOQUE) > tp ? "Sin espacio para otro bloque" : "Cabe otro bloque de $1.000.000"}</small></div>`; });
+      lm.push(`<div class="lm"><b>Empresas en tu tope (8–10%)</b><small>${emp.length ? emp.map(([tk, v]) => `${esc(tk)} ${pu(v)}`).join(" · ") : "Ninguna"}</small><small>Un bloque más dejaría a cualquiera de ellas sobre 10%.</small></div>`);
+      $("#limites").innerHTML = lm.join("");
+    })();
     $("#kpis").innerHTML = K.map(k => `<div class="kpi"><span class="l">${k[0]}</span><span class="v">${k[1]}</span><span class="s">${k[2]}</span></div>`).join("");
-    META.v0 = completo ? valor : valor + (costo - costoPx) || costo;
-    META.rend = META.v0 ? ult12 / META.v0 : 0.045;
-    META.mes = hoy.getMonth(); META.anio = Y;
-    metaCalc();
 
     // por mes
     const mx = Math.max(...meses.map(x => x.v), 1);

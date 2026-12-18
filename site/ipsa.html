@@ -125,6 +125,17 @@ th.why-h{text-align:left!important;cursor:default}
 .sel input{font:inherit;font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--fg);width:18em;max-width:70vw}
 .sel input:focus-visible{outline:2px solid var(--price);outline-offset:2px}
 #bres{font-size:13px;color:var(--fg2)}
+#comparar .cmpSel{display:flex;gap:10px;flex-wrap:wrap}
+#comparar select{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--fg);min-width:12em}
+#cmpT{border-collapse:collapse;width:100%;font-size:13px}
+#cmpT th,#cmpT td{padding:6px 10px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+#cmpT th:first-child,#cmpT td:first-child{text-align:left;color:var(--fg2);white-space:normal;min-width:14em;width:22%}
+#cmpT tr.cw td{white-space:normal;font-size:12px;vertical-align:top}
+#cmpT thead th{font-size:15px;color:var(--fg)}
+#cmpT td.best{color:var(--up);font-weight:600}
+#cmpT tr.grp td{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:none;padding-top:12px}
+#cmpT tr.tot td{font-weight:600;border-top:2px solid var(--rule)}
+
 .hsearch{margin-top:12px;flex-wrap:wrap}.hsearch small{color:var(--muted);font-size:12px}
 </style>
 
@@ -343,6 +354,12 @@ header p,.method div,#informe p,#informe small,#vivo>small{text-align:justify;hy
       </table>
     </div>
     <p style="font-size:13px">Pasa el cursor sobre un puntaje para ver el dato de origen. Haz clic en un encabezado para ordenar.</p>
+  </section>
+
+  <section style="display:grid;gap:12px" id="comparar">
+    <div><h2>Comparar acciones</h2><p class="sub" style="margin:0;color:var(--fg2);font-size:13px">Elige hasta 3 acciones del ranking para verlas lado a lado: puntaje por criterio, precio frente a su recta, rendimiento y salud financiera. En verde, la mejor de cada fila.</p></div>
+    <div class="cmpSel"></div>
+    <div class="tw" style="overflow-x:auto"><table id="cmpT"></table></div>
   </section>
 
   <section style="display:grid;gap:12px">
@@ -638,6 +655,41 @@ for (const el of [buscar, buscar0]) {
   el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); buscarAccion(el); irAFicha(); } if (e.key === "Escape") { el.value = ""; buscarAccion(el); } });
   el.addEventListener("change", () => { buscarAccion(el); if (ROWS.some(x => norm(x.tk) === q)) irAFicha(); });
 }
+
+// ---------- comparar acciones
+(function(){
+  const box = document.querySelector("#comparar .cmpSel"), T = document.getElementById("cmpT");
+  if (!box) return;
+  const L = [...liq].sort((a, c) => a.rank - c.rank);
+  const sel = [0, 1, 2].map(i => { const s = document.createElement("select"); s.setAttribute("aria-label", `Acción ${i + 1} a comparar`);
+    s.innerHTML = (i ? `<option value="">— ninguna —</option>` : "") + L.map(r => `<option value="${r.tk}">${r.rank}. ${r.tk}${r.ipsa ? " · IPSA" : ""}</option>`).join("");
+    s.value = L[i] ? L[i].tk : ""; box.appendChild(s); s.addEventListener("change", pinta); return s; });
+  const recta = r => r.pm * (r.v.length - 1) + r.pb;
+  const salud = r => (r.c5 || 0) + (r.c9 || 0) + (r.c12 || 0);
+  function pinta(){
+    const R = sel.map(s => ROWS.find(r => r.tk === s.value)).filter(Boolean);
+    if (!R.length) { T.innerHTML = ""; return; }
+    const fila = (lbl, f, txt, mejor, cls = "") => { const v = R.map(f), ok = v.filter(x => x != null && isFinite(x));
+      const b = ok.length > 1 && mejor ? (mejor > 0 ? Math.max(...ok) : Math.min(...ok)) : null;
+      return `<tr class="${cls}"><td>${lbl}</td>` + R.map((r, i) => `<td class="${b != null && v[i] === b ? "best" : ""}">${txt(r, v[i])}</td>`).join("") + "</tr>"; };
+    const pct = (x, d = 1) => x == null || !isFinite(x) ? "s/d" : (x > 0 ? "+" : "") + nf(x * 100, d) + "%";
+    let h = `<thead><tr><th></th>${R.map(r => `<th>${r.tk}<br><small style="font-weight:400;color:var(--muted)">${r.ipsa ? "IPSA" : "fuera del IPSA"}</small></th>`).join("")}</tr></thead><tbody>`;
+    h += `<tr class="grp"><td colspan="${R.length + 1}">Resumen</td></tr>`;
+    h += fila("Puesto en el ranking", r => r.rank, (r, v) => v ? "#" + v : "sin puesto", -1);
+    h += fila("Puntaje total", r => r.tot, (r, v) => nf(v, 1) + " / 100", 1, "tot");
+    h += fila("Precio vs. su recta", r => r.last / recta(r) - 1, (r, v) => pct(v), -1);
+    h += fila("Precio actual", r => r.last, (r, v) => "$" + nf(v, v >= 100 ? 0 : 2), 0);
+    h += fila("Rinde (12 meses)", r => r.yt || 0, (r, v) => pct(v), 1);
+    h += fila("% de pago (payout)", r => r.po, (r, v) => v == null ? "s/d" : nf(v * 100, 0) + "%", 0);
+    h += fila("Salud financiera", salud, (r, v) => nf(v, 1) + " / 33", 1);
+    h += fila("Perspectivas del negocio", r => r.fut, (r, v) => v ? v + " / 5" : "sin nota", 1);
+    h += fila("Deuda", r => null, r => debtLbl(r), 0, "cw");
+    h += `<tr class="grp"><td colspan="${R.length + 1}">Puntaje por criterio</td></tr>`;
+    for (const [k, l, mx] of CRIT) h += fila(`${l} <small>/${mx}</small>`, r => r[k], (r, v) => v == null ? "–" : nf(v, 1), 1);
+    T.innerHTML = h + "</tbody>";
+  }
+  pinta();
+})();
 apply();
 </script>
 </html>
