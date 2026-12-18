@@ -1,4 +1,4 @@
-## Ranking de dividendos — 17 de diciembre de 2026 a las 19:48
+## Ranking de dividendos — 18 de diciembre de 2026 a las 8:39
 
 **Top 10 (modo Crecimiento, con requisito de liquidez)**
 
@@ -11,8 +11,8 @@
 | 5 | PARAUCO (IPSA) | 73,5 | = | −1% (cerca de su recta) | −11% | alta |
 | 6 | AGUAS-A (IPSA) | 73,2 | = | −16% (bajo su recta) | −20% | alta |
 | 7 | ILC (IPSA) | 72,9 | = | +24% (sobre su recta) | +3% | media |
-| 8 | IAM (IPSA) | 72,9 | ▲1 | −15% (bajo su recta) | −21% | media |
-| 9 | SCHWAGER | 72,7 | ▼1 | +30% (muy sobre su recta) | +18% | baja |
+| 8 | IAM (IPSA) | 72,9 | = | −15% (bajo su recta) | −21% | media |
+| 9 | SCHWAGER | 72,6 | = | +30% (muy sobre su recta) | +18% | baja |
 | 10 | CENCOMALLS (IPSA) | 72,2 | = | −14% (bajo su recta) | −19% | media |
 
 **Candidatas para comprar hoy, en orden de compra** (entre las 12 mejores del ranking, las 5 de mayor puntaje cuyo precio está en o bajo su recta de precio de 5 años y a no más de 5% sobre su tendencia exponencial; el orden suma al puntaje un premio por el descuento promedio entre la recta y la tendencia y resta 3 pts si se transa poco):
