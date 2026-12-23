@@ -1,4 +1,4 @@
-## Ranking de dividendos — 22 de diciembre de 2026 a las 16:55
+## Ranking de dividendos — 22 de diciembre de 2026 a las 22:24
 
 **Top 10 (modo Crecimiento, con requisito de liquidez)**
 
@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | 1 | LIPIGAS | 83,1 | = | +22% (sobre su recta) | +10% | baja |
 | 2 | ANDINA-B (IPSA) | 78,0 | = | −1% (cerca de su recta) | −9% | alta |
-| 3 | ENELGXCH | 77,8 | = | +7% (cerca de su recta) | −10% | baja |
+| 3 | ENELGXCH | 77,8 | = | +7% (cerca de su recta) | −9% | baja |
 | 4 | ANDINA-A | 76,8 | = | +1% (cerca de su recta) | −6% | baja |
 | 5 | AGUAS-A (IPSA) | 73,7 | ▲1 | −18% (bajo su recta) | −22% | alta |
 | 6 | PARAUCO (IPSA) | 73,5 | ▼1 | −3% (cerca de su recta) | −12% | alta |
