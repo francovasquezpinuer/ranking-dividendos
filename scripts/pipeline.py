@@ -436,8 +436,26 @@ def filtro_iam(cand, ok):
                                                f"y tu regla pide al menos {nf(IAM_DESC * 100, 0)}% (con Aguas Andinas a {px_txt(aa['last'])}, IAM cumpliría a {px_txt(aa['last'] * IAM_AA * (1 - IAM_DESC))} o menos).")
 
 
+CAL_MIN = 60  # puntaje mínimo para considerar "buena" una acción
+
+
+def descuento(r):
+    """Descuento promedio frente a la recta de precio y la tendencia exponencial (0 si está cara)."""
+    return max(0.0, -(r["_dev"] + r["_devx"]) / 2)
+
+
+def oportunidad(r):
+    """Buena y a buen precio: 60% calidad (puntaje del ranking) + 40% precio (descuento; 25% o más = 100). Resta 3 si se transa poco."""
+    return 0.6 * r["_T"] + 40 * min(descuento(r), 0.25) / 0.25 - (3 if r["_mv"] < 1e8 else 0)
+
+
+def es_buena(r):
+    """Calidad mínima: puntaje ≥ 60, salud financiera ≥ 60%, perspectivas ≥ 3/5 (o sin evaluar) y recta de precio al alza."""
+    return r["_T"] >= CAL_MIN and salud(r) >= SALUD_MIN and (r.get("fut") or 3) >= 3 and r["_S"][0] >= 0
+
+
 def ordenar_cand(cand):
-    return sorted(cand, key=lambda r: -prioridad(r["_T"], r["_dev"], r["_mv"], r.get("_devx")))
+    return sorted(cand, key=lambda r: -oportunidad(r))
 
 
 def razones(r):
@@ -484,8 +502,8 @@ def set_dev(ok):
 
 
 def picks(ok):
-    top = ok[:12]
-    return [r for r in top if es_cand(r)][:5], [r for r in top if es_cara(r)]
+    """Candidatas: buenas (es_buena) y a buen precio (es_cand), las 5 de mayor oportunidad; caras: entre las 12 mejores del ranking."""
+    return ordenar_cand([r for r in ok if es_buena(r) and es_cand(r)]), [r for r in ok[:12] if es_cara(r)]
 
 
 def cambio(prev_rank, r, pos):
@@ -501,6 +519,7 @@ def informe(ok, prev_rank, fecha_txt, sin_datos):
     set_dev(ok)
     cand, caras = picks(ok)
     cand, nota_iam = filtro_iam(cand, ok)
+    cand = cand[:5]
     L = [f"## Ranking de dividendos — {fecha_txt}", ""]
     L.append("**Top 10 (modo Crecimiento, con requisito de liquidez)**")
     L.append("")
@@ -509,13 +528,12 @@ def informe(ok, prev_rank, fecha_txt, sin_datos):
     for r in ok[:10]:
         L.append(f"| {r['_rk']} | {r['tk']}{' (IPSA)' if r['ipsa'] else ''} | {nf(r['_T'], 1)} | {cambio(prev_rank, r, r['_rk'])} | {sgn_pct(r['_dev'])} ({tramo(r['_dev'])}) | {sgn_pct(r['_devx'])} | {tier(r['_mv'])} |")
     L.append("")
-    L.append("**Candidatas para comprar hoy, en orden de compra** (entre las 12 mejores del ranking, las 5 de mayor puntaje cuyo precio está en o bajo su recta de precio de 5 años y a no más de 5% sobre su tendencia exponencial; "
-             "el orden suma al puntaje un premio por el descuento promedio entre la recta y la tendencia y resta 3 pts si se transa poco):")
+    L.append("**Candidatas para comprar hoy: buenas y a buen precio, en orden de compra** (calidad mínima: puntaje ≥ 60, salud financiera ≥ 60%, perspectivas ≥ 3/5 y recta de precio al alza; precio en o bajo su recta de 5 años y a no más de 5% sobre su tendencia; orden por oportunidad = 60% calidad + 40% descuento, con 25% de descuento como máximo):")
     if cand:
         for i, r in enumerate(ordenar_cand(cand)):
             pq, ojo = razones(r)
             lim, tope, n = compra(r)
-            L.append(f"{i + 1}. **{r['tk']}** ({nf(r['_T'], 1)} pts, puesto {r['_rk']}). Compra: orden límite {px_txt(lim)} (~{nf(n, 0)} acciones por $1M; comisión aparte, ~$5.950); "
+            L.append(f"{i + 1}. **{r['tk']}** (oportunidad {nf(oportunidad(r), 1)}: calidad {nf(r['_T'], 1)}, puesto {r['_rk']}, descuento {nf(descuento(r) * 100, 0)}%). Compra: orden límite {px_txt(lim)} (~{nf(n, 0)} acciones por $1M; comisión aparte, ~$5.950); "
                      f"no pagar más de {px_txt(tope)}. Salud financiera {nf(salud(r) * 33, 1)}/33 ({salud_txt(salud(r))}). Por qué: {pq}." + (f" Ojo: {ojo}." if ojo else ""))
     else:
         L.append("- Ninguna hoy: las mejor rankeadas están sobre su recta de precio.")
@@ -586,16 +604,16 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
     """Bloque HTML del informe; ok ya ordenado (posición = índice+1 dentro de esta lista)."""
     set_dev(ok)
     pos = {r["tk"]: i + 1 for i, r in enumerate(ok)}
-    top = ok[:12]
-    cand, nota_iam = filtro_iam([r for r in top if es_cand(r)][:5], ok)
-    caras = [r for r in top if es_cara(r)]
+    cand, caras = picks(ok)
+    cand, nota_iam = filtro_iam(cand, ok)
+    cand = cand[:5]
     H = ["<!--INFORME-->", INF_CSS, '<section id="informe">',
          f'<div><h2>{esc(titulo)}</h2><p class="sub">Actualizado el {esc(fecha_txt)} (hora de Chile) · se actualiza solo varias veces al día hábil</p></div>',
-         '<div><b>Candidatas para comprar hoy, en orden de compra</b><p class="sub">Entre las 12 mejores del ranking, las 5 de mayor puntaje cuyo precio está en o bajo su recta de precio de 5 años y a no más de 5% sobre su tendencia exponencial. '
-         'El orden parte del puntaje, suma un premio por el descuento promedio entre la recta y la tendencia (hasta +10 pts con 20% de descuento) y resta 3 pts si se transa poco.</p></div>']
+         '<div><b>Candidatas para comprar hoy: buenas y a buen precio</b><p class="sub">Solo acciones <b>buenas</b> (puntaje de al menos 60, salud financiera de al menos 60%, perspectivas de 3/5 o más y recta de precio al alza) que hoy están a <b>buen precio</b> (en o bajo su recta de 5 años y a no más de 5% sobre su tendencia). '
+         'Se ordenan por <b>oportunidad</b>: 60% calidad (su puntaje) + 40% precio (descuento promedio frente a su recta y su tendencia; 25% de descuento = máximo). Resta 3 si se transa poco.</p></div>']
     def tarjeta(r, etiqueta):
         pq, ojo = razones(r)
-        return (f'<div class="cand"><span class="ord">{etiqueta}</span><b>{esc(r["tk"])}</b><span class="pts">{nf(r["_T"], 1)} pts · #{pos[r["tk"]]} del ranking</span>'
+        return (f'<div class="cand"><span class="ord">{etiqueta}</span><b>{esc(r["tk"])}</b><span class="pts">Oportunidad {nf(oportunidad(r), 1)} · calidad {nf(r["_T"], 1)} (#{pos[r["tk"]]}) · descuento {nf(descuento(r) * 100, 0)}%</span>'
                 + (lambda c: f'<p class="buy"><b>Compra:</b> orden límite <b>{px_txt(c[0])}</b> · ~{nf(c[2], 0)} acciones por $1M (comisión aparte) · no pagar más de <b>{px_txt(c[1])}</b></p>')(compra(r)) +
                 f'<p>Precio {sgn_pct(r["_dev"])} vs. su recta · {sgn_pct(r["_devx"])} vs. su tendencia · rinde {nf(r["yt"] * 100, 1)}%<br>'
                 f'Payout {"s/d" if r["po"] is None else nf(r["po"] * 100, 0) + "%"} · liquidez {tier(r["_mv"])}'
@@ -610,9 +628,9 @@ def informe_html(ok, prev_rank, fecha_txt, sin_datos, titulo):
     if cand:
         oc = ordenar_cand(cand)
         H.append('<div class="cands">' + "".join(tarjeta(r, f"{i + 1}ª opción") for i, r in enumerate(oc)) + "</div>")
-    if nota_iam: H.append(f'<p class="sub">{esc(nota_iam)}</p>')
     else:
-        H.append('<p class="sub">Ninguna hoy: las mejor rankeadas están sobre su recta de precio.</p>')
+        H.append('<p class="sub">Ninguna hoy: las acciones buenas están sobre su recta de precio. Mejor esperar.</p>')
+    if nota_iam: H.append(f'<p class="sub">{esc(nota_iam)}</p>')
     radar = ordenar_cand([r for r in ok if r["tk"] in RADAR and r not in cand])
     if radar:
         H.append('<div><b>En tu radar</b><p class="sub">Acciones que sigues aunque hoy no cumplan la regla de candidatas (no están entre las 12 mejores o están sobre su recta). '
@@ -748,7 +766,11 @@ VIVO_JS = r"""<script>
     const rk = con.filter(m => m[1]).sort((a, b) => a[1] - b[1]);
     const dev = m => m[3] ? Q.q[m[0]][0] / m[3] - 1 : null;
     if (tab === "top") return rk.slice(0, 12);
-    if (tab === "cand") { const pr = m => m[2] + 50 * Math.min(Math.max(-dev(m), 0), 0.2) - (m[4] ? 3 : 0); return rk.slice(0, 12).filter(m => dev(m) != null && dev(m) <= 0.05).slice(0, 5).sort((a, b) => pr(b) - pr(a)); }
+    if (tab === "cand") {  // buenas y a buen precio, por oportunidad (60% calidad + 40% descuento) con el precio de este momento
+      const dx = m => m[6] ? Q.q[m[0]][0] / m[6] - 1 : dev(m), desc = m => Math.max(0, -(dev(m) + dx(m)) / 2);
+      const op = m => 0.6 * m[2] + 40 * Math.min(desc(m), 0.25) / 0.25 - (m[4] ? 3 : 0);
+      return rk.filter(m => m[7] && dev(m) != null && dev(m) <= 0 && dx(m) <= 0.05).sort((a, b) => op(b) - op(a)).slice(0, 5);
+    }
     if (tab === "alzas") return con.slice().sort((a, b) => chg(Q.q[b[0]]) - chg(Q.q[a[0]])).slice(0, 12);
     if (tab === "bajas") return con.slice().sort((a, b) => chg(Q.q[a[0]]) - chg(Q.q[b[0]])).slice(0, 12);
     return con.slice().sort((a, b) => (Q.q[b[0]][2] || 0) - (Q.q[a[0]][2] || 0)).slice(0, 12);
@@ -797,7 +819,8 @@ def vivo_html(rows, ok):
     """Panel con precios del día (lee precios.json en el navegador). rows: todas las filas de la página; ok: su ranking."""
     pos = {r["tk"]: i + 1 for i, r in enumerate(ok)}
     meta = [[r["tk"], pos.get(r["tk"]), round(r["_T"], 1), (round(r["_tend"], 4) if r.get("_tend") else None), 1 if r["_mv"] < 1e8 else 0,
-             (round(min(x for x in (r["_tend"], (r.get("_tendx") or 0) * 1.05) if x), 4) if r.get("_tend") else None)] for r in rows]
+             (round(min(x for x in (r["_tend"], (r.get("_tendx") or 0) * 1.05) if x), 4) if r.get("_tend") else None),
+             (round(r["_tendx"], 4) if r.get("_tendx") else None), 1 if (r.get("_S") and es_buena(r)) else 0] for r in rows]
     tabs = [("cand", "Candidatas"), ("top", "Top ranking"), ("mia", "Mi cartera"), ("alzas", "Más suben"), ("bajas", "Más bajan"), ("mont", "Más transadas")]
     return ("<!--VIVO-->" + VIVO_CSS +
             f"<section id=\"vivo\" hidden data-meta='{esc(json.dumps(meta, ensure_ascii=False))}'>"

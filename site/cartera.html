@@ -395,8 +395,9 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
       const px = r => Q[r.tk] && Q[r.tk][0] ? Q[r.tk][0] : r.px;
       const $o = v => "$" + nf(v, v >= 100 ? 0 : 2);
       const salud = r => (r.S[3] + r.S[6] + r.S[9]) / 33;
-      const ipsa = rows.filter(r => r.ip).sort((a, b) => a.rk - b.rk).slice(0, 12);
-      const resto = rows.filter(r => !r.ip).sort((a, b) => a.rk - b.rk).slice(0, 12);
+      const buena = r => r.T >= 60 && salud(r) >= 0.6 && (r.fut || 3) >= 3 && r.S[0] >= 0;  // calidad mínima
+      const ipsa = rows.filter(r => r.ip && buena(r));
+      const resto = rows.filter(r => !r.ip && buena(r));
       const vivo = Object.keys(Q).length > 0;
       const motivo = r => {
         const p = px(r), dv = p / r.rc - 1, dx = p / r.tx - 1;
@@ -411,7 +412,8 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
         if (salud(r) < 0.6) return `salud financiera débil (${nf(salud(r) * 33, 1)}/33)`;
         return "";
       };
-      const prio = r => { const p = px(r); return r.T + 50 * Math.min(Math.max(-((p / r.rc - 1) + (p / r.tx - 1)) / 2, 0), 0.2) - (r.lq ? 3 : 0); };
+      const dsc = r => { const p = px(r); return Math.max(0, -((p / r.rc - 1) + (p / r.tx - 1)) / 2); };
+      const prio = r => 0.6 * r.T + 40 * Math.min(dsc(r), 0.25) / 0.25 - (r.lq ? 3 : 0);  // oportunidad: 60% calidad + 40% precio
       const evalua = L => L.map(r => ({r, m: motivo(r)})).filter(x => x.m !== null);
       const ok = L => L.filter(x => x.m === "").sort((a, b) => prio(b.r) - prio(a.r)).map(x => x.r);
       const eI = evalua(ipsa), eR = evalua(resto);
@@ -420,11 +422,12 @@ th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)}
         const p = px(r), n = Math.floor(BLOQUE / p), tope = Math.min(r.rc, r.tx * 1.05);
         return `<div class="rc${k ? " alt" : ""}${r.ip ? "" : " noipsa"}"><span class="o">${k ? (k + 1) + "ª opción" : "Compra hoy"}${r.ip ? " · IPSA" : ' · <span class="fx">fuera del IPSA</span>'}</span><b class="t">${esc(r.tk)}</b>` +
           `<span class="buy">Orden límite <b>${$o(p)}</b> · <b>${nf(n)}</b> acciones = ${$f(n * p)} + comisión ~${$f(n * p * COM)}</span>` +
-          `<small>No pagues más de ${$o(tope)} · ${pc(p / r.rc - 1)} vs. su recta · ${pc(p / r.tx - 1)} vs. su tendencia · ${nf(r.T, 1)} pts, #${r.rk} del ranking · salud ${nf(salud(r) * 33, 1)}/33` +
+          `<small>Oportunidad <b>${nf(prio(r), 1)}</b> (calidad ${nf(r.T, 1)}, #${r.rk} del ranking · descuento ${nf(dsc(r) * 100, 0)}%) · no pagues más de ${$o(tope)} · ${pc(p / r.rc - 1)} vs. su recta · ${pc(p / r.tx - 1)} vs. su tendencia · salud ${nf(salud(r) * 33, 1)}/33` +
           `${tiene[r.tk] ? " · ya tienes " + nf(tiene[r.tk] / BLOQUE, 0) + " bloque" + (Math.round(tiene[r.tk] / BLOQUE) === 1 ? "" : "s") : " · nueva en tu cartera"}</small></div>`;
       };
       const desc = [...eI, ...eR].filter(x => x.m);
-      $("#recoSub").textContent = `Con tus reglas: precio en o bajo su recta y a no más de 5% sobre su tendencia; máximo ${pu(TOPE_EMP, 0)} por empresa, agua 13% y malls 20% (sobre lo invertido); IAM solo con 12% de descuento; salud financiera de al menos 60%. ` +
+      $("#recoSub").textContent = `Acciones buenas y a buen precio. Buenas: puntaje de al menos 60, salud financiera de al menos 60%, perspectivas de 3/5 o más y recta de precio al alza. Buen precio: en o bajo su recta y a no más de 5% sobre su tendencia. ` +
+        `Se ordenan por oportunidad (60% calidad + 40% descuento) y respetan tus topes: ${pu(TOPE_EMP, 0)} por empresa, agua 13% y malls 20% (sobre lo invertido); IAM solo con 12% de descuento. ` +
         `Primero las del IPSA. Precios ${vivo ? "en vivo (con ~15–30 min de retraso)" : "de la última actualización del ranking"}; bloques de $1.000.000 con la comisión aparte.`;
       $("#recoBox").innerHTML = (lista.length ? `<div class="grid2">${lista.slice(0, 3).map(tarjeta).join("")}</div>` : '<p class="sub">Hoy ninguna acción cumple todas tus reglas. Mejor esperar.</p>') +
         (desc.length ? `<div class="nota2"><b>Descartadas por tu cartera o tus reglas</b> (tienen buen precio):<ul>${desc.map(x => `<li><b>${esc(x.r.tk)}</b>: ${esc(x.m)}</li>`).join("")}</ul></div>` : "") +
